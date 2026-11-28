@@ -521,12 +521,12 @@ function addToPantry(names, extra = {}) {
       let id;
       if (ex) {
         // in a recount, confirming keeps its level and date; otherwise it's a fresh buy
-        if (!doc.stocktake) Object.assign(ex, { level: "full", added: d });
+        if (!doc.stocktake) Object.assign(ex, { level: "plenty", added: d });
         if (extra.barcode) ex.barcode = extra.barcode;
         id = ex.id;
       } else {
         id = "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-        (doc.items = doc.items || []).push(Object.assign({ id, name: name.charAt(0).toUpperCase() + name.slice(1), label: c.label, cat: c.cat || extra.cat || (TREAT.test(name) ? "Snacks" : "Other"), level: "full", added: d }, extra));
+        (doc.items = doc.items || []).push(Object.assign({ id, name: name.charAt(0).toUpperCase() + name.slice(1), label: c.label, cat: c.cat || extra.cat || (TREAT.test(name) ? "Snacks" : "Other"), level: "plenty", added: d }, extra));
       }
       if (doc.stocktake && !doc.stocktake.seen.includes(id)) doc.stocktake.seen.push(id);
     });
@@ -1141,7 +1141,7 @@ ${scanning ? `<div class="scanbox"><div class="video"><video id="pcam" playsinli
       const stale = staleItem(it), life = lifeOf(it);
       const rc = st && inArea(it, st.area), ok = rc && st.seen.includes(it.id);
       return `<div class="pitem${rc ? (ok ? " ok" : " pending") : ""}">${rc ? `<button class="still" data-still="${it.id}" aria-pressed="${ok}">${ok ? "✓ Here" : "Still here"}</button>` : ""}<div class="main"><div class="name">${esc(it.name)}</div><div class="tags">${stale ? `<span class="first">check: ${ageDays(it.added)} days old</span>` : life ? `bought ${esc(dayLabel(it.added))}` : `since ${esc(dayLabel(it.added))}`}</div></div>
-        <div class="lvl">${["full", "some", "low"].map(l => `<button data-level="${it.id}" data-l="${l}" aria-pressed="${it.level === l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join("")}</div>
+        <div class="lvl">${["plenty", "low"].map(l => `<button data-level="${it.id}" data-l="${l}" aria-pressed="${(it.level === "low" ? "low" : "plenty") === l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join("")}</div>
         <div class="pgone"><button data-gone-item="${it.id}" data-how="finished" title="Used it up">Finished</button><button data-gone-item="${it.id}" data-how="tossed" title="Threw it out">Tossed</button></div></div>`;
     }).join("") + `</section>`).join("") + `</div>`;
   return h + `<p class="note">Fish keeps about 2 days, meat 3, salad veg 4, other veg a week, dairy 10: past that it says “check”. Tell Atticus “we're out of rice” or “binned the spinach” and it updates this.</p>`;
