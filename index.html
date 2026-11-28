@@ -146,6 +146,13 @@
   .lvl button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
   .pgone { display: inline-flex; gap: 6px; }
   .pgone button { border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 4px 9px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .recount { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 12px 16px; border-radius: 16px; background: var(--surface); border: 2px solid var(--hob); font-size: 14.5px; }
+  .recount.idle { border: 1px dashed var(--line); color: var(--ink-2); }
+  .recount .rc-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pitem.pending { background: color-mix(in srgb, var(--hob) 5%, transparent); }
+  .pitem.ok .name { color: var(--ink-2); }
+  .still { flex: 0 0 auto; border: 1.5px solid var(--hob); background: var(--raised); color: var(--hob-t); border-radius: 9px; padding: 5px 10px; font-size: 13px; font-weight: 700; }
+  .still[aria-pressed="true"] { background: var(--hob); color: #fff; }
   .scanbox { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
   @media (min-width: 700px) { .scanbox { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
   .video { position: relative; border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; }
@@ -487,15 +494,44 @@ function savePantry(fn) {
     .then(d => { if (d) { pantry = d; local.set("pantry", pantry); } }, () => setSync("Not saved: offline"))
     .finally(() => { if (--saving === 0) { setSync(""); render(); } });
 }
+/* Recount: confirm what's really there (scan it or tap "Still here"); on
+   finishing, anything in that area that wasn't confirmed is removed. The
+   session lives in the pantry document, so it can carry on on another device. */
+const AREAS = { all: ["All of it", null], fridge: ["Fridge", ["Meat", "Fish", "Produce", "Dairy & eggs"]], freezer: ["Freezer", ["Freezer"]], cupboard: ["Cupboard", ["Pantry", "Spices", "Other"]] };
+const inArea = (it, area) => { const cats = (AREAS[area] || AREAS.all)[1]; return !cats || cats.includes(it.cat || "Other"); };
+const recount = () => pantry.stocktake || null;
+function startRecount(area) { savePantry(doc => { doc.stocktake = { area, started: today(), seen: [] }; return doc; }); }
+function confirmItem(id) { savePantry(doc => { if (doc.stocktake && !doc.stocktake.seen.includes(id)) doc.stocktake.seen.push(id); return doc; }); }
+function finishRecount(removeMissing) {
+  savePantry(doc => {
+    const st = doc.stocktake; if (!st) return doc;
+    if (removeMissing) {
+      const missing = (doc.items || []).filter(it => inArea(it, st.area) && !st.seen.includes(it.id));
+      doc.gone = (doc.gone || []).concat(missing.map(it => ({ name: it.name, how: "not found in recount", d: today() }))).slice(-60);
+      doc.items = (doc.items || []).filter(it => !missing.includes(it));
+    }
+    delete doc.stocktake;
+    return doc;
+  });
+}
 function addToPantry(names, extra = {}) {
   const d = today();
   savePantry(doc => {
     names.forEach(raw => {
       const name = String(raw).trim(); if (!name) return;
       const c = pantryLabel(name);
-      const ex = (doc.items || []).find(it => it.label.toLowerCase() === c.label.toLowerCase());
-      if (ex) Object.assign(ex, { level: "full", added: d }, extra.barcode ? { barcode: extra.barcode } : {});
-      else (doc.items = doc.items || []).push(Object.assign({ id: "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name.charAt(0).toUpperCase() + name.slice(1), label: c.label, cat: c.cat || extra.cat || "Other", level: "full", added: d }, extra));
+      const ex = (doc.items || []).find(it => (extra.barcode && it.barcode === extra.barcode) || it.label.toLowerCase() === c.label.toLowerCase() || it.name.toLowerCase() === name.toLowerCase());
+      let id;
+      if (ex) {
+        // in a recount, confirming keeps its level and date; otherwise it's a fresh buy
+        if (!doc.stocktake) Object.assign(ex, { level: "full", added: d });
+        if (extra.barcode) ex.barcode = extra.barcode;
+        id = ex.id;
+      } else {
+        id = "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+        (doc.items = doc.items || []).push(Object.assign({ id, name: name.charAt(0).toUpperCase() + name.slice(1), label: c.label, cat: c.cat || extra.cat || "Other", level: "full", added: d }, extra));
+      }
+      if (doc.stocktake && !doc.stocktake.seen.includes(id)) doc.stocktake.seen.push(id);
     });
     return doc;
   });
@@ -1059,8 +1095,18 @@ let scanReader = null, scanning = false, scanned = [];
 function pantryView() {
   const items = pantry.items || [];
   const suggestions = [...new Set(CANON.filter(c => c[1]).map(c => c[1]).concat(R.flatMap(r => r.ing.filter(i => i.n).map(i => pantryLabel(i.n).label))))].sort();
-  let h = `<div class="sect"><h2>Pantry</h2><span class="sub">${items.length} item${items.length === 1 ? "" : "s"}${items.filter(staleItem).length ? `, ${items.filter(staleItem).length} to check` : ""}</span><button class="act" id="scan-toggle">${scanning ? "Stop scanning" : "Scan items"}</button></div>
-    ${scanning ? `<div class="scanbox"><div class="video"><video id="pcam" playsinline muted></video><div class="aim"></div></div>
+  const st = recount();
+  let h = `<div class="sect"><h2>Pantry</h2><span class="sub">${items.length} item${items.length === 1 ? "" : "s"}${items.filter(staleItem).length ? `, ${items.filter(staleItem).length} to check` : ""}</span><button class="act" id="scan-toggle">${scanning ? "Stop scanning" : "Scan items"}</button></div>`;
+  if (st) {
+    const inScope = items.filter(it => inArea(it, st.area)), seen = inScope.filter(it => st.seen.includes(it.id)).length, missing = inScope.length - seen;
+    h += `<div class="recount"><div><b>Recounting ${esc(AREAS[st.area][0].toLowerCase())}</b>: ${seen} of ${inScope.length} confirmed. Scan each item or tap “Still here”; new things get added.</div>
+      <div class="rc-acts"><button class="btn small" data-finish="1">Finish${missing ? `: remove ${missing} not found` : ""}</button><button class="btn small plain" data-finish="keep">Finish, keep the rest</button><button class="btn small plain" data-finish="cancel">Cancel</button></div></div>`;
+  } else {
+    h += `<div class="recount idle"><span>Not sure it's right? Recount and it becomes exactly what you confirm.</span>
+      <span class="rc-acts">${Object.entries(AREAS).map(([k, [l]]) => `<button class="btn small plain" data-recount="${k}">Recount ${esc(l.toLowerCase())}</button>`).join("")}</span></div>`;
+  }
+  h += `
+${scanning ? `<div class="scanbox"><div class="video"><video id="pcam" playsinline muted></video><div class="aim"></div></div>
       <div class="scanlog"><b>Scanning: each barcode goes straight in.</b>${scanned.length ? scanned.slice(-6).reverse().map(x => `<div>${esc(x)}</div>`).join("") : `<div class="note" style="margin:6px 0 0">Hold a barcode in the box.</div>`}</div></div>` : ""}
     <div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg>
       <input id="pantry-add" list="pantry-sugg" placeholder="Add items: type a few, separated by commas, then Enter" autocomplete="off"><datalist id="pantry-sugg">${suggestions.map(x => `<option value="${esc(x)}">`).join("")}</datalist></div>`;
@@ -1071,7 +1117,8 @@ function pantryView() {
     `<section class="aisle a-${esc(c.replace(/\W+/g, ""))}"><header><h3>${esc(c)}</h3><span class="sub">${groups[c].length}</span></header>` +
     groups[c].sort((a, b) => a.name.localeCompare(b.name)).map(it => {
       const stale = staleItem(it), life = lifeOf(it);
-      return `<div class="pitem"><div class="main"><div class="name">${esc(it.name)}</div><div class="tags">${stale ? `<span class="first">check: ${ageDays(it.added)} days old</span>` : life ? `bought ${esc(dayLabel(it.added))}` : `since ${esc(dayLabel(it.added))}`}</div></div>
+      const rc = st && inArea(it, st.area), ok = rc && st.seen.includes(it.id);
+      return `<div class="pitem${rc ? (ok ? " ok" : " pending") : ""}">${rc ? `<button class="still" data-still="${it.id}" aria-pressed="${ok}">${ok ? "✓ Here" : "Still here"}</button>` : ""}<div class="main"><div class="name">${esc(it.name)}</div><div class="tags">${stale ? `<span class="first">check: ${ageDays(it.added)} days old</span>` : life ? `bought ${esc(dayLabel(it.added))}` : `since ${esc(dayLabel(it.added))}`}</div></div>
         <div class="lvl">${["full", "some", "low"].map(l => `<button data-level="${it.id}" data-l="${l}" aria-pressed="${it.level === l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join("")}</div>
         <div class="pgone"><button data-gone-item="${it.id}" data-how="finished" title="Used it up">Finished</button><button data-gone-item="${it.id}" data-how="tossed" title="Threw it out">Tossed</button></div></div>`;
     }).join("") + `</section>`).join("") + `</div>`;
@@ -1456,6 +1503,15 @@ mainEl.addEventListener("click", e => {
     markBought(plan.picked.filter(id => !st(id).bought)); go("week"); toast && toast(`${bought.length} item${bought.length === 1 ? "" : "s"} added to the pantry`); return;
   }
   if (t.closest("#scan-toggle")) { if (scanning) { stopPantryScan(); render(); } else { scanned = []; scanning = true; render(); startPantryScan(); } return; }
+  const rcb = t.closest("[data-recount]"); if (rcb) { startRecount(rcb.dataset.recount); return; }
+  const sh = t.closest("[data-still]"); if (sh) { const id = sh.dataset.still; if (sh.getAttribute("aria-pressed") === "true") savePantry(doc => { if (doc.stocktake) doc.stocktake.seen = doc.stocktake.seen.filter(x => x !== id); return doc; }); else confirmItem(id); return; }
+  const fin = t.closest("[data-finish]"); if (fin) {
+    const mode = fin.dataset.finish, st = recount();
+    if (mode === "cancel") { savePantry(doc => { delete doc.stocktake; return doc; }); return; }
+    const missing = st ? (pantry.items || []).filter(it => inArea(it, st.area) && !st.seen.includes(it.id)).length : 0;
+    if (mode === "1" && missing && !confirm(`Remove the ${missing} item${missing === 1 ? "" : "s"} you didn't confirm?`)) return;
+    finishRecount(mode === "1"); stopPantryScan(); toast(mode === "1" && missing ? `Recount done: ${missing} removed` : "Recount done"); return;
+  }
   const lv = t.closest("[data-level]"); if (lv) { const id = lv.dataset.level, l = lv.dataset.l; savePantry(doc => { (doc.items || []).forEach(x => { if (x.id === id) x.level = l; }); return doc; }); return; }
   const gi = t.closest("[data-gone-item]"); if (gi) { pantryGone(gi.dataset.goneItem, gi.dataset.how); return; }
   if (t.closest("#clear-cooked")) { clearCooked(); return; }
