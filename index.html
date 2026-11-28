@@ -4,236 +4,246 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ECEEEC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111517" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cookbook">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="cook-icon-180.png">
+<link rel="icon" href="cook-icon.svg" type="image/svg+xml">
 <title>Cookbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&display=swap">
 <style>
+  /* Kitchen-kit system: the oven, hob and air fryer colours are the only
+     strong colours. Everything else is cool stone and charcoal; meal types
+     are told apart by faint tinted borders, not fills. */
   :root {
-    --bg: #F2F2F7; --surface: #FFFFFF; --ink: #000; --ink-2: rgba(60,60,67,.72); --ink-3: rgba(60,60,67,.42);
-    --sep: rgba(60,60,67,.16); --fill: rgba(118,118,128,.12);
-    /* category colours (Apple system palette) */
-    --red: #FF3B30; --orange: #FF9500; --yellow: #FFCC00; --green: #34C759; --teal: #30B0C7;
-    --blue: #007AFF; --indigo: #5856D6; --purple: #AF52DE; --pink: #FF2D55; --brown: #A2845E; --gray: #8E8E93;
-    /* text-safe versions on white */
-    --red-t: #D70015; --orange-t: #C93400; --yellow-t: #A05A00; --green-t: #248A3D; --blue-t: #0040DD;
-    --purple-t: #8944AB; --pink-t: #D30F45; --brown-t: #7F6545; --teal-t: #0071A4;
-    --radius: 14px;
+    --bg: #ECEEEC; --surface: #FAFBFA; --raised: #FFFFFF; --ink: #1E2628; --ink-2: #56636A; --ink-3: #8A959B;
+    --line: #D9DEDC; --line-2: #E6EAE8; --fill: #E3E7E5;
+    --oven: #D2483E; --hob: #2F69D0; --af: #DB8226; --slow: #8C6B4A; --none: #8A959B;
+    --oven-t: #B0362D; --hob-t: #2453A8; --af-t: #A85D12; --slow-t: #6E5236;
+    --m-Breakfast: #E3C79A; --m-Main: #B7CFC0; --m-Base: #CBC2DC;
+    --m-Breakfast-t: #8A6420; --m-Main-t: #3F6B57; --m-Base-t: #6A5A8C;
+    --good: #3F6B57; --warn: #B0362D;
+    --display: "Bricolage Grotesque", ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif;
+    --r-lg: 18px; --r: 12px; --r-sm: 8px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #000; --surface: #1C1C1E; --ink: #fff; --ink-2: rgba(235,235,245,.7); --ink-3: rgba(235,235,245,.4);
-      --sep: rgba(84,84,88,.55); --fill: rgba(118,118,128,.24);
-      --red: #FF453A; --orange: #FF9F0A; --yellow: #FFD60A; --green: #30D158; --teal: #40C8E0;
-      --blue: #0A84FF; --indigo: #5E5CE6; --purple: #BF5AF2; --pink: #FF375F; --brown: #AC8E68;
-      --red-t: #FF6961; --orange-t: #FFB340; --yellow-t: #FFD426; --green-t: #30DB5B; --blue-t: #409CFF;
-      --purple-t: #DA8FFF; --pink-t: #FF6482; --brown-t: #B59469; --teal-t: #5DE6FF;
+      --bg: #111517; --surface: #181E21; --raised: #1F262A; --ink: #E7ECEE; --ink-2: #A3AFB5; --ink-3: #6F7C83;
+      --line: #2A3236; --line-2: #232A2E; --fill: #252D31;
+      --oven: #E5675D; --hob: #5B8CE6; --af: #E89A4A; --slow: #B08D6A;
+      --oven-t: #F08A81; --hob-t: #8DB0F0; --af-t: #F0B271; --slow-t: #C9A988;
+      --m-Breakfast: #5C4A2A; --m-Main: #2F4A3D; --m-Base: #41395A;
+      --m-Breakfast-t: #E2C08A; --m-Main-t: #9CC7AF; --m-Base-t: #BDB0DE;
+      --good: #9CC7AF; --warn: #F08A81;
     }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.4 var(--font); -webkit-font-smoothing: antialiased;
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--font); -webkit-font-smoothing: antialiased;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   button, input, select { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  a { color: var(--blue-t); }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+  a { color: var(--ink); text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--hob); outline-offset: 2px; border-radius: 6px; }
   [hidden] { display: none !important; }
-  .page { max-width: 780px; margin: 0 auto; padding: 0 16px 72px; }
+  .page { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
 
-  /* header */
-  header { position: sticky; top: 0; z-index: 10; margin: 0 -16px; padding: 10px 16px; border-bottom: .5px solid var(--sep);
-    background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
-  .titlebar { display: flex; align-items: center; gap: 12px; min-height: 42px; }
-  .titlebar h1 { margin: 0; font: 800 32px/1.1 var(--round); letter-spacing: -.02em; }
-  .titlebar h1 span { color: var(--green); }
+  /* header: wordmark + underline tabs */
+  header { position: sticky; top: 0; z-index: 10; margin: 0 -18px; padding: 12px 18px 0;
+    background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid var(--line); }
+  .titlebar { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+  .mark { width: 30px; height: 30px; border-radius: 9px; flex: 0 0 auto; }
+  .titlebar h1 { margin: 0; font: 750 25px/1 var(--display); letter-spacing: -.025em; }
+  .titlebar h1 span { color: inherit; }
   .sync { margin-left: auto; font-size: 13px; color: var(--ink-3); }
-  .back { border: 0; background: none; color: var(--blue-t); padding: 0; font-size: 17px; display: inline-flex; align-items: center; gap: 3px; }
-  .back svg { width: 12px; height: 20px; }
-  .tabs { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+  .back { border: 0; background: none; color: var(--ink); padding: 0; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+  .back svg { width: 11px; height: 18px; }
+  .tabs { display: flex; gap: 22px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
-  .tabs button { flex: 1 0 auto; border: 0; border-radius: 999px; padding: 7px 14px; font-size: 15px; font-weight: 600; background: var(--fill); color: var(--ink); display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
-  .tabs button .dot { width: 8px; height: 8px; border-radius: 50%; }
-  .tabs button[aria-pressed="true"] { color: #fff; }
-  .tabs button[aria-pressed="true"] .dot { background: #fff !important; }
-  .tabs button[data-view="week"][aria-pressed="true"] { background: var(--green); }
-  .tabs button[data-view="recipes"][aria-pressed="true"] { background: var(--orange); }
-  .tabs button[data-view="shop"][aria-pressed="true"] { background: var(--blue); }
-  .tabs button[data-view="cook"][aria-pressed="true"] { background: var(--red); }
+  .tabs button { flex: 0 0 auto; border: 0; background: none; padding: 8px 0 11px; font-size: 15px; font-weight: 600; color: var(--ink-3);
+    border-bottom: 2.5px solid transparent; display: inline-flex; gap: 6px; align-items: center; }
+  .tabs button .dot { display: none; }
+  .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 
-  /* section titles: bold, Health-app style */
-  .sect { display: flex; align-items: baseline; gap: 8px; margin: 28px 4px 10px; }
-  .sect h2 { margin: 0; font: 700 22px/1.2 var(--round); letter-spacing: -.01em; }
+  /* section heads */
+  .sect { display: flex; align-items: baseline; gap: 10px; margin: 30px 2px 10px; }
+  .sect h2 { margin: 0; font: 650 21px/1.2 var(--display); letter-spacing: -.015em; }
   .sect .sub { font-size: 14px; color: var(--ink-2); }
-  .sect .act { margin-left: auto; border: 0; background: none; font-size: 15px; font-weight: 600; padding: 0; }
-  .card { background: var(--surface); border-radius: var(--radius); overflow: hidden; }
-  .note { font-size: 13px; color: var(--ink-2); margin: 8px 6px 0; }
-  .empty { padding: 22px 16px; color: var(--ink-2); font-size: 15px; text-align: center; }
+  .sect .act { margin-left: auto; border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .card.m-Breakfast { border: 1.5px solid var(--m-Breakfast); } .card.m-Main { border: 1.5px solid var(--m-Main); } .card.m-Base { border: 1.5px solid var(--m-Base); }
+  .sect.m-Breakfast h2 { color: var(--m-Breakfast-t); } .sect.m-Main h2 { color: var(--m-Main-t); } .sect.m-Base h2 { color: var(--m-Base-t); }
+  .note { font-size: 13px; color: var(--ink-2); margin: 8px 4px 0; }
+  .empty { padding: 26px 18px; color: var(--ink-2); font-size: 15px; text-align: center; }
 
-  /* icon tiles */
-  .tile { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; }
-  .tile svg { width: 20px; height: 20px; }
-  .tile.sm { width: 22px; height: 22px; border-radius: 6px; }
-  .tile.sm svg { width: 14px; height: 14px; }
-  .c-Breakfast { background: var(--orange); } .c-Main { background: var(--green); } .c-Base { background: var(--purple); }
-  .k-oven { background: var(--red); } .k-hob { background: var(--blue); } .k-af { background: var(--orange); }
-  .k-slow { background: var(--brown); } .k-none { background: var(--gray); }
+  /* tiles: quiet; kit tiles keep their colour */
+  .tile { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; }
+  .tile svg { width: 19px; height: 19px; }
+  .tile.sm { width: 22px; height: 22px; border-radius: 7px; }
+  .tile.sm svg { width: 13px; height: 13px; }
+  .c-Breakfast { background: color-mix(in srgb, var(--m-Breakfast) 40%, transparent); color: var(--m-Breakfast-t); }
+  .c-Main { background: color-mix(in srgb, var(--m-Main) 45%, transparent); color: var(--m-Main-t); }
+  .c-Base { background: color-mix(in srgb, var(--m-Base) 45%, transparent); color: var(--m-Base-t); }
+  .k-oven { background: var(--oven); color: #fff; } .k-hob { background: var(--hob); color: #fff; } .k-af { background: var(--af); color: #fff; }
+  .k-slow { background: var(--slow); color: #fff; } .k-none { background: var(--fill); color: var(--ink-2); }
 
-  /* recipe rows */
-  .row { display: flex; align-items: center; gap: 12px; padding: 11px 14px; min-height: 58px; position: relative; width: 100%; border: 0; background: none; text-align: left; }
-  .row + .row::before { content: ""; position: absolute; top: 0; left: 60px; right: 0; border-top: .5px solid var(--sep); }
+  /* rows */
+  .row { display: flex; align-items: center; gap: 13px; padding: 12px 16px; min-height: 62px; position: relative; width: 100%; border: 0; background: none; text-align: left; }
+  .row + .row::before { content: ""; position: absolute; top: 0; left: 65px; right: 0; border-top: 1px solid var(--line-2); }
   .row.tap { cursor: pointer; }
-  .row.tap:active, button.row:active { background: var(--fill); }
+  .row.tap:hover { background: color-mix(in srgb, var(--fill) 45%, transparent); }
   .row .main { flex: 1; min-width: 0; }
-  .row .name { font-size: 17px; font-weight: 500; line-height: 1.3; }
-  .row .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 3px; font-size: 13px; color: var(--ink-2); }
-  .chev { color: var(--ink-3); flex: 0 0 auto; width: 8px; height: 14px; }
-  .kit { display: inline-flex; gap: 3px; }
-  .badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .b-oven { background: color-mix(in srgb, var(--red) 16%, transparent); color: var(--red-t); }
-  .b-hob { background: color-mix(in srgb, var(--blue) 16%, transparent); color: var(--blue-t); }
-  .b-af { background: color-mix(in srgb, var(--orange) 18%, transparent); color: var(--orange-t); }
-  .b-slow { background: color-mix(in srgb, var(--brown) 18%, transparent); color: var(--brown-t); }
-  .b-none { background: var(--fill); color: var(--ink-2); }
-  .b-veg { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green-t); }
-  .b-buy { background: var(--fill); color: var(--ink-2); }
-  .b-bought { background: color-mix(in srgb, var(--orange) 18%, transparent); color: var(--orange-t); }
-  .b-cooked { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green-t); }
-  .fav { flex: 0 0 auto; border: 0; background: none; padding: 4px; color: var(--ink-3); width: 32px; height: 32px; display: grid; place-items: center; }
-  .fav svg { width: 20px; height: 20px; }
-  .fav[aria-pressed="true"] { color: var(--pink); }
-  .add { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--fill); color: var(--green-t);
-    display: grid; place-items: center; font-size: 20px; font-weight: 600; line-height: 1; }
-  .add[aria-pressed="true"] { background: var(--green); color: #fff; }
+  .row .name { font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.005em; }
+  .row .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; font-size: 13px; color: var(--ink-2); }
+  .row .meta .num { font-variant-numeric: tabular-nums; }
+  .chev { color: var(--ink-3); flex: 0 0 auto; width: 7px; height: 12px; }
+  .kit { display: inline-flex; gap: 8px; }
+  .badge { font-size: 12.5px; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+  .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .b-oven { color: var(--oven-t); } .b-hob { color: var(--hob-t); } .b-af { color: var(--af-t); } .b-slow { color: var(--slow-t); } .b-none { color: var(--ink-3); }
+  .b-veg { color: var(--good); }
+  .b-buy, .b-bought, .b-cooked { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); }
+  .b-buy::before, .b-bought::before, .b-cooked::before { display: none; }
+  .b-buy { color: var(--ink-2); }
+  .b-bought { color: var(--af-t); border-color: color-mix(in srgb, var(--af) 45%, transparent); }
+  .b-cooked { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+  .heart { color: #C2456B; }
+  .add { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--raised); color: var(--ink);
+    display: grid; place-items: center; font-size: 19px; font-weight: 500; line-height: 1; }
+  .add[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 
-  /* banner */
-  .banner { margin-top: 16px; border-radius: var(--radius); padding: 14px 16px; color: #fff; background: linear-gradient(135deg, var(--orange), var(--pink)); }
-  .banner strong { display: block; font: 700 17px/1.3 var(--round); }
+  /* banner: groceries waiting */
+  .banner { margin-top: 18px; border-radius: var(--r-lg); padding: 16px 18px; background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--af) 55%, transparent); }
+  .banner strong { display: block; font: 650 17px/1.3 var(--display); }
   .banner .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .banner button { border: 0; background: rgba(255,255,255,.25); color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 15px; font-weight: 600; }
+  .banner button { border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 6px 13px; font-size: 14px; font-weight: 600; }
 
-  /* rings / macro bars */
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-  .stat { background: var(--surface); border-radius: var(--radius); padding: 12px 14px; }
-  .stat .k { font-size: 13px; font-weight: 600; }
-  .stat .v { font: 700 26px/1.15 var(--round); font-variant-numeric: tabular-nums; margin-top: 2px; }
-  .stat .v small { font-size: 14px; font-weight: 600; color: var(--ink-2); }
-  .bar { height: 6px; border-radius: 3px; background: var(--fill); margin-top: 8px; overflow: hidden; }
-  .bar i { display: block; height: 100%; border-radius: 3px; }
+  /* macro numbers */
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .stat { padding: 14px 12px; }
+  .stat + .stat { border-left: 1px solid var(--line-2); }
+  .stat .k { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+  .stat .v { font: 700 24px/1.1 var(--display); font-variant-numeric: tabular-nums; margin-top: 4px; letter-spacing: -.02em; }
+  .stat .v small { font: 600 12px var(--font); color: var(--ink-3); letter-spacing: 0; }
+  .bar { height: 4px; border-radius: 2px; background: var(--fill); margin-top: 9px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 2px; background: var(--ink) !important; }
+  @media (max-width: 520px) { .stats { grid-template-columns: repeat(3, 1fr); } .stat:nth-child(4) { border-left: 0; } .stat:nth-child(n+4) { border-top: 1px solid var(--line-2); } }
 
   /* suggestions */
-  .opts { display: grid; gap: 12px; }
-  .opt { background: var(--surface); border-radius: var(--radius); overflow: hidden; }
-  .opt-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px 4px; }
-  .opt-head h3 { margin: 0; font: 700 17px/1.2 var(--round); }
+  .opts { display: grid; gap: 14px; }
+  .opt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .opt-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 2px; }
+  .opt-head h3 { margin: 0; font: 650 17px/1.2 var(--display); }
   .opt-head .why { margin-left: auto; font-size: 13px; color: var(--ink-2); text-align: right; }
-  .opt .row { min-height: 50px; }
-  .opt-foot { display: flex; gap: 10px; align-items: center; padding: 10px 14px 14px; flex-wrap: wrap; }
+  .opt-foot { display: flex; gap: 12px; align-items: center; padding: 12px 16px 14px; flex-wrap: wrap; border-top: 1px solid var(--line-2); }
   .opt-foot .facts { font-size: 13px; color: var(--ink-2); flex: 1 1 200px; }
 
-  /* buttons */
-  .btn { border: 0; border-radius: 12px; padding: 11px 16px; font-size: 16px; font-weight: 600; background: var(--green); color: #fff; }
-  .btn.blue { background: var(--blue); } .btn.orange { background: var(--orange); }
-  .btn.plain { background: var(--fill); color: var(--ink); }
-  .btn.small { padding: 7px 12px; font-size: 15px; border-radius: 10px; }
+  /* buttons: charcoal primary, outlined secondary */
+  .btn { border: 1px solid var(--ink); border-radius: var(--r); padding: 11px 16px; font-size: 15px; font-weight: 650; background: var(--ink); color: var(--surface); }
+  .btn.blue, .btn.orange { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+  .btn.plain { background: var(--raised); border-color: var(--line); color: var(--ink); }
+  .btn.small { padding: 7px 13px; font-size: 14px; border-radius: 10px; }
   .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
   .btn-row .btn { flex: 1 1 150px; }
 
   /* filters */
-  .search { margin-top: 14px; display: flex; align-items: center; gap: 6px; background: var(--fill); border-radius: 11px; padding: 8px 10px; }
+  .search { margin-top: 16px; display: flex; align-items: center; gap: 8px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r); padding: 9px 12px; }
   .search svg { width: 15px; height: 15px; color: var(--ink-3); flex: 0 0 auto; }
-  .search input { border: 0; background: none; outline: none; flex: 1; font-size: 17px; min-width: 0; }
+  .search input { border: 0; background: none; outline: none; flex: 1; font-size: 16px; min-width: 0; }
   .chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
-  .chips button { flex: 0 0 auto; border: 0; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 600; background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
-  .chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  .chips .tile.sm { width: 18px; height: 18px; border-radius: 5px; }
-  .chips .tile.sm svg { width: 12px; height: 12px; }
+  .chips button { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px 5px 8px; font-size: 14px; font-weight: 600; background: var(--raised); color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
+  .chips button:not(:has(.tile)):not(:has(.heart)) { padding-left: 12px; }
+  .chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+  .chips .tile.sm { width: 18px; height: 18px; border-radius: 6px; }
+  .chips .tile.sm svg { width: 11px; height: 11px; }
 
-  /* kitchen diagram */
-  .kitchen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .appl { border-radius: 12px; padding: 10px 6px; text-align: center; background: var(--surface); border: 2px solid transparent; opacity: .45; }
-  .appl.on { opacity: 1; }
-  .appl.on.k-oven-b { border-color: var(--red); } .appl.on.k-hob-b { border-color: var(--blue); }
-  .appl.on.k-af-b { border-color: var(--orange); } .appl.on.k-slow-b { border-color: var(--brown); }
-  .appl .tile { margin: 0 auto 6px; }
+  /* kitchen diagram: the signature */
+  .kitchen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .appl { border-radius: var(--r); padding: 12px 8px 10px; text-align: center; background: var(--surface); border: 1.5px dashed var(--line); color: var(--ink-3); }
+  .appl .tile { margin: 0 auto 7px; filter: grayscale(1); opacity: .45; }
+  .appl.on { border-style: solid; color: var(--ink); }
+  .appl.on .tile { filter: none; opacity: 1; }
+  .appl.on.k-oven-b { border-color: var(--oven); } .appl.on.k-hob-b { border-color: var(--hob); }
+  .appl.on.k-af-b { border-color: var(--af); } .appl.on.k-slow-b { border-color: var(--slow); }
   .appl b { display: block; font-size: 13px; }
   .appl span { font-size: 12px; color: var(--ink-2); }
 
-  /* timeline (cook day) */
-  .lanes { padding: 12px 14px 14px; display: grid; gap: 10px; }
-  .lane { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 10px; }
-  .lane .label { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }
-  .track { position: relative; height: 30px; background: var(--fill); border-radius: 8px; }
-  .seg { position: absolute; top: 3px; bottom: 3px; border-radius: 6px; color: #fff; font-size: 12px; font-weight: 600; padding: 0 7px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
-  .axis { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: 11px; color: var(--ink-3); }
+  /* timeline */
+  .lanes { padding: 14px 16px 14px; display: grid; gap: 9px; }
+  .lane { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 10px; }
+  .lane .label { display: flex; align-items: center; gap: 4px; }
+  .track { position: relative; height: 30px; background: var(--fill); border-radius: 9px; }
+  .seg { position: absolute; top: 3px; bottom: 3px; border-radius: 7px; color: #fff; font-size: 12px; font-weight: 650; padding: 0 8px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
+  .axis { display: grid; grid-template-columns: 56px 1fr; gap: 10px; font-size: 11px; color: var(--ink-3); }
   .axis div:last-child { display: flex; justify-content: space-between; }
   ol.order { margin: 0; padding: 4px 0; list-style: none; counter-reset: o; }
-  ol.order li { counter-increment: o; position: relative; padding: 10px 14px 10px 50px; font-size: 16px; }
-  ol.order li + li { border-top: .5px solid var(--sep); }
-  ol.order li::before { content: counter(o); position: absolute; left: 14px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+  ol.order li { counter-increment: o; position: relative; padding: 12px 16px 12px 52px; font-size: 15px; }
+  ol.order li + li { border-top: 1px solid var(--line-2); }
+  ol.order li::before { content: counter(o); position: absolute; left: 16px; top: 11px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink); font: 700 12px/1 var(--display); display: grid; place-items: center; }
 
-  /* recipe detail */
-  .hero { margin-top: 16px; border-radius: var(--radius); padding: 18px 16px; color: #fff; }
-  .hero.c-Breakfast { background: linear-gradient(135deg, var(--orange), var(--yellow)); }
-  .hero.c-Main { background: linear-gradient(135deg, var(--green), var(--teal)); }
-  .hero.c-Base { background: linear-gradient(135deg, var(--purple), var(--indigo)); }
-  .hero .kind { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; opacity: .9; }
-  .hero h2 { margin: 4px 0 6px; font: 800 26px/1.15 var(--round); letter-spacing: -.015em; }
-  .hero .facts { font-size: 15px; opacity: .95; display: flex; flex-wrap: wrap; gap: 4px 14px; }
-  .macros { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
-  .macro { background: var(--surface); border-radius: 12px; padding: 10px 6px; text-align: center; }
-  .macro .k { font-size: 12px; font-weight: 600; }
-  .macro .v { font: 700 19px/1.2 var(--round); font-variant-numeric: tabular-nums; }
-  ul.ing { list-style: none; margin: 0; padding: 0; }
-  ul.ing li { display: flex; gap: 12px; padding: 9px 14px; font-size: 16px; }
-  ul.ing li + li { border-top: .5px solid var(--sep); }
-  ul.ing .q { flex: 0 0 82px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  ul.ing li.sub { font-size: 13px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; padding-top: 14px; }
-  ul.ing li.veg .q { color: var(--green-t); }
+  /* recipe page */
+  .hero { margin-top: 20px; padding: 4px 2px 0; border-left: 0; }
+  .hero .kind { font-size: 14px; font-weight: 600; }
+  .hero.c-Breakfast, .hero.c-Main, .hero.c-Base { background: none; color: var(--ink); }
+  .hero.c-Breakfast .kind { color: var(--m-Breakfast-t); } .hero.c-Main .kind { color: var(--m-Main-t); } .hero.c-Base .kind { color: var(--m-Base-t); }
+  .hero h2 { margin: 6px 0 8px; font: 750 clamp(28px, 6vw, 38px)/1.05 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+  .hero .facts { font-size: 15px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .macros { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .macro { padding: 12px 6px; text-align: center; }
+  .macro + .macro { border-left: 1px solid var(--line-2); }
+  .macro .k { font-size: 12px; font-weight: 600; color: var(--ink-2) !important; }
+  .macro .v { font: 700 21px/1.2 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  ul.ing { list-style: none; margin: 0; padding: 4px 0; }
+  ul.ing li { display: flex; gap: 14px; padding: 9px 16px; font-size: 15.5px; }
+  ul.ing li + li { border-top: 1px solid var(--line-2); }
+  ul.ing .q { flex: 0 0 84px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  ul.ing li.sub { font-size: 13.5px; font-weight: 650; color: var(--ink-2); padding-top: 14px; }
+  ul.ing li.veg .q { color: var(--good); }
   ol.steps { margin: 0; padding: 4px 0; list-style: none; counter-reset: s; }
-  ol.steps li { counter-increment: s; position: relative; padding: 11px 14px 11px 50px; font-size: 16px; }
-  ol.steps li + li { border-top: .5px solid var(--sep); }
-  ol.steps li::before { content: counter(s); position: absolute; left: 14px; top: 11px; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
-  .text { padding: 12px 14px; font-size: 16px; }
-  .text + .text { border-top: .5px solid var(--sep); }
-  .text .k { display: block; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 12px 16px 12px 52px; font-size: 15.5px; line-height: 1.5; }
+  ol.steps li + li { border-top: 1px solid var(--line-2); }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 12px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink); font: 700 12px/1 var(--display); display: grid; place-items: center; }
+  .text { padding: 13px 16px; font-size: 15.5px; }
+  .text + .text { border-top: 1px solid var(--line-2); }
+  .text .k { display: block; font-size: 13.5px; font-weight: 650; margin-bottom: 3px; }
 
   /* shopping */
-  .check { display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer; }
-  .check + .check { border-top: .5px solid var(--sep); }
-  .check input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--ink-3); margin: 0; flex: 0 0 auto; display: grid; place-items: center; }
-  .check input:checked { background: var(--blue); border-color: var(--blue); }
-  .check input:checked::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
-  .check .item { flex: 1; min-width: 0; font-size: 16px; }
-  .check .q { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 6px; }
-  .check .tags { font-size: 12px; color: var(--ink-2); }
-  .check .tags .first { color: var(--red-t); font-weight: 600; }
+  .check { display: flex; align-items: center; gap: 13px; padding: 11px 16px; cursor: pointer; }
+  .check + .check { border-top: 1px solid var(--line-2); }
+  .check input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--ink-3); margin: 0; flex: 0 0 auto; display: grid; place-items: center; }
+  .check input:checked { background: var(--ink); border-color: var(--ink); }
+  .check input:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--surface); border-width: 0 2.2px 2.2px 0; transform: translateY(-1px) rotate(45deg); }
+  .check .item { flex: 1; min-width: 0; font-size: 15.5px; }
+  .check .q { font-weight: 650; font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .check .tags { font-size: 12.5px; color: var(--ink-2); }
+  .check .tags .first { color: var(--warn); font-weight: 600; }
   .check input:checked + .item { color: var(--ink-3); text-decoration: line-through; }
-  .cat-title { display: flex; align-items: center; gap: 8px; margin: 22px 4px 8px; font: 700 17px/1.2 var(--round); }
+  .cat-title { display: flex; align-items: center; gap: 9px; margin: 24px 2px 9px; font: 650 17px/1.2 var(--display); }
+  .cat-title .tile.sm { width: 10px; height: 10px; border-radius: 3px; }
 
   table.topups { width: 100%; border-collapse: collapse; font-size: 14px; }
-  table.topups th, table.topups td { text-align: left; padding: 8px 10px; border-top: .5px solid var(--sep); vertical-align: top; }
-  table.topups th { font-size: 12px; color: var(--ink-2); font-weight: 600; border-top: 0; }
+  table.topups th, table.topups td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line-2); vertical-align: top; }
+  table.topups th { font-size: 12.5px; color: var(--ink-2); font-weight: 600; border-top: 0; }
   details.card { margin-top: 10px; }
-  details.card summary { padding: 13px 14px; font-weight: 600; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+  details.card summary { padding: 14px 16px; font-weight: 650; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
   details.card summary::-webkit-details-marker { display: none; }
-  details.card summary::after { content: "›"; margin-left: auto; color: var(--ink-3); transform: rotate(90deg); }
-  details.card[open] summary::after { transform: rotate(-90deg); }
+  details.card summary::after { content: "+"; margin-left: auto; color: var(--ink-3); font-size: 20px; line-height: 1; }
+  details.card[open] summary::after { content: "–"; }
 
-  /* sign in */
   .auth { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: grid; place-items: center; padding: 16px; }
-  .auth form { width: 100%; max-width: 340px; background: var(--surface); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-  .auth h2 { margin: 0 0 4px; font: 700 24px/1.2 var(--round); }
+  .auth form { width: 100%; max-width: 340px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .auth h2 { margin: 0 0 4px; font: 750 26px/1.15 var(--display); }
   .auth p { margin: 0 0 6px; font-size: 14px; color: var(--ink-2); }
-  .auth input { border: 0; background: var(--fill); border-radius: 10px; padding: 11px 12px; font-size: 17px; }
+  .auth input { border: 1px solid var(--line); background: var(--raised); border-radius: 10px; padding: 11px 12px; font-size: 16px; }
   .auth .msg { min-height: 1.3em; font-size: 13px; color: var(--ink-2); }
-  @media (max-width: 420px) { .macros { grid-template-columns: repeat(3, 1fr); } .kitchen { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 440px) { .macros { grid-template-columns: repeat(5, 1fr); } .macro .v { font-size: 18px; } .kitchen { grid-template-columns: repeat(2, 1fr); } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -242,7 +252,7 @@
   <header>
     <div class="titlebar">
       <button class="back" id="back" hidden><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg><span id="back-label">Back</span></button>
-      <h1 id="title">Cook<span>book</span></h1>
+      <img class="mark" id="mark" src="cook-icon-180.png" alt=""><h1 id="title">Cookbook</h1>
       <span class="sync" id="sync"></span>
     </div>
     <nav class="tabs" id="tabs" aria-label="Sections">
@@ -379,7 +389,7 @@ function dayLabel(s) {
 const MEAL_LABEL = { Breakfast: "Breakfast", Main: "Lunch & dinner", Base: "Base" };
 const MEAL_ORDER = ["Breakfast", "Main", "Base"];
 const CAT_ORDER = ["Meat", "Fish", "Produce", "Dairy & eggs", "Pantry", "Freezer", "Spices"];
-const CAT_COLOUR = { "Meat": "var(--red)", "Fish": "var(--teal)", "Produce": "var(--green)", "Dairy & eggs": "var(--yellow)", "Pantry": "var(--brown)", "Freezer": "var(--blue)", "Spices": "var(--orange)" };
+const CAT_COLOUR = { "Meat": "#C98B82", "Fish": "#8FB3C2", "Produce": "#9DBFA8", "Dairy & eggs": "#E3CF9A", "Pantry": "#BBA58C", "Freezer": "#A9BDE0", "Spices": "#DDB08A" };
 
 /* appliances each recipe ties up */
 const KIT = {
@@ -531,7 +541,7 @@ function why(o) {
   if (!o.clash) bits.push([...new Set(ka)].map(k => KIT[k].name).join(" + ") + " at once");
   if (o.a.protein !== o.b.protein) bits.push(o.a.protein + " & " + o.b.protein);
   if (isFav(o.a.id) || isFav(o.b.id)) bits.push("a favourite");
-  return bits.join(" · ");
+  return bits.join(", ");
 }
 
 /* ================================================================
@@ -551,6 +561,7 @@ function render() {
   document.getElementById("tabs").hidden = !!r;
   document.getElementById("back").hidden = !r;
   document.getElementById("title").hidden = !!r;
+  document.getElementById("mark").hidden = !!r;
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === ui.view)));
   if (r) {
     document.getElementById("back-label").textContent = { week: "This week", recipes: "Recipes", shop: "Shopping", cook: "Cook day" }[ui.from] || "Back";
@@ -569,7 +580,7 @@ function row(r, opts = {}) {
   const right = opts.pick ? `<button class="add" data-pick="${r.id}" aria-pressed="${isPicked(r.id)}" aria-label="${isPicked(r.id) ? "Remove from" : "Add to"} this week">${isPicked(r.id) ? "✓" : "+"}</button>` : chev;
   return `<div class="row tap" data-open="${r.id}" role="button" tabindex="0">${mealTile(r.meal)}
     <div class="main"><div class="name">${esc(r.name)}</div>
-      <div class="meta"><span class="kit">${kitBadges(r)}</span>${status}<span>${T(r, "kcal")} kcal · ${Math.round(T(r, "p"))} g protein</span>${isFav(r.id) ? `<span style="color:var(--pink)">♥</span>` : ""}</div></div>${right}</div>`;
+      <div class="meta"><span class="kit">${kitBadges(r)}</span>${status}<span class="num">${T(r, "kcal")} kcal</span><span class="num">${Math.round(T(r, "p"))} g protein</span>${isFav(r.id) ? `<span class="heart">♥</span>` : ""}</div></div>${right}</div>`;
 }
 
 /* ---------- This week ---------- */
@@ -592,9 +603,9 @@ function weekView() {
     const avg = k => portions ? sum(meals, r => T(r, k) * r.servings) / portions : 0;
     const stat = (k, colour, v, unit, goal) => `<div class="stat"><div class="k" style="color:${colour}">${k}</div><div class="v">${v ? Math.round(v) : "—"}${v && unit ? ` <small>${unit}</small>` : ""}</div>
       ${goal ? `<div class="bar"><i style="width:${Math.min(100, Math.round(v / goal * 100))}%;background:${colour}"></i></div>` : ""}</div>`;
-    h += `<div class="sect"><h2>Per portion</h2><span class="sub">${sum(chosen.filter(r => r.meal === "Breakfast"), r => r.servings)} breakfasts · ${sum(chosen.filter(r => r.meal === "Main"), r => r.servings)} lunch & dinner</span></div>
-      <div class="stats">${stat("Calories", "var(--red-t)", avg("kcal"), "kcal", 750)}${stat("Protein", "var(--blue-t)", avg("p"), "g", 50)}${stat("Fibre", "var(--green-t)", avg("fib"), "g", 10)}${stat("Carbs", "var(--orange-t)", avg("c"), "g", 0)}${stat("Fat", "var(--purple-t)", avg("f"), "g", 0)}</div>`;
-    h += `<div class="btn-row">${toBuy.length ? `<button class="btn blue" data-go="shop">Shopping list · ${toBuy.length}</button>` : ""}
+    h += `<div class="sect"><h2>Per portion</h2><span class="sub">${(n => n + (n === 1 ? " breakfast" : " breakfasts"))(sum(chosen.filter(r => r.meal === "Breakfast"), r => r.servings))}, ${(n => n + (n === 1 ? " lunch or dinner" : " lunches and dinners"))(sum(chosen.filter(r => r.meal === "Main"), r => r.servings))}</span></div>
+      <div class="stats">${stat("Calories", "var(--ink-2)", avg("kcal"), "kcal", 750)}${stat("Protein", "var(--ink-2)", avg("p"), "g", 50)}${stat("Fibre", "var(--ink-2)", avg("fib"), "g", 10)}${stat("Carbs", "var(--ink-2)", avg("c"), "g", 0)}${stat("Fat", "var(--ink-2)", avg("f"), "g", 0)}</div>`;
+    h += `<div class="btn-row">${toBuy.length ? `<button class="btn blue" data-go="shop">Shopping list (${toBuy.length})</button>` : ""}
       <button class="btn" data-go="cook">Cook day plan</button>
       ${cooked.length ? `<button class="btn plain" id="clear-cooked">Clear ${cooked.length} cooked</button>` : ""}</div>`;
     h += `<div class="sect"><h2>Veg I'm buying</h2></div><div class="chips" style="margin-top:0">
@@ -603,13 +614,13 @@ function weekView() {
   // suggestions
   const opts = suggestions();
   if (opts.length) {
-    h += `<div class="sect"><h2>${chosen.length ? "Add a set" : "Ideas for this week"}</h2><button class="act" id="shuffle" style="color:var(--green-t)">Shuffle</button></div>
+    h += `<div class="sect"><h2>${chosen.length ? "Add a set" : "Ideas for this week"}</h2><button class="act" id="shuffle">Shuffle</button></div>
       <div class="opts">` + opts.map((o, i) => {
         const list = [o.bf, o.a, o.b].filter(Boolean);
         const kcal = Math.round((T(o.a, "kcal") + T(o.b, "kcal")) / 2), p = Math.round((T(o.a, "p") + T(o.b, "p")) / 2);
         return `<div class="opt"><div class="opt-head"><h3>Option ${i + 1}</h3><span class="why">${esc(why(o))}</span></div>
           ${list.map(r => row(r)).join("")}
-          <div class="opt-foot"><span class="facts">Mains about ${kcal} kcal and ${p} g protein a portion · both done in about ${o.together} min</span>
+          <div class="opt-foot"><span class="facts">Mains about ${kcal} kcal and ${p} g protein a portion, both done in about ${o.together} min</span>
           <button class="btn small" data-use="${list.map(r => r.id).join(",")}">Use this</button></div></div>`;
       }).join("") + `</div><p class="note">Picked on the page from your favourites, what you've cooked lately, protein and fibre per calorie, and which mains can cook side by side. No AI involved.</p>`;
   }
@@ -622,7 +633,7 @@ function recipesView() {
   const chip = (attr, val, label, cur, extra = "") => `<button data-${attr}="${val}" aria-pressed="${cur === val}">${extra}${label}</button>`;
   return `<div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="Search recipes or ingredients" value="${esc(filter.q)}" autocomplete="off"></div>
-    <div class="chips" id="meal-chips"><button data-favs="1" aria-pressed="${filter.favs}"><span style="color:var(--pink)">♥</span>Favourites</button>
+    <div class="chips" id="meal-chips"><button data-favs="1" aria-pressed="${filter.favs}"><span class="heart">♥</span>Favourites</button>
       ${chip("meal", "all", "All", filter.meal)}${MEAL_ORDER.map(m => chip("meal", m, MEAL_LABEL[m], filter.meal, mealTile(m, true))).join("")}</div>
     <div class="chips" id="kit-chips">${chip("kit", "all", "Any kit", filter.kit)}${["oven", "hob", "af", "slow", "none"].map(k => chip("kit", k, KIT[k].name, filter.kit, `<span class="tile sm k-${k}">${KIT[k].icon}</span>`)).join("")}</div>
     <div id="results">${recipeResults()}</div>`;
@@ -636,7 +647,7 @@ function recipeResults() {
   let h = "";
   MEAL_ORDER.concat([...new Set(shown.map(r => r.meal))].filter(m => !MEAL_ORDER.includes(m))).forEach(m => {
     const rows = shown.filter(r => r.meal === m).sort((a, b) => isFav(b.id) - isFav(a.id));
-    if (rows.length) h += `<div class="sect"><h2>${esc(MEAL_LABEL[m] || m)}</h2><span class="sub">${rows.length}</span></div><div class="card">` + rows.map(r => row(r, { pick: true })).join("") + `</div>`;
+    if (rows.length) h += `<div class="sect m-${esc(m)}"><h2>${esc(MEAL_LABEL[m] || m)}</h2><span class="sub">${rows.length}</span></div><div class="card m-${esc(m)}">` + rows.map(r => row(r, { pick: true })).join("") + `</div>`;
   });
   return h;
 }
@@ -652,7 +663,7 @@ function recipeView(r) {
   const v = V(r), s = st(r.id), picked = isPicked(r.id);
   const ings = r.ing.concat(vegIng(r)).map(i => i.s ? `<li class="sub">${esc(i.s)}</li>` : `<li${i.veg ? ' class="veg"' : ""}><span class="q">${esc(i.q)}</span><span>${esc(i.n)}</span></li>`).join("");
   const free = kitOf(r).length ? ["oven", "hob", "af"].filter(k => !kitOf(r).includes(k)).map(k => KIT[k].name.toLowerCase()) : [];
-  let h = `<div class="hero c-${esc(r.meal)}"><div class="kind">${esc(MEAL_LABEL[r.meal] || r.meal)}${r.protein && r.protein !== "None" ? " · " + esc(r.protein) : ""}</div>
+  let h = `<div class="hero c-${esc(r.meal)}"><div class="kind">${esc(MEAL_LABEL[r.meal] || r.meal)}${r.protein && r.protein !== "None" ? ", " + esc(r.protein.toLowerCase()) : ""}</div>
       <h2>${esc(r.name)}</h2>
       <div class="facts"><span>Makes ${r.servings}</span>${r.time ? `<span>${esc(r.time)}</span>` : ""}${r.grams ? `<span>~${r.grams} g a portion${r.gEst ? " (est.)" : ""}</span>` : ""}</div></div>
     <div class="macros">
@@ -663,16 +674,16 @@ function recipeView(r) {
       <div class="macro"><div class="k" style="color:var(--purple-t)">Fat</div><div class="v">${Math.round(T(r, "f"))}</div></div></div>
     <div class="btn-row">
       <button class="btn${picked ? " plain" : ""}" data-pick="${r.id}">${picked ? "Remove from this week" : "Add to this week"}</button>
-      <button class="btn plain" data-fav="${r.id}" style="flex:0 0 auto;color:var(--pink)">${isFav(r.id) ? "♥ Favourite" : "♡ Favourite"}</button></div>
+      <button class="btn plain" data-fav="${r.id}" style="flex:0 0 auto">${isFav(r.id) ? '<span class="heart">♥</span> Favourite' : "♡ Favourite"}</button></div>
     ${picked ? `<div class="btn-row" style="margin-top:10px">${!s.bought ? `<button class="btn small blue" data-bought="${r.id}">I bought the groceries</button>` : ""}
       <button class="btn small${s.cooked ? " plain" : ""}" data-cooked="${r.id}" data-on="${!s.cooked}">${s.cooked ? "Not cooked yet" : "I cooked it"}</button></div>
       <p class="note">${s.cooked ? "Cooked " + esc(dayLabel(s.cooked)) + "." : s.bought ? "Groceries bought " + esc(dayLabel(s.bought)) + ", not cooked yet." : "In this week's plan, not bought yet."}</p>` : ""}
     <div class="sect"><h2>Kit</h2><span class="sub">${free.length ? "Free for a second dish: " + free.join(", ") : kitOf(r).length ? "" : "No cooking"}</span></div>${kitchenDiagram([r])}
-    <div class="sect"><h2>Ingredients</h2>${vegIn(r) ? `<span class="badge b-veg">Veg cooked in</span>` : ""}</div><div class="card"><ul class="ing">${ings}</ul></div>`;
-  if (v && v.how) h += `<p class="note" style="color:var(--green-t)"><b>${v.fruit ? "Fruit" : "Veg"}:</b> ${esc(v.how)}</p>`;
+    <div class="sect"><h2>Ingredients</h2>${vegIn(r) ? `<span class="badge b-veg">Veg cooked in</span>` : ""}</div><div class="card m-${esc(r.meal)}"><ul class="ing">${ings}</ul></div>`;
+  if (v && v.how) h += `<p class="note" style="color:var(--good)"><b>${v.fruit ? "Fruit" : "Veg"}:</b> ${esc(v.how)}</p>`;
   h += `<div class="sect"><h2>Method</h2></div><div class="card"><ol class="steps">${r.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>`;
-  const notes = [["Keeping & reheating", r.store, "var(--blue-t)"], ["Getting it to 550–750 kcal", r.tune, "var(--orange-t)"],
-                 [r.cook !== "Air fryer" && r.af ? "In the air fryer" : "", r.af, "var(--orange-t)"], ["Worth knowing", r.flag, "var(--red-t)"]].filter(n => n[0] && n[1]);
+  const notes = [["Keeping & reheating", r.store, "var(--ink)"], ["Getting it to 550–750 kcal", r.tune, "var(--ink)"],
+                 [r.cook !== "Air fryer" && r.af ? "In the air fryer" : "", r.af, "var(--af-t)"], ["Worth knowing", r.flag, "var(--warn)"]].filter(n => n[0] && n[1]);
   if (notes.length) h += `<div class="sect"><h2>Notes</h2></div><div class="card">` + notes.map(n => `<div class="text"><span class="k" style="color:${n[2]}">${esc(n[0])}</span>${esc(n[1])}</div>`).join("") + `</div>`;
   if (r.src && r.src.u) h += `<p class="note">Adapted from <a href="${esc(r.src.u)}" target="_blank" rel="noopener">${esc(r.src.t || r.src.u)}</a>${r.added ? " · added by " + esc(r.added) : ""}</p>`;
   return h;
@@ -691,7 +702,7 @@ function shopView() {
   const total = list.cats.reduce((a, c) => a + c.items.length, 0);
   const done = list.cats.reduce((a, c) => a + c.items.filter(e => checked.has(e.label + "|" + e.fam)).length, 0);
   let h = `<div class="sect"><h2>Shopping</h2><span class="sub">${done} of ${total}</span></div>
-    <div class="bar" style="height:8px;margin:0 4px"><i style="width:${total ? Math.round(done / total * 100) : 0}%;background:var(--blue)"></i></div>
+    <div class="bar" style="height:8px;margin:0 4px"><i style="width:${total ? Math.round(done / total * 100) : 0}%"></i></div>
     <p class="note">For ${chosen.map(r => esc(r.name)).join(", ")}.</p>`;
   list.cats.forEach(c => {
     h += `<div class="cat-title"><span class="tile sm" style="background:${CAT_COLOUR[c.cat] || "var(--gray)"}"></span>${esc(c.cat)}</div><div class="card">` + c.items.map(e => {
@@ -700,7 +711,7 @@ function shopView() {
       return `<label class="check"><input type="checkbox" data-check="${esc(key)}"${checked.has(key) ? " checked" : ""}><span class="item"><span class="q">${esc(e.qty)}</span>${esc(e.label)}${tags ? `<div class="tags">${tags}</div>` : ""}</span></label>`;
     }).join("") + `</div>`;
   });
-  if (list.staples.length) h += `<div class="cat-title"><span class="tile sm" style="background:var(--orange)"></span>Spice rack: check before you buy</div><div class="card"><div class="text">${list.staples.map(esc).join(" · ")}</div></div>`;
+  if (list.staples.length) h += `<div class="cat-title"><span class="tile sm" style="background:#DDB08A"></span>Spice rack: check before you buy</div><div class="card"><div class="text">${list.staples.map(esc).join(" · ")}</div></div>`;
   if (list.fresh) h += `<p class="note">“Use first” veg keeps 3–5 days: buy it a day or two before you cook, and cook those recipes first.</p>`;
   if (list.merges) h += `<p class="note">${list.merges} duplicate line${list.merges === 1 ? "" : "s"} combined; ranges buy the larger amount.</p>`;
   h += `<div class="btn-row"><button class="btn blue" id="all-bought">I bought these</button></div>
@@ -728,7 +739,7 @@ function cookView() {
       k.filter(x => x in single).forEach(x => single[x] = end);
       return { r, start, end, k };
     });
-    const colours = { oven: "var(--red)", hob: "var(--blue)", af: "var(--orange)", slow: "var(--brown)" };
+    const colours = { oven: "var(--oven)", hob: "var(--hob)", af: "var(--af)", slow: "var(--slow)" };
     if (placed.length) {
       const span = Math.max(30, ...placed.map(p => p.end));
       const len = m => m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + m % 60 + " min" : "");
@@ -744,7 +755,7 @@ function cookView() {
         const veg = p.r.meal !== "Breakfast" && vegIn(p.r) ? " Veg cooks in with it." : "";
         return `<li><b>${when}:</b> <a href="#recipe/${p.r.id}" data-open="${p.r.id}">${esc(p.r.name)}</a>, ${kit}, ${esc(p.r.time || minutes(p.r) + " min")}.${veg}</li>`;
       }).join("") + `</ol></div>`;
-      if (ovens.length > 1) h += `<p class="note" style="color:var(--red-t)">${ovens.length} dishes share the oven${new Set(temps).size > 1 ? ` at different temperatures (${[...new Set(temps)].join("°C, ")}°C): use the middle one and check the hotter dish a few minutes late` : ""}.</p>`;
+      if (ovens.length > 1) h += `<p class="note" style="color:var(--oven-t)">${ovens.length} dishes share the oven${new Set(temps).size > 1 ? ` at different temperatures (${[...new Set(temps)].join("°C, ")}°C): use the middle one and check the hotter dish a few minutes late` : ""}.</p>`;
       h += `<p class="note">Start the longest one first and the rest while it cooks. Times are each recipe’s total, so treat it as a guide.</p>`;
     }
     if (none.length) h += `<div class="sect"><h2>No cooking</h2><span class="sub">any time</span></div><div class="card">` + none.map(r => row(r)).join("") + `</div>`;
@@ -1083,7 +1094,8 @@ window.addEventListener("hashchange", () => {
   } catch (e) { const b = local.get("base", {}); BASE = b.recipes || []; TOPUPS = b.topups || []; }
   mergeRecipes();
   render();
-  if (!(await Cloud.connect().catch(() => false))) { setSync("On this device only"); return; }
+  // ?local: this device only, no sign-in (used for test screenshots)
+  if (/[?&]local\b/.test(location.search) || !(await Cloud.connect().catch(() => false))) { setSync("On this device only"); return; }
   setSync("Syncing…");
   try {
     const [p, u, c] = await Promise.all([Cloud.read("cook/plan"), Cloud.read("cook/ui"), Cloud.read("cook/recipes")]);
