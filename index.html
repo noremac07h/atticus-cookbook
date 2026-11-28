@@ -24,8 +24,9 @@
     --line: #DCDCDF; --line-2: #EAEAEC; --fill: #E6E6E9;
     --oven: #D2483E; --hob: #2F69D0; --af: #DB8226;
     --oven-t: #AE352C; --hob-t: #2453A8; --af-t: #A35A10;
-    --Breakfast: #E0B35E; --Main: #74AD8B; --Base: #A08FCB;
-    --Breakfast-t: #80591A; --Main-t: #2C5E45; --Base-t: #57478A;
+    --Breakfast: #E0B35E; --Main: #8C9BB8; --Base: #A08FCB;
+    --Breakfast-t: #80591A; --Main-t: #3D4A66; --Base-t: #57478A;
+    --Breakfast-bg: #FDF6EA; --Main-bg: #F1F3F8; --Base-bg: #F4F1FA;
     --good: #2C5E45; --warn: #AE352C;
     --display: "Bricolage Grotesque", ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
@@ -36,8 +37,9 @@
       --line: #313134; --line-2: #262628; --fill: #2A2A2D;
       --oven: #E5675D; --hob: #5B8CE6; --af: #E89A4A;
       --oven-t: #F08A81; --hob-t: #8DB0F0; --af-t: #F0B271;
-      --Breakfast: #C79A45; --Main: #5E9C78; --Base: #8C7BBE;
-      --Breakfast-t: #E8C27C; --Main-t: #9CCDB0; --Base-t: #C3B6E8;
+      --Breakfast: #C79A45; --Main: #7A89A8; --Base: #8C7BBE;
+      --Breakfast-t: #E8C27C; --Main-t: #B4C0DA; --Base-t: #C3B6E8;
+      --Breakfast-bg: #24211B; --Main-bg: #1E2028; --Base-bg: #221F2A;
       --good: #9CCDB0; --warn: #F08A81;
     }
   }
@@ -97,9 +99,9 @@
 
   /* meal boards: a colour frame holding chunky cards */
   .mboard { margin-top: 18px; border: 2px solid var(--line); border-radius: 20px; padding: 6px 10px 10px; }
-  .mboard.m-Breakfast { border-color: var(--Breakfast); background: color-mix(in srgb, var(--Breakfast) 7%, transparent); --accent: var(--Breakfast); }
-  .mboard.m-Main { border-color: var(--Main); background: color-mix(in srgb, var(--Main) 7%, transparent); --accent: var(--Main); }
-  .mboard.m-Base { border-color: var(--Base); background: color-mix(in srgb, var(--Base) 7%, transparent); --accent: var(--Base); }
+  .mboard.m-Breakfast { border-color: var(--Breakfast); background: var(--Breakfast-bg); --accent: var(--Breakfast); }
+  .mboard.m-Main { border-color: var(--Main); background: var(--Main-bg); --accent: var(--Main); }
+  .mboard.m-Base { border-color: var(--Base); background: var(--Base-bg); --accent: var(--Base); }
   .mboard > header { display: flex; align-items: center; gap: 9px; padding: 8px 6px 10px; }
   .mboard > header h2 { margin: 0; font: 700 19px/1.2 var(--display); letter-spacing: -.015em; }
   .mboard.m-Breakfast > header h2 { color: var(--Breakfast-t); } .mboard.m-Main > header h2 { color: var(--Main-t); } .mboard.m-Base > header h2 { color: var(--Base-t); }
@@ -195,9 +197,9 @@
 
   /* recipe page */
   .hero { margin-top: 20px; border-radius: 22px; padding: 18px 18px 16px; border: 2px solid var(--line); background: var(--surface); }
-  .hero.m-Breakfast { border-color: var(--Breakfast); background: color-mix(in srgb, var(--Breakfast) 8%, var(--surface)); }
-  .hero.m-Main { border-color: var(--Main); background: color-mix(in srgb, var(--Main) 8%, var(--surface)); }
-  .hero.m-Base { border-color: var(--Base); background: color-mix(in srgb, var(--Base) 8%, var(--surface)); }
+  .hero.m-Breakfast { border-color: var(--Breakfast); background: var(--Breakfast-bg); }
+  .hero.m-Main { border-color: var(--Main); background: var(--Main-bg); }
+  .hero.m-Base { border-color: var(--Base); background: var(--Base-bg); }
   .hero .kind { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; color: var(--ink-2); }
   .hero h2 { margin: 8px 0 6px; font: 750 clamp(28px, 6vw, 40px)/1.04 var(--display); letter-spacing: -.035em; text-wrap: balance; }
   .hero .facts { font-size: 14.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 16px; }
