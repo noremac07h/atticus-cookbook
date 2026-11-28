@@ -135,6 +135,25 @@
   .sc-have { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 14.5px; }
   .sc-have input { width: 90px; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; background: var(--raised); font-size: 15px; }
   .sc-fridge { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14.5px; }
+  .tabs button[data-view="pantry"] .dot { display: none; }
+  .pitem { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line-2); flex-wrap: wrap; }
+  .pitem .main { flex: 1 1 140px; min-width: 0; }
+  .pitem .name { font-weight: 600; font-size: 15px; }
+  .pitem .tags { font-size: 12.5px; color: var(--ink-2); }
+  .pitem .tags .first { color: var(--warn); font-weight: 650; }
+  .lvl { display: inline-flex; background: var(--fill); border-radius: 9px; padding: 2px; }
+  .lvl button { border: 0; background: none; border-radius: 7px; padding: 4px 9px; font-size: 12.5px; font-weight: 650; color: var(--ink-2); }
+  .lvl button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .pgone { display: inline-flex; gap: 6px; }
+  .pgone button { border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 4px 9px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .scanbox { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+  @media (min-width: 700px) { .scanbox { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+  .video { position: relative; border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; }
+  .video video { width: 100%; height: 100%; object-fit: cover; }
+  .video .aim { position: absolute; left: 12%; right: 12%; top: 36%; bottom: 36%; border: 2px solid rgba(255,255,255,.85); border-radius: 12px; }
+  .scanlog { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+  .scanlog div { padding: 4px 0; border-top: 1px solid var(--line-2); }
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70; background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; }
   .groupby { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--ink-2); font-weight: 600; }
   .jump { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px 4px; }
   .jump a { text-decoration: none; font-size: 13.5px; font-weight: 650; color: var(--Main-t); background: var(--raised); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; }
@@ -337,6 +356,7 @@
       <button data-view="recipes" aria-pressed="false"><i class="dot" style="background:var(--orange)"></i>Recipes</button>
       <button data-view="shop" aria-pressed="false"><i class="dot" style="background:var(--blue)"></i>Shopping</button>
       <button data-view="cook" aria-pressed="false"><i class="dot" style="background:var(--red)"></i>Cook day</button>
+      <button data-view="pantry" aria-pressed="false"><i class="dot"></i>Pantry</button>
     </nav>
   </div></header>
 <div class="page">
@@ -344,6 +364,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js" defer></script>
 <script>
 "use strict";
 
@@ -436,6 +457,52 @@ let plan = normalisePlan(local.get("plan", {}));
    the tracker: eating a portion is one log entry pointing at its batch, and
    "portions left" is always worked out from the two, never stored. */
 let batches = local.get("batches", { items: [] });
+/* The pantry (cook/pantry): what's in the kitchen, at a rough level
+   (full / some / low). Fresh food gets an expected life from its aisle, so
+   anything past it shows as "check". Atticus reads and updates it too. */
+let pantry = local.get("pantry", { items: [] });
+const LIFE = { "Fish": 2, "Meat": 3, "Produce": 7, "Dairy & eggs": 10 };
+function pantryLabel(name) { const c = canonicalise(name); return c ? c : { label: name.charAt(0).toUpperCase() + name.slice(1), cat: null }; }
+function lifeOf(item) { if (SHORT_LIFE.includes(item.label)) return 4; return LIFE[item.cat] || null; }
+const ageDays = d => Math.round((new Date(today() + "T12:00:00") - new Date(d + "T12:00:00")) / 864e5);
+const staleItem = it => { const l = lifeOf(it); return l != null && ageDays(it.added) > l; };
+function inPantry(label, exact) {
+  const l = label.toLowerCase();
+  // a whole-word match ("Chicken thighs" ↔ "chicken thighs, boneless"), never "garlic" ↔ "garlic powder"
+  const words = x => x.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 2);
+  return (pantry.items || []).find(it => {
+    const a = it.label.toLowerCase(), n = it.name.toLowerCase();
+    if (a === l || n === l) return true;
+    if (exact) return false;
+    const lw = words(l), aw = words(a);
+    return lw.length && aw.length && (lw.every(w => aw.includes(w)) || aw.every(w => lw.includes(w))) && !/powder|dried|ground|flakes/.test(l + " " + a);
+  });
+}
+function savePantry(fn) {
+  pantry = fn(JSON.parse(JSON.stringify(pantry))); local.set("pantry", pantry); render();
+  if (!Cloud.online) return;
+  saving++; setSync("Saving…");
+  Cloud.change("cook/pantry", d => fn(d && d.items ? d : { items: [] }))
+    .then(d => { if (d) { pantry = d; local.set("pantry", pantry); } }, () => setSync("Not saved: offline"))
+    .finally(() => { if (--saving === 0) { setSync(""); render(); } });
+}
+function addToPantry(names, extra = {}) {
+  const d = today();
+  savePantry(doc => {
+    names.forEach(raw => {
+      const name = String(raw).trim(); if (!name) return;
+      const c = pantryLabel(name);
+      const ex = (doc.items || []).find(it => it.label.toLowerCase() === c.label.toLowerCase());
+      if (ex) Object.assign(ex, { level: "full", added: d }, extra.barcode ? { barcode: extra.barcode } : {});
+      else (doc.items = doc.items || []).push(Object.assign({ id: "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name.charAt(0).toUpperCase() + name.slice(1), label: c.label, cat: c.cat || extra.cat || "Other", level: "full", added: d }, extra));
+    });
+    return doc;
+  });
+}
+function pantryGone(id, how) {
+  savePantry(doc => { const it = (doc.items || []).find(x => x.id === id); doc.items = (doc.items || []).filter(x => x.id !== id);
+    if (it) doc.gone = (doc.gone || []).concat({ name: it.name, how, d: today() }).slice(-60); return doc; });
+}
 let foodLogs = local.get("foodlogs", {});   // "YYYY-MM" → { days: {} } (food/log/YYYY-MM, shared with Plate)
 const monthKey = d => d.slice(0, 7);
 const recentMonths = () => [...new Set([0, -35].map(n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d).slice(0, 7); }))];
@@ -727,6 +794,7 @@ function suggestions(n = 3) {
    Views. The page reopens on whatever was open last.
    ================================================================ */
 function go(view, recipe) {
+  if (view !== "pantry") stopPantryScan();
   if (view === "recipe") { ui.from = ui.view === "recipe" ? ui.from : ui.view; ui.recipe = recipe; }
   ui.view = view;
   saveUI();
@@ -743,12 +811,14 @@ function render() {
   document.getElementById("mark").hidden = !!r;
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === ui.view)));
   if (r) {
-    document.getElementById("back-label").textContent = { week: "This week", recipes: "Recipes", shop: "Shopping", cook: "Cook day" }[ui.from] || "Back";
+    document.getElementById("back-label").textContent = { week: "This week", recipes: "Recipes", shop: "Shopping", cook: "Cook day", pantry: "Pantry" }[ui.from] || "Back";
     main.innerHTML = recipeView(r);
     return;
   }
-  if (!["week", "recipes", "shop", "cook"].includes(ui.view)) ui.view = "week";
-  main.innerHTML = ({ week: weekView, recipes: recipesView, shop: shopView, cook: cookView })[ui.view]();
+  if (!["week", "recipes", "shop", "cook", "pantry"].includes(ui.view)) ui.view = "week";
+  const liveCam = scanning && ui.view === "pantry" ? document.getElementById("pcam") : null;
+  main.innerHTML = ({ week: weekView, recipes: recipesView, shop: shopView, cook: cookView, pantry: pantryView })[ui.view]();
+  if (liveCam) { const fresh = document.getElementById("pcam"); if (fresh) fresh.replaceWith(liveCam); }
 }
 
 /* ---------- pieces ---------- */
@@ -954,15 +1024,26 @@ function shopView() {
   let h = `<div class="sect"><h2>Shopping</h2><span class="sub">${done} of ${total} in the basket</span></div>
     <div class="progress"><i style="width:${total ? Math.round(done / total * 100) : 0}%"></i></div>
     <p class="note">For ${chosen.map(r => esc(r.name)).join(", ")}.</p>`;
+  // What the pantry already covers: full or some, and still fresh, is "have";
+  // low or past its days is "double-check"; everything else is to buy.
+  const status = e => { const it = inPantry(e.label); return !it ? "buy" : (it.level === "low" || staleItem(it)) ? "check" : "have"; };
+  const haveList = [];
   h += `<div class="aisles">`;
   list.cats.forEach(c => {
-    h += `<section class="aisle a-${esc(c.cat.replace(/\W+/g, ""))}"><header><h3>${esc(c.cat)}</h3><span class="sub">${c.items.length}</span></header>` + c.items.map(e => {
-      const key = e.label + "|" + e.fam;
-      const tags = [e.from.size > 1 ? e.from.size + " recipes" : "", e.heads ? "about " + e.heads : "", e.first ? '<span class="first">use first</span>' : ""].filter(Boolean).join(", ");
+    const rows = c.items.filter(e => status(e) !== "have");
+    c.items.filter(e => status(e) === "have").forEach(e => haveList.push(e));
+    if (!rows.length) return;
+    h += `<section class="aisle a-${esc(c.cat.replace(/\W+/g, ""))}"><header><h3>${esc(c.cat)}</h3><span class="sub">${rows.length}</span></header>` + rows.map(e => {
+      const key = e.label + "|" + e.fam, chk = status(e) === "check", it = inPantry(e.label);
+      const tags = [chk ? `<span class="first">in the pantry (${it.level === "low" ? "low" : ageDays(it.added) + " days old"}): double-check</span>` : "", e.from.size > 1 ? e.from.size + " recipes" : "", e.heads ? "about " + e.heads : "", e.first ? '<span class="first">use first</span>' : ""].filter(Boolean).join(", ");
       return `<label class="check"><input type="checkbox" data-check="${esc(key)}"${checked.has(key) ? " checked" : ""}><span class="item"><span class="q">${esc(e.qty)}</span>${esc(e.label)}${tags ? `<div class="tags">${tags}</div>` : ""}</span></label>`;
     }).join("") + `</section>`;
   });
-  if (list.staples.length) h += `<section class="aisle a-Spices"><header><h3>Spice rack</h3><span class="sub">check before you buy</span></header><div class="text">${list.staples.map(esc).join(", ")}</div></section>`;
+  if (list.staples.length) {
+    const have = list.staples.filter(x => inPantry(x, true)), need = list.staples.filter(x => !inPantry(x, true));
+    h += `<section class="aisle a-Spices"><header><h3>Spice rack</h3><span class="sub">${need.length ? "check before you buy" : "all in the pantry"}</span></header><div class="text">${need.length ? `<b>Not in the pantry:</b> ${need.map(esc).join(", ")}` : ""}${have.length ? `<div class="tags" style="margin-top:4px">You have: ${have.map(esc).join(", ")}</div>` : ""}</div></section>`;
+  }
+  if (haveList.length) h += `<section class="aisle"><header><h3>Already in your pantry</h3><span class="sub">${haveList.length}, no need to buy</span></header><div class="text">${haveList.map(e => esc(e.label) + ` <span class="tags">(${esc(e.qty)})</span>`).join(", ")}</div></section>`;
   h += `</div>`;
   if (list.fresh) h += `<p class="note">“Use first” veg keeps 3–5 days: buy it a day or two before you cook, and cook those recipes first.</p>`;
   if (list.merges) h += `<p class="note">${list.merges} duplicate line${list.merges === 1 ? "" : "s"} combined; ranges buy the larger amount.</p>`;
@@ -970,6 +1051,54 @@ function shopView() {
     <p class="note">Marks ${chosen.length === 1 ? "this recipe" : "these " + chosen.length + " recipes"} as bought today, so This week shows what they were for until you cook them.</p>`;
   return h;
 }
+
+let toastT; function toast(t) { let el = document.querySelector(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; document.body.appendChild(el); } el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2400); }
+/* ---------- Pantry ---------- */
+let scanReader = null, scanning = false, scanned = [];
+function pantryView() {
+  const items = pantry.items || [];
+  const suggestions = [...new Set(CANON.filter(c => c[1]).map(c => c[1]).concat(R.flatMap(r => r.ing.filter(i => i.n).map(i => pantryLabel(i.n).label))))].sort();
+  let h = `<div class="sect"><h2>Pantry</h2><span class="sub">${items.length} item${items.length === 1 ? "" : "s"}${items.filter(staleItem).length ? `, ${items.filter(staleItem).length} to check` : ""}</span><button class="act" id="scan-toggle">${scanning ? "Stop scanning" : "Scan items"}</button></div>
+    ${scanning ? `<div class="scanbox"><div class="video"><video id="pcam" playsinline muted></video><div class="aim"></div></div>
+      <div class="scanlog"><b>Scanning: each barcode goes straight in.</b>${scanned.length ? scanned.slice(-6).reverse().map(x => `<div>${esc(x)}</div>`).join("") : `<div class="note" style="margin:6px 0 0">Hold a barcode in the box.</div>`}</div></div>` : ""}
+    <div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg>
+      <input id="pantry-add" list="pantry-sugg" placeholder="Add items: type a few, separated by commas, then Enter" autocomplete="off"><datalist id="pantry-sugg">${suggestions.map(x => `<option value="${esc(x)}">`).join("")}</datalist></div>`;
+  if (!items.length) return h + `<div class="card" style="margin-top:14px"><div class="empty">Nothing in the pantry yet. Scan your cupboards, type what you have, or tell Atticus. When you tap “I bought these” on the shopping list, those go in too.</div></div>`;
+  const groups = {};
+  items.forEach(it => (groups[it.cat || "Other"] = groups[it.cat || "Other"] || []).push(it));
+  h += `<div class="aisles" style="margin-top:6px">` + CAT_ORDER.concat(Object.keys(groups).filter(c => !CAT_ORDER.includes(c)).sort()).filter(c => groups[c]).map(c =>
+    `<section class="aisle a-${esc(c.replace(/\W+/g, ""))}"><header><h3>${esc(c)}</h3><span class="sub">${groups[c].length}</span></header>` +
+    groups[c].sort((a, b) => a.name.localeCompare(b.name)).map(it => {
+      const stale = staleItem(it), life = lifeOf(it);
+      return `<div class="pitem"><div class="main"><div class="name">${esc(it.name)}</div><div class="tags">${stale ? `<span class="first">check: ${ageDays(it.added)} days old</span>` : life ? `bought ${esc(dayLabel(it.added))}` : `since ${esc(dayLabel(it.added))}`}</div></div>
+        <div class="lvl">${["full", "some", "low"].map(l => `<button data-level="${it.id}" data-l="${l}" aria-pressed="${it.level === l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join("")}</div>
+        <div class="pgone"><button data-gone-item="${it.id}" data-how="finished" title="Used it up">Finished</button><button data-gone-item="${it.id}" data-how="tossed" title="Threw it out">Tossed</button></div></div>`;
+    }).join("") + `</section>`).join("") + `</div>`;
+  return h + `<p class="note">Fish keeps about 2 days, meat 3, salad veg 4, other veg a week, dairy 10: past that it says “check”. Tell Atticus “we're out of rice” or “binned the spinach” and it updates this.</p>`;
+}
+function startPantryScan() {
+  const begin = () => {
+    if (!window.ZXing) return setTimeout(begin, 200);
+    const video = document.getElementById("pcam"); if (!video) return;
+    const hints = new Map(); hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.EAN_13, ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.UPC_A, ZXing.BarcodeFormat.UPC_E]);
+    scanReader = new ZXing.BrowserMultiFormatReader(hints);
+    let last = "", lastAt = 0;
+    scanReader.decodeFromConstraints({ video: { facingMode: "environment" } }, video, res => {
+      if (!res) return;
+      const code = res.getText(), now = Date.now();
+      if (code === last && now - lastAt < 4000) return;   // the same item still in view
+      last = code; lastAt = now;
+      fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,brands,categories_tags`).then(r => r.json()).then(d => {
+        const name = d && d.status === 1 && d.product && d.product.product_name ? d.product.product_name : null;
+        if (name) { addToPantry([name], { barcode: code }); scanned.push(name); }
+        else { const typed = prompt("Not in the product database. What is it?"); if (typed) { addToPantry([typed], { barcode: code }); scanned.push(typed); } }
+        const log = document.querySelector(".scanlog"); if (log) log.innerHTML = `<b>Scanning: each barcode goes straight in.</b>` + scanned.slice(-6).reverse().map(x => `<div>${esc(x)}</div>`).join("");
+      }).catch(() => {});
+    }).catch(() => { stopPantryScan(); alert("Camera not available: allow camera access, or type items instead."); });
+  };
+  begin();
+}
+function stopPantryScan() { scanning = false; if (scanReader) { try { scanReader.reset(); } catch (e) {} scanReader = null; } }
 
 /* ---------- Cook day ---------- */
 function cookView() {
@@ -1315,10 +1444,23 @@ mainEl.addEventListener("click", e => {
   const grp = t.closest("[data-group]"); if (grp) { filter.group = grp.dataset.group; local.set("group", filter.group); render(); return; }
   const jump = t.closest("[data-jump]"); if (jump) { e.preventDefault(); const el = document.getElementById(jump.dataset.jump); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - document.querySelector("header.top").offsetHeight - 12, behavior: "smooth" }); return; }
   if (t.closest("#shuffle")) { shuffle++; render(); return; }
-  if (t.closest("#all-bought")) { markBought(plan.picked.filter(id => !st(id).bought)); go("week"); return; }
+  if (t.closest("#all-bought")) {
+    // what was bought goes into the pantry: the ticked items, or everything still to buy if nothing was ticked
+    const chosen = plan.picked.map(byId).filter(r => r && !st(r.id).bought);
+    const list = buildShoppingList(chosen.map(scaled)), all = list.cats.flatMap(c => c.items.map(e => Object.assign({ cat: c.cat }, e)));
+    const toBuy = all.filter(e => { const it = inPantry(e.label); return !it || it.level === "low" || staleItem(it); });
+    const ticked = all.filter(e => plan.checked.includes(e.label + "|" + e.fam));
+    const bought = ticked.length ? ticked : toBuy;
+    bought.forEach(e => addToPantry([e.label], { cat: e.cat }));
+    markBought(plan.picked.filter(id => !st(id).bought)); go("week"); toast && toast(`${bought.length} item${bought.length === 1 ? "" : "s"} added to the pantry`); return;
+  }
+  if (t.closest("#scan-toggle")) { if (scanning) { stopPantryScan(); render(); } else { scanned = []; scanning = true; render(); startPantryScan(); } return; }
+  const lv = t.closest("[data-level]"); if (lv) { const id = lv.dataset.level, l = lv.dataset.l; savePantry(doc => { (doc.items || []).forEach(x => { if (x.id === id) x.level = l; }); return doc; }); return; }
+  const gi = t.closest("[data-gone-item]"); if (gi) { pantryGone(gi.dataset.goneItem, gi.dataset.how); return; }
   if (t.closest("#clear-cooked")) { clearCooked(); return; }
 });
 mainEl.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.id === "pantry-add") { const names = e.target.value.split(",").map(x => x.trim()).filter(Boolean); if (names.length) { addToPantry(names); e.target.value = ""; setTimeout(() => { const i = document.getElementById("pantry-add"); if (i) i.focus(); }, 30); } return; }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches(".row.tap, .rc")) { e.preventDefault(); go("recipe", e.target.dataset.open); }
 });
 mainEl.addEventListener("change", e => {
@@ -1335,14 +1477,14 @@ mainEl.addEventListener("input", e => { if (e.target.id === "q") { filter.q = e.
 window.addEventListener("hashchange", () => {
   const h = location.hash.slice(1);
   if (h.startsWith("recipe/")) { if (ui.view !== "recipe" || ui.recipe !== h.slice(7)) go("recipe", h.slice(7)); }
-  else if (["week", "recipes", "shop", "cook"].includes(h) && h !== ui.view) go(h);
+  else if (["week", "recipes", "shop", "cook", "pantry"].includes(h) && h !== ui.view) go(h);
 });
 
 /* ---------- start: open where you left off ---------- */
 (async function start() {
   const h = location.hash.slice(1);
   if (h.startsWith("recipe/")) { ui.from = ui.view === "recipe" ? ui.from : ui.view; ui.view = "recipe"; ui.recipe = h.slice(7); }
-  else if (["week", "recipes", "shop", "cook"].includes(h)) ui.view = h;
+  else if (["week", "recipes", "shop", "cook", "pantry"].includes(h)) ui.view = h;
   try {
     const data = await fetch("recipes.json", { cache: "no-cache" }).then(r => r.json());
     BASE = data.recipes || []; TOPUPS = data.topups || [];
@@ -1357,6 +1499,8 @@ window.addEventListener("hashchange", () => {
     const months = recentMonths();
     const [p, u, c, bt, ...fl] = await Promise.all([Cloud.read("cook/plan"), Cloud.read("cook/ui"), Cloud.read("cook/recipes"), Cloud.read("cook/batches")].concat(months.map(m => Cloud.read("food/log/" + m))));
     if (bt) { batches = bt; local.set("batches", bt); }
+    const pt = await Cloud.read("cook/pantry").catch(() => null);
+    if (pt) { pantry = pt; local.set("pantry", pantry); }
     months.forEach((m, i) => { foodLogs[m] = fl[i] || { days: {} }; });
     local.set("foodlogs", foodLogs);
     if (c) { custom = c; local.set("recipes", custom); mergeRecipes(); }
@@ -1368,6 +1512,7 @@ window.addEventListener("hashchange", () => {
   render();
   Cloud.watch((path, data) => {
     if (path === "cook/plan" && data && !saving) { plan = normalisePlan(data); local.set("plan", plan); render(); }
+    if (path === "cook/pantry" && data && !saving) { pantry = data; local.set("pantry", pantry); render(); }
     if (path === "cook/batches" && data && !saving) { batches = data; local.set("batches", data); render(); }
     if (path.startsWith("food/log/") && data && !saving) { foodLogs[path.slice(9)] = data; local.set("foodlogs", foodLogs); render(); }
     if (path === "cook/recipes" && data) { custom = data; local.set("recipes", custom); mergeRecipes(); render(); }
