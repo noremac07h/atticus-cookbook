@@ -16,30 +16,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&display=swap">
 <style>
-  /* Kitchen-kit system: the oven, hob and air fryer colours are the only
-     strong colours. Everything else is cool stone and charcoal; meal types
-     are told apart by faint tinted borders, not fills. */
+  /* Kitchen board. Colour carries meaning: oven red, hob blue, air fryer
+     orange for kit; amber, sage and lavender frames for breakfast, lunch &
+     dinner, and bases. Fills stay soft tints; strength comes from frames. */
   :root {
-    --bg: #ECEEEC; --surface: #FAFBFA; --raised: #FFFFFF; --ink: #1E2628; --ink-2: #56636A; --ink-3: #8A959B;
-    --line: #D9DEDC; --line-2: #E6EAE8; --fill: #E3E7E5;
-    --oven: #D2483E; --hob: #2F69D0; --af: #DB8226; --slow: #8C6B4A; --none: #8A959B;
-    --oven-t: #B0362D; --hob-t: #2453A8; --af-t: #A85D12; --slow-t: #6E5236;
-    --m-Breakfast: #E3C79A; --m-Main: #B7CFC0; --m-Base: #CBC2DC;
-    --m-Breakfast-t: #8A6420; --m-Main-t: #3F6B57; --m-Base-t: #6A5A8C;
-    --good: #3F6B57; --warn: #B0362D;
+    --bg: #E8ECE9; --surface: #F8FAF8; --raised: #FFFFFF; --ink: #1E2628; --ink-2: #55626A; --ink-3: #8A959B;
+    --line: #D5DCD8; --line-2: #E4E9E6; --fill: #DFE5E1;
+    --oven: #D2483E; --hob: #2F69D0; --af: #DB8226;
+    --oven-t: #AE352C; --hob-t: #2453A8; --af-t: #A35A10;
+    --Breakfast: #E0B35E; --Main: #74AD8B; --Base: #A08FCB;
+    --Breakfast-t: #80591A; --Main-t: #2C5E45; --Base-t: #57478A;
+    --good: #2C5E45; --warn: #AE352C;
     --display: "Bricolage Grotesque", ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    --r-lg: 18px; --r: 12px; --r-sm: 8px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #111517; --surface: #181E21; --raised: #1F262A; --ink: #E7ECEE; --ink-2: #A3AFB5; --ink-3: #6F7C83;
-      --line: #2A3236; --line-2: #232A2E; --fill: #252D31;
-      --oven: #E5675D; --hob: #5B8CE6; --af: #E89A4A; --slow: #B08D6A;
-      --oven-t: #F08A81; --hob-t: #8DB0F0; --af-t: #F0B271; --slow-t: #C9A988;
-      --m-Breakfast: #5C4A2A; --m-Main: #2F4A3D; --m-Base: #41395A;
-      --m-Breakfast-t: #E2C08A; --m-Main-t: #9CC7AF; --m-Base-t: #BDB0DE;
-      --good: #9CC7AF; --warn: #F08A81;
+      --bg: #101513; --surface: #171E1B; --raised: #1D2522; --ink: #E6ECE9; --ink-2: #A2AFA9; --ink-3: #6E7B75;
+      --line: #2A3430; --line-2: #212A26; --fill: #24302B;
+      --oven: #E5675D; --hob: #5B8CE6; --af: #E89A4A;
+      --oven-t: #F08A81; --hob-t: #8DB0F0; --af-t: #F0B271;
+      --Breakfast: #C79A45; --Main: #5E9C78; --Base: #8C7BBE;
+      --Breakfast-t: #E8C27C; --Main-t: #9CCDB0; --Base-t: #C3B6E8;
+      --good: #9CCDB0; --warn: #F08A81;
     }
   }
   * { box-sizing: border-box; }
@@ -51,188 +50,215 @@
   a { color: var(--ink); text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid var(--hob); outline-offset: 2px; border-radius: 6px; }
   [hidden] { display: none !important; }
-  .page { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .page { max-width: 820px; margin: 0 auto; padding: 0 18px 80px; }
 
-  /* header: wordmark + underline tabs */
-  header { position: sticky; top: 0; z-index: 10; margin: 0 -18px; padding: 12px 18px 0;
-    background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
-    border-bottom: 1px solid var(--line); }
+  header.top { position: sticky; top: 0; z-index: 10; margin: 0 -18px; padding: 12px 18px 0; border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
   .titlebar { display: flex; align-items: center; gap: 10px; min-height: 40px; }
-  .mark { width: 30px; height: 30px; border-radius: 9px; flex: 0 0 auto; }
-  .titlebar h1 { margin: 0; font: 750 25px/1 var(--display); letter-spacing: -.025em; }
-  .titlebar h1 span { color: inherit; }
+  .mark { width: 32px; height: 32px; border-radius: 9px; flex: 0 0 auto; }
+  .titlebar h1 { margin: 0; font: 750 26px/1 var(--display); letter-spacing: -.03em; }
   .sync { margin-left: auto; font-size: 13px; color: var(--ink-3); }
   .back { border: 0; background: none; color: var(--ink); padding: 0; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
   .back svg { width: 11px; height: 18px; }
   .tabs { display: flex; gap: 22px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
-  .tabs button { flex: 0 0 auto; border: 0; background: none; padding: 8px 0 11px; font-size: 15px; font-weight: 600; color: var(--ink-3);
-    border-bottom: 2.5px solid transparent; display: inline-flex; gap: 6px; align-items: center; }
+  .tabs button { flex: 0 0 auto; border: 0; background: none; padding: 8px 0 11px; font-size: 15px; font-weight: 650; color: var(--ink-3); border-bottom: 3px solid transparent; }
   .tabs button .dot { display: none; }
   .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 
-  /* section heads */
-  .sect { display: flex; align-items: baseline; gap: 10px; margin: 30px 2px 10px; }
-  .sect h2 { margin: 0; font: 650 21px/1.2 var(--display); letter-spacing: -.015em; }
+  .sect { display: flex; align-items: baseline; gap: 10px; margin: 30px 2px 12px; }
+  .sect h2 { margin: 0; font: 700 22px/1.2 var(--display); letter-spacing: -.02em; }
   .sect .sub { font-size: 14px; color: var(--ink-2); }
-  .sect .act { margin-left: auto; border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 600; color: var(--ink); }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
-  .card.m-Breakfast { border: 1.5px solid var(--m-Breakfast); } .card.m-Main { border: 1.5px solid var(--m-Main); } .card.m-Base { border: 1.5px solid var(--m-Base); }
-  .sect.m-Breakfast h2 { color: var(--m-Breakfast-t); } .sect.m-Main h2 { color: var(--m-Main-t); } .sect.m-Base h2 { color: var(--m-Base-t); }
-  .note { font-size: 13px; color: var(--ink-2); margin: 8px 4px 0; }
+  .sect .act { margin-left: auto; border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 5px 13px; font-size: 14px; font-weight: 650; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .card.framed.m-Breakfast { border: 2px solid var(--Breakfast); } .card.framed.m-Main { border: 2px solid var(--Main); } .card.framed.m-Base { border: 2px solid var(--Base); }
+  .note { font-size: 13px; color: var(--ink-2); margin: 9px 4px 0; }
   .empty { padding: 26px 18px; color: var(--ink-2); font-size: 15px; text-align: center; }
 
-  /* tiles: quiet; kit tiles keep their colour */
   .tile { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; }
   .tile svg { width: 19px; height: 19px; }
   .tile.sm { width: 22px; height: 22px; border-radius: 7px; }
   .tile.sm svg { width: 13px; height: 13px; }
-  .c-Breakfast { background: color-mix(in srgb, var(--m-Breakfast) 40%, transparent); color: var(--m-Breakfast-t); }
-  .c-Main { background: color-mix(in srgb, var(--m-Main) 45%, transparent); color: var(--m-Main-t); }
-  .c-Base { background: color-mix(in srgb, var(--m-Base) 45%, transparent); color: var(--m-Base-t); }
+  .c-Breakfast { background: color-mix(in srgb, var(--Breakfast) 28%, transparent); color: var(--Breakfast-t); }
+  .c-Main { background: color-mix(in srgb, var(--Main) 28%, transparent); color: var(--Main-t); }
+  .c-Base { background: color-mix(in srgb, var(--Base) 28%, transparent); color: var(--Base-t); }
   .k-oven { background: var(--oven); color: #fff; } .k-hob { background: var(--hob); color: #fff; } .k-af { background: var(--af); color: #fff; }
-  .k-slow { background: var(--slow); color: #fff; } .k-none { background: var(--fill); color: var(--ink-2); }
+  .k-none { background: var(--fill); color: var(--ink-2); }
 
-  /* rows */
-  .row { display: flex; align-items: center; gap: 13px; padding: 12px 16px; min-height: 62px; position: relative; width: 100%; border: 0; background: none; text-align: left; }
-  .row + .row::before { content: ""; position: absolute; top: 0; left: 65px; right: 0; border-top: 1px solid var(--line-2); }
-  .row.tap { cursor: pointer; }
-  .row.tap:hover { background: color-mix(in srgb, var(--fill) 45%, transparent); }
-  .row .main { flex: 1; min-width: 0; }
-  .row .name { font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.005em; }
-  .row .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; font-size: 13px; color: var(--ink-2); }
-  .row .meta .num { font-variant-numeric: tabular-nums; }
-  .chev { color: var(--ink-3); flex: 0 0 auto; width: 7px; height: 12px; }
-  .kit { display: inline-flex; gap: 8px; }
-  .badge { font-size: 12.5px; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+  .badge { font-size: 12.5px; font-weight: 650; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
   .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-  .b-oven { color: var(--oven-t); } .b-hob { color: var(--hob-t); } .b-af { color: var(--af-t); } .b-slow { color: var(--slow-t); } .b-none { color: var(--ink-3); }
-  .b-veg { color: var(--good); }
-  .b-buy, .b-bought, .b-cooked { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); }
-  .b-buy::before, .b-bought::before, .b-cooked::before { display: none; }
-  .b-buy { color: var(--ink-2); }
-  .b-bought { color: var(--af-t); border-color: color-mix(in srgb, var(--af) 45%, transparent); }
-  .b-cooked { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+  .b-oven { color: var(--oven-t); } .b-hob { color: var(--hob-t); } .b-af { color: var(--af-t); } .b-none { color: var(--ink-3); } .b-veg { color: var(--good); }
+  .pill { font-size: 12.5px; font-weight: 650; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+  .pill.bought { color: var(--af-t); border-color: color-mix(in srgb, var(--af) 50%, transparent); background: color-mix(in srgb, var(--af) 8%, transparent); }
+  .pill.cooked { color: var(--good); border-color: color-mix(in srgb, var(--Main) 60%, transparent); background: color-mix(in srgb, var(--Main) 10%, transparent); }
   .heart { color: #C2456B; }
-  .add { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--raised); color: var(--ink);
-    display: grid; place-items: center; font-size: 19px; font-weight: 500; line-height: 1; }
+
+  /* meal boards: a colour frame holding chunky cards */
+  .mboard { margin-top: 18px; border: 2px solid var(--line); border-radius: 20px; padding: 6px 10px 10px; }
+  .mboard.m-Breakfast { border-color: var(--Breakfast); background: color-mix(in srgb, var(--Breakfast) 7%, transparent); --accent: var(--Breakfast); }
+  .mboard.m-Main { border-color: var(--Main); background: color-mix(in srgb, var(--Main) 7%, transparent); --accent: var(--Main); }
+  .mboard.m-Base { border-color: var(--Base); background: color-mix(in srgb, var(--Base) 7%, transparent); --accent: var(--Base); }
+  .mboard > header { display: flex; align-items: center; gap: 9px; padding: 8px 6px 10px; }
+  .mboard > header h2 { margin: 0; font: 700 19px/1.2 var(--display); letter-spacing: -.015em; }
+  .mboard.m-Breakfast > header h2 { color: var(--Breakfast-t); } .mboard.m-Main > header h2 { color: var(--Main-t); } .mboard.m-Base > header h2 { color: var(--Base-t); }
+  .mboard > header .sub { font-size: 14px; color: var(--ink-2); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .rc { background: var(--raised); border: 1px solid var(--line-2); border-radius: 14px; padding: 12px 13px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+  .rc:hover { border-color: var(--accent, var(--line)); }
+  .rc-top { display: flex; align-items: flex-start; gap: 10px; }
+  .rc h3 { margin: 0; flex: 1; font: 650 16.5px/1.25 var(--display); letter-spacing: -.01em; }
+  .rc-kit { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+  .rc-kit .time { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .rc-foot { display: flex; }
+  .mbars { display: grid; gap: 4px; }
+  .mb { display: grid; grid-template-columns: 52px 48px 1fr; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
+  .mb b { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 650; text-align: right; }
+  .mb i { height: 5px; border-radius: 3px; background: var(--fill); overflow: hidden; }
+  .mb u { display: block; height: 100%; border-radius: 3px; background: var(--accent, var(--ink-2)); text-decoration: none; }
+  .add { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+    display: grid; place-items: center; font-size: 18px; font-weight: 500; line-height: 1; }
   .add[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 
-  /* banner: groceries waiting */
-  .banner { margin-top: 18px; border-radius: var(--r-lg); padding: 16px 18px; background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--af) 55%, transparent); }
-  .banner strong { display: block; font: 650 17px/1.3 var(--display); }
-  .banner .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .banner button { border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 6px 13px; font-size: 14px; font-weight: 600; }
+  /* the kitchen board */
+  .kitchen-board { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 10px; }
+  .kb { border: 2px solid; border-radius: 16px; padding: 10px 11px 11px; min-width: 0; }
+  .kb-oven { border-color: var(--oven); background: color-mix(in srgb, var(--oven) 6%, var(--surface)); }
+  .kb-hob { border-color: var(--hob); background: color-mix(in srgb, var(--hob) 6%, var(--surface)); }
+  .kb-af { border-color: var(--af); background: color-mix(in srgb, var(--af) 7%, var(--surface)); }
+  .kb-h { display: flex; align-items: center; gap: 7px; font: 700 15px/1.2 var(--display); margin-bottom: 8px; }
+  .rings { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ring small { display: block; font-size: 11.5px; color: var(--hob-t); font-weight: 650; margin-bottom: 4px; }
+  .kb-item { background: var(--raised); border-radius: 9px; padding: 7px 9px; font-size: 13px; line-height: 1.25; }
+  .kb-item + .kb-item { margin-top: 6px; }
+  .kb-item b { display: block; font-weight: 650; }
+  .kb-item span { color: var(--ink-2); font-size: 12px; }
+  .kb-item.later { opacity: .8; }
+  .kb-free { border: 1.5px dashed var(--line); border-radius: 9px; padding: 8px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+  .kitchen-board.compact .kb-item { padding: 6px 8px; }
+  @media (max-width: 560px) {
+    .kitchen-board { grid-template-columns: 1fr 1fr; grid-template-areas: "oven af" "hob hob"; }
+    .kb-oven { grid-area: oven; } .kb-af { grid-area: af; } .kb-hob { grid-area: hob; }
+  }
 
-  /* macro numbers */
-  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
-  .stat { padding: 14px 12px; }
+  .banner { margin-top: 18px; border-radius: 18px; padding: 15px 18px; background: color-mix(in srgb, var(--af) 9%, var(--surface)); border: 2px solid var(--af); }
+  .banner strong { display: block; font: 700 18px/1.25 var(--display); }
+  .banner span { font-size: 14px; color: var(--ink-2); }
+  .banner .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .banner button { border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 6px 13px; font-size: 14px; font-weight: 650; }
+
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .stat { padding: 13px 12px; }
   .stat + .stat { border-left: 1px solid var(--line-2); }
-  .stat .k { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
-  .stat .v { font: 700 24px/1.1 var(--display); font-variant-numeric: tabular-nums; margin-top: 4px; letter-spacing: -.02em; }
-  .stat .v small { font: 600 12px var(--font); color: var(--ink-3); letter-spacing: 0; }
-  .bar { height: 4px; border-radius: 2px; background: var(--fill); margin-top: 9px; overflow: hidden; }
-  .bar i { display: block; height: 100%; border-radius: 2px; background: var(--ink) !important; }
+  .stat .k { font-size: 12.5px; color: var(--ink-2); font-weight: 650; }
+  .stat .v { font: 700 23px/1.1 var(--display); font-variant-numeric: tabular-nums; margin-top: 4px; letter-spacing: -.02em; }
+  .stat .v small { font: 600 12px var(--font); color: var(--ink-3); }
   @media (max-width: 520px) { .stats { grid-template-columns: repeat(3, 1fr); } .stat:nth-child(4) { border-left: 0; } .stat:nth-child(n+4) { border-top: 1px solid var(--line-2); } }
 
-  /* suggestions */
   .opts { display: grid; gap: 14px; }
-  .opt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
-  .opt-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 2px; }
-  .opt-head h3 { margin: 0; font: 650 17px/1.2 var(--display); }
+  .opt { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .opt-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 4px; }
+  .opt-head h3 { margin: 0; font: 700 17px/1.2 var(--display); }
   .opt-head .why { margin-left: auto; font-size: 13px; color: var(--ink-2); text-align: right; }
   .opt-foot { display: flex; gap: 12px; align-items: center; padding: 12px 16px 14px; flex-wrap: wrap; border-top: 1px solid var(--line-2); }
-  .opt-foot .facts { font-size: 13px; color: var(--ink-2); flex: 1 1 200px; }
+  .opt-foot .facts { font-size: 13px; color: var(--ink-2); flex: 1 1 220px; }
+  .row { display: flex; align-items: center; gap: 13px; padding: 11px 16px; position: relative; }
+  .row + .row::before { content: ""; position: absolute; top: 0; left: 65px; right: 0; border-top: 1px solid var(--line-2); }
+  .row.tap { cursor: pointer; }
+  .row .main { flex: 1; min-width: 0; }
+  .row .name { font-size: 15.5px; font-weight: 650; }
+  .row .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 3px; font-size: 12.5px; color: var(--ink-2); }
+  .chev { color: var(--ink-3); flex: 0 0 auto; width: 7px; height: 12px; }
 
-  /* buttons: charcoal primary, outlined secondary */
-  .btn { border: 1px solid var(--ink); border-radius: var(--r); padding: 11px 16px; font-size: 15px; font-weight: 650; background: var(--ink); color: var(--surface); }
-  .btn.blue, .btn.orange { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+  .btn { border: 1px solid var(--ink); border-radius: 12px; padding: 11px 16px; font-size: 15px; font-weight: 650; background: var(--ink); color: var(--surface); }
   .btn.plain { background: var(--raised); border-color: var(--line); color: var(--ink); }
   .btn.small { padding: 7px 13px; font-size: 14px; border-radius: 10px; }
-  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-  .btn-row .btn { flex: 1 1 150px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  .btn-row > .btn { flex: 1 1 150px; }
+  .btn-row.tight { margin-top: 10px; }
+  .btn-row.tight > .btn { flex: 0 0 auto; }
+  .fav-btn { flex: 0 0 auto !important; }
+  .seg-ctl { display: inline-flex; background: var(--fill); border-radius: 11px; padding: 3px; flex: 0 0 auto; }
+  .seg-ctl button { border: 0; background: none; border-radius: 8px; padding: 7px 12px; font-size: 14px; font-weight: 650; color: var(--ink-2); }
+  .seg-ctl button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
-  /* filters */
-  .search { margin-top: 16px; display: flex; align-items: center; gap: 8px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r); padding: 9px 12px; }
+  .search { margin-top: 16px; display: flex; align-items: center; gap: 8px; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; }
   .search svg { width: 15px; height: 15px; color: var(--ink-3); flex: 0 0 auto; }
   .search input { border: 0; background: none; outline: none; flex: 1; font-size: 16px; min-width: 0; }
   .chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
-  .chips button { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px 5px 8px; font-size: 14px; font-weight: 600; background: var(--raised); color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
-  .chips button:not(:has(.tile)):not(:has(.heart)) { padding-left: 12px; }
+  .chips button { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 650; background: var(--raised); display: inline-flex; align-items: center; gap: 7px; }
   .chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
-  .chips .tile.sm { width: 18px; height: 18px; border-radius: 6px; }
+  .chips .tile.sm { width: 18px; height: 18px; border-radius: 6px; margin-left: -5px; }
   .chips .tile.sm svg { width: 11px; height: 11px; }
 
-  /* kitchen diagram: the signature */
-  .kitchen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .appl { border-radius: var(--r); padding: 12px 8px 10px; text-align: center; background: var(--surface); border: 1.5px dashed var(--line); color: var(--ink-3); }
-  .appl .tile { margin: 0 auto 7px; filter: grayscale(1); opacity: .45; }
-  .appl.on { border-style: solid; color: var(--ink); }
-  .appl.on .tile { filter: none; opacity: 1; }
-  .appl.on.k-oven-b { border-color: var(--oven); } .appl.on.k-hob-b { border-color: var(--hob); }
-  .appl.on.k-af-b { border-color: var(--af); } .appl.on.k-slow-b { border-color: var(--slow); }
-  .appl b { display: block; font-size: 13px; }
-  .appl span { font-size: 12px; color: var(--ink-2); }
-
-  /* timeline */
-  .lanes { padding: 14px 16px 14px; display: grid; gap: 9px; }
-  .lane { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 10px; }
-  .lane .label { display: flex; align-items: center; gap: 4px; }
-  .track { position: relative; height: 30px; background: var(--fill); border-radius: 9px; }
-  .seg { position: absolute; top: 3px; bottom: 3px; border-radius: 7px; color: #fff; font-size: 12px; font-weight: 650; padding: 0 8px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
-  .axis { display: grid; grid-template-columns: 56px 1fr; gap: 10px; font-size: 11px; color: var(--ink-3); }
-  .axis div:last-child { display: flex; justify-content: space-between; }
-  ol.order { margin: 0; padding: 4px 0; list-style: none; counter-reset: o; }
-  ol.order li { counter-increment: o; position: relative; padding: 12px 16px 12px 52px; font-size: 15px; }
-  ol.order li + li { border-top: 1px solid var(--line-2); }
-  ol.order li::before { content: counter(o); position: absolute; left: 16px; top: 11px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink); font: 700 12px/1 var(--display); display: grid; place-items: center; }
-
   /* recipe page */
-  .hero { margin-top: 20px; padding: 4px 2px 0; border-left: 0; }
-  .hero .kind { font-size: 14px; font-weight: 600; }
-  .hero.c-Breakfast, .hero.c-Main, .hero.c-Base { background: none; color: var(--ink); }
-  .hero.c-Breakfast .kind { color: var(--m-Breakfast-t); } .hero.c-Main .kind { color: var(--m-Main-t); } .hero.c-Base .kind { color: var(--m-Base-t); }
-  .hero h2 { margin: 6px 0 8px; font: 750 clamp(28px, 6vw, 38px)/1.05 var(--display); letter-spacing: -.03em; text-wrap: balance; }
-  .hero .facts { font-size: 15px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 16px; }
-  .macros { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
-  .macro { padding: 12px 6px; text-align: center; }
+  .hero { margin-top: 20px; border-radius: 22px; padding: 18px 18px 16px; border: 2px solid var(--line); background: var(--surface); }
+  .hero.m-Breakfast { border-color: var(--Breakfast); background: color-mix(in srgb, var(--Breakfast) 8%, var(--surface)); }
+  .hero.m-Main { border-color: var(--Main); background: color-mix(in srgb, var(--Main) 8%, var(--surface)); }
+  .hero.m-Base { border-color: var(--Base); background: color-mix(in srgb, var(--Base) 8%, var(--surface)); }
+  .hero .kind { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; color: var(--ink-2); }
+  .hero h2 { margin: 8px 0 6px; font: 750 clamp(28px, 6vw, 40px)/1.04 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+  .hero .facts { font-size: 14.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .macros { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 16px; background: var(--raised); border-radius: 14px; overflow: hidden; }
+  .macro { padding: 10px 6px; text-align: center; }
   .macro + .macro { border-left: 1px solid var(--line-2); }
-  .macro .k { font-size: 12px; font-weight: 600; color: var(--ink-2) !important; }
+  .macro .k { font-size: 12px; font-weight: 650; color: var(--ink-2); }
   .macro .v { font: 700 21px/1.2 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .macro .v small { font: 600 11px var(--font); color: var(--ink-3); margin-left: 1px; }
+  .uses { font-size: 14.5px; color: var(--ink-2); margin: -4px 2px 12px; }
   ul.ing { list-style: none; margin: 0; padding: 4px 0; }
   ul.ing li { display: flex; gap: 14px; padding: 9px 16px; font-size: 15.5px; }
   ul.ing li + li { border-top: 1px solid var(--line-2); }
   ul.ing .q { flex: 0 0 84px; font-weight: 650; font-variant-numeric: tabular-nums; }
-  ul.ing li.sub { font-size: 13.5px; font-weight: 650; color: var(--ink-2); padding-top: 14px; }
+  ul.ing li.sub { font-size: 13.5px; font-weight: 700; color: var(--ink-2); padding-top: 14px; }
   ul.ing li.veg .q { color: var(--good); }
+  .veg-note { color: var(--good); }
   ol.steps { margin: 0; padding: 4px 0; list-style: none; counter-reset: s; }
   ol.steps li { counter-increment: s; position: relative; padding: 12px 16px 12px 52px; font-size: 15.5px; line-height: 1.5; }
   ol.steps li + li { border-top: 1px solid var(--line-2); }
-  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 12px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink); font: 700 12px/1 var(--display); display: grid; place-items: center; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--surface); font: 700 12px/1 var(--display); display: grid; place-items: center; }
   .text { padding: 13px 16px; font-size: 15.5px; }
   .text + .text { border-top: 1px solid var(--line-2); }
-  .text .k { display: block; font-size: 13.5px; font-weight: 650; margin-bottom: 3px; }
+  .text .k { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
+  .text.af .k { color: var(--af-t); } .text.warn .k { color: var(--warn); }
 
-  /* shopping */
-  .check { display: flex; align-items: center; gap: 13px; padding: 11px 16px; cursor: pointer; }
-  .check + .check { border-top: 1px solid var(--line-2); }
+  /* timeline */
+  .lanes { padding: 14px 16px; display: grid; gap: 9px; }
+  .lane { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 10px; }
+  .lane .label { font-size: 13.5px; font-weight: 650; }
+  .track { position: relative; height: 30px; background: var(--fill); border-radius: 9px; }
+  .seg { position: absolute; top: 3px; bottom: 3px; border-radius: 7px; color: #fff; font-size: 12px; font-weight: 650; padding: 0 8px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
+  .axis { display: grid; grid-template-columns: 70px 1fr; gap: 10px; font-size: 11px; color: var(--ink-3); }
+  .axis div:last-child { display: flex; justify-content: space-between; }
+  ol.order { margin: 0; padding: 4px 0; list-style: none; counter-reset: o; }
+  ol.order li { counter-increment: o; position: relative; padding: 12px 16px 12px 52px; font-size: 15px; }
+  ol.order li + li { border-top: 1px solid var(--line-2); }
+  ol.order li::before { content: counter(o); position: absolute; left: 16px; top: 11px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--surface); font: 700 12px/1 var(--display); display: grid; place-items: center; }
+
+  /* shopping: aisles as framed sections */
+  .progress { height: 8px; border-radius: 4px; background: var(--fill); overflow: hidden; margin: 0 2px; }
+  .progress i { display: block; height: 100%; background: var(--Main); border-radius: 4px; }
+  .aisle { margin-top: 14px; background: var(--surface); border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .aisle > header { display: flex; align-items: baseline; gap: 8px; padding: 11px 16px 6px; }
+  .aisle > header h3 { margin: 0; font: 700 17px/1.2 var(--display); }
+  .aisle > header .sub { font-size: 13px; color: var(--ink-2); }
+  .a-Meat { border-color: #D9A39B; } .a-Fish { border-color: #9DC1CF; } .a-Produce { border-color: #9FC7AE; } .a-Dairyeggs { border-color: #E3CD93; }
+  .a-Pantry { border-color: #C8B49B; } .a-Freezer { border-color: #AEC2E6; } .a-Spices { border-color: #E2B68D; }
+  .check { display: flex; align-items: center; gap: 13px; padding: 10px 16px; cursor: pointer; border-top: 1px solid var(--line-2); }
   .check input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--ink-3); margin: 0; flex: 0 0 auto; display: grid; place-items: center; }
   .check input:checked { background: var(--ink); border-color: var(--ink); }
   .check input:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--surface); border-width: 0 2.2px 2.2px 0; transform: translateY(-1px) rotate(45deg); }
   .check .item { flex: 1; min-width: 0; font-size: 15.5px; }
   .check .q { font-weight: 650; font-variant-numeric: tabular-nums; margin-right: 6px; }
   .check .tags { font-size: 12.5px; color: var(--ink-2); }
-  .check .tags .first { color: var(--warn); font-weight: 600; }
+  .check .tags .first { color: var(--warn); font-weight: 650; }
   .check input:checked + .item { color: var(--ink-3); text-decoration: line-through; }
-  .cat-title { display: flex; align-items: center; gap: 9px; margin: 24px 2px 9px; font: 650 17px/1.2 var(--display); }
-  .cat-title .tile.sm { width: 10px; height: 10px; border-radius: 3px; }
 
   table.topups { width: 100%; border-collapse: collapse; font-size: 14px; }
   table.topups th, table.topups td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line-2); vertical-align: top; }
-  table.topups th { font-size: 12.5px; color: var(--ink-2); font-weight: 600; border-top: 0; }
+  table.topups th { font-size: 12.5px; color: var(--ink-2); font-weight: 650; border-top: 0; }
   details.card { margin-top: 10px; }
-  details.card summary { padding: 14px 16px; font-weight: 650; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+  details.card summary { padding: 14px 16px; font-weight: 650; cursor: pointer; list-style: none; display: flex; }
   details.card summary::-webkit-details-marker { display: none; }
   details.card summary::after { content: "+"; margin-left: auto; color: var(--ink-3); font-size: 20px; line-height: 1; }
   details.card[open] summary::after { content: "–"; }
@@ -243,13 +269,13 @@
   .auth p { margin: 0 0 6px; font-size: 14px; color: var(--ink-2); }
   .auth input { border: 1px solid var(--line); background: var(--raised); border-radius: 10px; padding: 11px 12px; font-size: 16px; }
   .auth .msg { min-height: 1.3em; font-size: 13px; color: var(--ink-2); }
-  @media (max-width: 440px) { .macros { grid-template-columns: repeat(5, 1fr); } .macro .v { font-size: 18px; } .kitchen { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 440px) { .macro .v { font-size: 18px; } .cards { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="page">
-  <header>
+  <header class="top">
     <div class="titlebar">
       <button class="back" id="back" hidden><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg><span id="back-label">Back</span></button>
       <img class="mark" id="mark" src="cook-icon-180.png" alt=""><h1 id="title">Cookbook</h1>
@@ -391,43 +417,52 @@ const MEAL_ORDER = ["Breakfast", "Main", "Base"];
 const CAT_ORDER = ["Meat", "Fish", "Produce", "Dairy & eggs", "Pantry", "Freezer", "Spices"];
 const CAT_COLOUR = { "Meat": "#C98B82", "Fish": "#8FB3C2", "Produce": "#9DBFA8", "Dairy & eggs": "#E3CF9A", "Pantry": "#BBA58C", "Freezer": "#A9BDE0", "Spices": "#DDB08A" };
 
-/* appliances each recipe ties up */
+/* ================================================================
+   The kitchen: one oven, one air fryer, and a hob where two pans can
+   go at once (one pan or pot of each size). Everything below — the
+   kitchen board, suggestions and the cook-day plan — works within it.
+   ================================================================ */
+const CAP = { oven: 1, ring: 2, af: 1 };
 const KIT = {
   oven: { name: "Oven", cls: "oven", icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M2.5 7h15"/><rect x="5.5" y="9.5" width="9" height="5" rx="1"/></svg>' },
-  hob:  { name: "Hob", cls: "hob", icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6.5" cy="6.5" r="3"/><circle cx="13.5" cy="6.5" r="3"/><circle cx="6.5" cy="13.5" r="3"/><circle cx="13.5" cy="13.5" r="3"/></svg>' },
+  hob:  { name: "Hob", cls: "hob", icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6.5" cy="10" r="3.6"/><circle cx="14" cy="10" r="2.6"/></svg>' },
   af:   { name: "Air fryer", cls: "af", icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h10l1.5 12h-13z"/><path d="M7 9h6M8 12h4"/></svg>' },
-  slow: { name: "Slow cooker", cls: "slow", icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h14v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M6 9V7.5A1.5 1.5 0 0 1 7.5 6h5A1.5 1.5 0 0 1 14 7.5V9M10 3v3"/></svg>' },
   none: { name: "No cooking", cls: "none", icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h12l-1 10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg>' }
 };
 function kitOf(r) {
-  switch (r.cook) {
-    case "Oven": return ["oven"]; case "Hob": return ["hob"]; case "Oven + hob": return ["oven", "hob"];
-    case "Air fryer": return ["af"]; case "Slow cooker": return ["slow"]; default: return [];
-  }
+  const k = [];
+  if (/oven/i.test(r.cook)) k.push("oven");
+  if (/hob/i.test(r.cook) || (r.rings || 0) > 0 && !/air fryer/i.test(r.cook)) k.push("hob");
+  if (/air fryer/i.test(r.cook)) k.push("af");
+  return [...new Set(k)];
 }
+/* what a recipe holds while it cooks */
+function needs(r) {
+  const k = kitOf(r);
+  return { oven: k.includes("oven") ? 1 : 0, af: k.includes("af") ? 1 : 0, ring: Math.min(CAP.ring, r.rings || (k.includes("hob") ? 1 : 0)) };
+}
+const ringText = r => r.rings ? (r.rings === 1 ? "1 ring" : r.rings + " rings") : "";
 const MEAL_ICON = {
   Breakfast: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="11" r="3.5"/><path d="M10 3.5v1.5M4.5 6l1 1M15.5 6l-1 1M3 11h1.5M15.5 11H17M3 16h14"/></svg>',
   Main: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9.5h14a7 7 0 0 1-14 0z"/><path d="M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/></svg>',
   Base: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m10 3 7 3.5-7 3.5-7-3.5z"/><path d="m3 10 7 3.5 7-3.5M3 13.5 10 17l7-3.5"/></svg>'
 };
-const heart = '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 17.3 8.9 16.3C4.8 12.6 2 10.1 2 7a4 4 0 0 1 4-4c1.6 0 3 .8 4 2 1-1.2 2.4-2 4-2a4 4 0 0 1 4 4c0 3.1-2.8 5.6-6.9 9.3z"/></svg>';
-const heartOff = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 17.3 8.9 16.3C4.8 12.6 2 10.1 2 7a4 4 0 0 1 4-4c1.6 0 3 .8 4 2 1-1.2 2.4-2 4-2a4 4 0 0 1 4 4c0 3.1-2.8 5.6-6.9 9.3z"/></svg>';
 const chev = '<svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>';
 const mealTile = (m, sm) => `<span class="tile${sm ? " sm" : ""} c-${esc(m)}">${MEAL_ICON[m] || MEAL_ICON.Main}</span>`;
-const kitBadges = r => { const k = kitOf(r); return (k.length ? k : ["none"]).map(x => `<span class="badge b-${KIT[x].cls}">${KIT[x].name}</span>`).join(""); };
+const kitBadges = r => { const k = kitOf(r); return (k.length ? k : ["none"]).map(x => `<span class="badge b-${KIT[x].cls}">${KIT[x].name}${x === "hob" && r.rings > 1 ? " ×" + r.rings : ""}</span>`).join(""); };
 
-/* minutes from "1 hr 5 min", "45 min + marinade" */
+/* minutes from "1 hr 5 min", "45 min + marinade", "4 hr 30 min (10 min hands-on)" */
 function minutes(r) {
-  const t = String(r.time || "").toLowerCase();
+  const t = String(r.time || "").toLowerCase().replace(/\(.*?\)/g, "");
   const h = t.match(/(\d+(?:\.\d+)?)\s*h/), m = t.match(/(\d+)\s*min/);
-  const n = (h ? parseFloat(h[1]) * 60 : 0) + (m ? parseInt(m[1], 10) : 0);
-  return n || 40;
+  return ((h ? parseFloat(h[1]) * 60 : 0) + (m ? parseInt(m[1], 10) : 0)) || 40;
 }
+const len = m => m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + m % 60 + " min" : "");
 
 /* ---------- veg ---------- */
 const V = r => (r.veg && plan.veg === "frozen" && r.veg.fz) ? Object.assign({}, r.veg, r.veg.fz) : r.veg;
 const T = (r, k) => { const v = V(r); const t = (r[k] || 0) + (v && v.d ? (v.d[k] || 0) : 0); return k === "kcal" ? Math.round(t) : Math.round(t * 10) / 10; };
-const vegIng = r => { const v = V(r); return (v && v.ing && v.ing.length) ? [{ s: v.fruit ? "Fruit" : "Veg" , veg: true }].concat(v.ing.map(i => Object.assign({ veg: true }, i))) : []; };
+const vegIng = r => { const v = V(r); return (v && v.ing && v.ing.length) ? [{ s: v.fruit ? "Fruit" : "Veg", veg: true }].concat(v.ing.map(i => Object.assign({ veg: true }, i))) : []; };
 const vegIn = r => { const v = V(r); return v && (v.mode === "in" || v.mode === "none"); };
 
 /* ---------- saving ---------- */
@@ -483,26 +518,65 @@ function clearCooked() {
 }
 
 /* ================================================================
-   Suggestions — worked out here, no AI. Each option is a breakfast
-   plus two lunch/dinner recipes that cook at the same time on
-   different kit (oven + hob, or air fryer alongside), with different
-   proteins, nothing cooked in the last week or two, favourites first,
-   and the best protein and fibre for the calories.
+   Scheduling: longest first, each recipe holding its kit for its whole
+   time, starting as soon as that kit is free. Works in 5-minute steps.
+   ================================================================ */
+function schedule(rs) {
+  const STEP = 5, MAX = 288;
+  const use = { oven: new Array(MAX).fill(0), af: new Array(MAX).fill(0), ring: new Array(MAX).fill(0) };
+  const ringLane = [new Array(MAX).fill(false), new Array(MAX).fill(false)];
+  // Jobs: when the oven or air fryer does the main cooking, its rice or
+  // pasta is a separate 25-minute job on any free ring (meal-prep rice gets
+  // cooled and boxed anyway, so it needn't finish with the dish). About 10
+  // minutes of each recipe's total is prep that doesn't hold any kit.
+  const jobs = [];
+  rs.filter(r => kitOf(r).length).forEach(r => {
+    const n = needs(r), total = Math.ceil(minutes(r) / STEP), busy = Math.max(2, total - 2);
+    if ((n.oven || n.af) && n.ring) {
+      jobs.push({ r, n: { oven: n.oven, af: n.af, ring: 0 }, dur: busy });
+      jobs.push({ r, n: { oven: 0, af: 0, ring: n.ring }, dur: 5, side: true });
+    } else jobs.push({ r, n, dur: busy });
+  });
+  jobs.sort((a, b) => b.dur - a.dur);
+  return jobs.map(j => {
+    const fits = t0 => { for (const k in j.n) { if (!j.n[k]) continue; for (let i = t0; i < t0 + j.dur && i < MAX; i++) if (use[k][i] + j.n[k] > CAP[k]) return false; } return true; };
+    let t = 0;
+    while (t < MAX - j.dur && !fits(t)) t++;
+    for (const k in j.n) { if (!j.n[k]) continue; for (let i = t; i < t + j.dur && i < MAX; i++) use[k][i] += j.n[k]; }
+    const lanes = [];
+    for (let l = 0; l < 2 && lanes.length < j.n.ring; l++) {
+      let free = true;
+      for (let i = t; i < t + j.dur && i < MAX; i++) if (ringLane[l][i]) { free = false; break; }
+      if (free) { lanes.push(l); for (let i = t; i < t + j.dur && i < MAX; i++) ringLane[l][i] = true; }
+    }
+    return { r: j.r, start: t * STEP, end: (t + j.dur) * STEP, n: j.n, lanes, side: !!j.side, tooMany: !j.side && (j.r.rings || 0) > CAP.ring };
+  });
+}
+/* do two recipes fit in the kitchen at the same time? */
+function fitTogether(a, b) {
+  const x = needs(a), y = needs(b);
+  return x.oven + y.oven <= CAP.oven && x.af + y.af <= CAP.af && x.ring + y.ring <= CAP.ring;
+}
+
+/* ================================================================
+   Suggestions — worked out here, no AI: a breakfast plus two mains
+   that fit your kitchen at the same time, different proteins, nothing
+   cooked in the last week or two, favourites first, inside 550–750
+   kcal, best protein and fibre for the calories.
    ================================================================ */
 function recipeScore(r) {
   let s = 0;
   const kcal = T(r, "kcal"), p = T(r, "p"), fib = T(r, "fib");
   if (isFav(r.id)) s += 3;
-  const ago = daysAgo(lastCooked(r.id));
-  if (ago <= 7) s -= 5; else if (ago <= 14) s -= 2.5; else if (ago === Infinity) s += .3;
-  if (kcal) s += Math.min(p / kcal * 100, 12) * .35;              // protein per 100 kcal
+  const ago = (d => d ? Math.round((new Date(today() + "T12:00:00") - new Date(d + "T12:00:00")) / 864e5) : Infinity)(lastCooked(r.id));
+  if (ago <= 7) s -= 5; else if (ago <= 14) s -= 2.5;
+  if (kcal) s += Math.min(p / kcal * 100, 12) * .35;
   s += Math.min(fib, 12) * .15;
-  // inside the 550–750 window matters most for the mains
-  if (kcal >= 550 && kcal <= 750) s += 2;
-  else if (r.meal === "Main") s -= kcal < 450 ? 4 : kcal < 550 ? 1 : 1.5;
+  if (kcal >= 550 && kcal <= 750) s += 2; else if (r.meal === "Main") s -= kcal < 450 ? 4 : kcal < 550 ? 1 : 1.5;
   const m = minutes(r);
   if (m <= 35) s += .8; else if (m > 80) s -= .8;
   if (vegIn(r)) s += .6;
+  if ((r.rings || 0) > CAP.ring) s -= 2;
   return s;
 }
 function rng(seed) { let x = seed * 9301 + 49297; return () => ((x = (x * 9301 + 49297) % 233280) / 233280); }
@@ -511,18 +585,15 @@ function suggestions(n = 3) {
   const jitter = () => shuffle ? (rand() - .5) * 2.2 : 0;
   const avail = r => !isPicked(r.id);
   const mains = R.filter(r => r.meal === "Main" && avail(r)).map(r => ({ r, s: recipeScore(r) + jitter() }));
-  const bfasts = R.filter(r => r.meal === "Breakfast" && avail(r)).map(r => ({ r, s: recipeScore(r) + jitter() })).sort((a, b) => b.s - a.s);
+  const bfasts = R.filter(r => r.meal === "Breakfast" && avail(r)).map(r => ({ r, s: recipeScore(r) + jitter() + (kitOf(r).length ? 0 : .8) })).sort((a, b) => b.s - a.s);
   const pairs = [];
   for (let i = 0; i < mains.length; i++) for (let j = i + 1; j < mains.length; j++) {
-    const a = mains[i], b = mains[j], ka = kitOf(a.r), kb = kitOf(b.r);
-    const clash = ka.some(k => kb.includes(k));
-    let s = a.s + b.s;
-    s += clash ? -3 : 2;                                          // run side by side
-    s += a.r.protein !== b.r.protein ? 1.5 : -1.5;
+    const a = mains[i], b = mains[j];
+    if (!fitTogether(a.r, b.r)) continue;                         // must cook side by side in your kitchen
+    let s = a.s + b.s + (a.r.protein !== b.r.protein ? 1.5 : -1.5);
     const together = Math.max(minutes(a.r), minutes(b.r));
     s -= Math.max(0, together - 60) / 40;
-    if (!clash && ka.concat(kb).includes("oven")) s += .7;       // the oven is the big hands-off one
-    pairs.push({ a: a.r, b: b.r, s, clash, together });
+    pairs.push({ a: a.r, b: b.r, s, together });
   }
   pairs.sort((x, y) => y.s - x.s);
   const out = [], used = new Set();
@@ -535,14 +606,6 @@ function suggestions(n = 3) {
   }
   return out;
 }
-function why(o) {
-  const ka = kitOf(o.a).concat(kitOf(o.b));
-  const bits = [];
-  if (!o.clash) bits.push([...new Set(ka)].map(k => KIT[k].name).join(" + ") + " at once");
-  if (o.a.protein !== o.b.protein) bits.push(o.a.protein + " & " + o.b.protein);
-  if (isFav(o.a.id) || isFav(o.b.id)) bits.push("a favourite");
-  return bits.join(", ");
-}
 
 /* ================================================================
    Views. The page reopens on whatever was open last.
@@ -551,7 +614,7 @@ function go(view, recipe) {
   if (view === "recipe") { ui.from = ui.view === "recipe" ? ui.from : ui.view; ui.recipe = recipe; }
   ui.view = view;
   saveUI();
-  history.replaceState(null, "", view === "recipe" ? "#recipe/" + recipe : "#" + view);
+  history.replaceState(null, "", (location.search || "") + (view === "recipe" ? "#recipe/" + recipe : "#" + view));
   render();
   window.scrollTo(0, 0);
 }
@@ -572,15 +635,53 @@ function render() {
   main.innerHTML = ({ week: weekView, recipes: recipesView, shop: shopView, cook: cookView })[ui.view]();
 }
 
-/* a recipe row, used everywhere */
-function row(r, opts = {}) {
+/* ---------- pieces ---------- */
+function statusPill(r) {
   const s = st(r.id);
-  const status = opts.status ? (s.cooked ? `<span class="badge b-cooked">Cooked ${esc(dayLabel(s.cooked))}</span>`
-    : s.bought ? `<span class="badge b-bought">Bought ${esc(dayLabel(s.bought))}</span>` : `<span class="badge b-buy">To buy</span>`) : "";
-  const right = opts.pick ? `<button class="add" data-pick="${r.id}" aria-pressed="${isPicked(r.id)}" aria-label="${isPicked(r.id) ? "Remove from" : "Add to"} this week">${isPicked(r.id) ? "✓" : "+"}</button>` : chev;
+  return s.cooked ? `<span class="pill cooked">Cooked ${esc(dayLabel(s.cooked))}</span>`
+    : s.bought ? `<span class="pill bought">Bought ${esc(dayLabel(s.bought))}</span>` : `<span class="pill">To buy</span>`;
+}
+function macroBars(r) {
+  const bar = (label, v, goal, unit) => `<div class="mb"><span>${label}</span><b>${v}${unit}</b><i><u style="width:${Math.min(100, Math.round(v / goal * 100))}%"></u></i></div>`;
+  return `<div class="mbars">${bar("kcal", T(r, "kcal"), 750, "")}${bar("protein", Math.round(T(r, "p")), 50, " g")}${bar("fibre", T(r, "fib"), 10, " g")}</div>`;
+}
+/* a recipe card, used in the boards */
+function card(r, opts = {}) {
+  const right = opts.pick ? `<button class="add" data-pick="${r.id}" aria-pressed="${isPicked(r.id)}" aria-label="${isPicked(r.id) ? "Remove from" : "Add to"} this week">${isPicked(r.id) ? "✓" : "+"}</button>` : "";
+  return `<article class="rc" data-open="${r.id}" role="button" tabindex="0">
+    <div class="rc-top"><h3>${esc(r.name)}</h3>${right}</div>
+    <div class="rc-kit">${kitBadges(r)}<span class="time">${esc(len(minutes(r)))}</span>${isFav(r.id) ? `<span class="heart" aria-label="favourite">♥</span>` : ""}</div>
+    ${macroBars(r)}
+    ${opts.status ? `<div class="rc-foot">${statusPill(r)}</div>` : ""}
+  </article>`;
+}
+/* a meal board: colour-framed group of cards */
+function board(meal, rs, opts) {
+  if (!rs.length) return "";
+  return `<section class="mboard m-${esc(meal)}"><header>${mealTile(meal, true)}<h2>${esc(MEAL_LABEL[meal] || meal)}</h2><span class="sub">${rs.length}</span></header>
+    <div class="cards">${rs.map(r => card(r, opts)).join("")}</div></section>`;
+}
+/* a compact row (inside suggestion options) */
+function row(r) {
   return `<div class="row tap" data-open="${r.id}" role="button" tabindex="0">${mealTile(r.meal)}
     <div class="main"><div class="name">${esc(r.name)}</div>
-      <div class="meta"><span class="kit">${kitBadges(r)}</span>${status}<span class="num">${T(r, "kcal")} kcal</span><span class="num">${Math.round(T(r, "p"))} g protein</span>${isFav(r.id) ? `<span class="heart">♥</span>` : ""}</div></div>${right}</div>`;
+      <div class="meta">${kitBadges(r)}<span class="num">${T(r, "kcal")} kcal</span><span class="num">${Math.round(T(r, "p"))} g protein</span></div></div>${chev}</div>`;
+}
+/* the kitchen board: your oven, two rings and air fryer, with what goes where */
+function kitchenBoard(rs, compact) {
+  const plan_ = schedule(rs);
+  const slot = (k, lane) => plan_.filter(p => k === "ring" ? p.lanes.includes(lane) : p.n[k]);
+  const fill = list => list.length ? list.map((p, i) => `<div class="kb-item${i ? " later" : ""}"><b>${esc(p.r.name)}${p.side ? ": rice" : ""}</b><span>${p.start ? "at " + len(p.start) : "start"}, ${len(p.end - p.start)}</span></div>`).join("")
+    : `<div class="kb-free">free</div>`;
+  const span = plan_.length ? Math.max(...plan_.map(p => p.end)) : 0;
+  const warn = plan_.filter(p => p.tooMany);
+  return `<div class="kitchen-board${compact ? " compact" : ""}">
+    <div class="kb kb-oven"><div class="kb-h"><span class="tile sm k-oven">${KIT.oven.icon}</span>Oven</div>${fill(slot("oven"))}</div>
+    <div class="kb kb-hob"><div class="kb-h"><span class="tile sm k-hob">${KIT.hob.icon}</span>Hob</div>
+      <div class="rings"><div class="ring"><small>Ring 1</small>${fill(slot("ring", 0))}</div><div class="ring"><small>Ring 2</small>${fill(slot("ring", 1))}</div></div></div>
+    <div class="kb kb-af"><div class="kb-h"><span class="tile sm k-af">${KIT.af.icon}</span>Air fryer</div>${fill(slot("af"))}</div>
+  </div>
+  ${span ? `<p class="note">About ${len(span)} for everything, one oven dish, two pans and one air fryer basket at a time.${warn.length ? ` ${warn.map(p => esc(p.r.name)).join(", ")} wants 3 pans at once: cook its rice first.` : ""}</p>` : ""}`;
 }
 
 /* ---------- This week ---------- */
@@ -588,43 +689,42 @@ function weekView() {
   const chosen = plan.picked.map(byId).filter(Boolean);
   const waiting = chosen.filter(r => st(r.id).bought && !st(r.id).cooked);
   const toBuy = chosen.filter(r => !st(r.id).bought);
+  const toCook = chosen.filter(r => !st(r.id).cooked);
   const cooked = chosen.filter(r => st(r.id).cooked);
   let h = "";
   if (waiting.length) {
     const when = [...new Set(waiting.map(r => dayLabel(st(r.id).bought)))].join(", ");
-    h += `<div class="banner"><strong>You've got the groceries for ${waiting.length === 1 ? "this" : "these"}, bought ${esc(when)}</strong>
+    h += `<div class="banner"><strong>You've got the groceries for ${waiting.length === 1 ? "this" : "these"}</strong><span>Bought ${esc(when)}, not cooked yet.</span>
       <div class="links">${waiting.map(r => `<button data-open="${r.id}">${esc(r.name)}</button>`).join("")}</div></div>`;
   }
   if (chosen.length) {
-    h += `<div class="sect"><h2>This week</h2><span class="sub">${chosen.length} recipe${chosen.length === 1 ? "" : "s"}</span></div><div class="card">` + chosen.map(r => row(r, { status: true })).join("") + `</div>`;
+    h += `<div class="sect"><h2>Your kitchen</h2><button class="act" data-go="cook">Cook day</button></div>`;
+    h += toCook.length ? kitchenBoard(toCook) : `<div class="card"><div class="empty">Everything this week is cooked.</div></div>`;
+    h += MEAL_ORDER.map(m => board(m, chosen.filter(r => r.meal === m), { status: true })).join("");
     const sum = (l, f) => l.reduce((a, r) => a + f(r), 0);
     const meals = chosen.filter(r => r.meal !== "Base");
     const portions = sum(meals, r => r.servings);
     const avg = k => portions ? sum(meals, r => T(r, k) * r.servings) / portions : 0;
-    const stat = (k, colour, v, unit, goal) => `<div class="stat"><div class="k" style="color:${colour}">${k}</div><div class="v">${v ? Math.round(v) : "—"}${v && unit ? ` <small>${unit}</small>` : ""}</div>
-      ${goal ? `<div class="bar"><i style="width:${Math.min(100, Math.round(v / goal * 100))}%;background:${colour}"></i></div>` : ""}</div>`;
-    h += `<div class="sect"><h2>Per portion</h2><span class="sub">${(n => n + (n === 1 ? " breakfast" : " breakfasts"))(sum(chosen.filter(r => r.meal === "Breakfast"), r => r.servings))}, ${(n => n + (n === 1 ? " lunch or dinner" : " lunches and dinners"))(sum(chosen.filter(r => r.meal === "Main"), r => r.servings))}</span></div>
-      <div class="stats">${stat("Calories", "var(--ink-2)", avg("kcal"), "kcal", 750)}${stat("Protein", "var(--ink-2)", avg("p"), "g", 50)}${stat("Fibre", "var(--ink-2)", avg("fib"), "g", 10)}${stat("Carbs", "var(--ink-2)", avg("c"), "g", 0)}${stat("Fat", "var(--ink-2)", avg("f"), "g", 0)}</div>`;
-    h += `<div class="btn-row">${toBuy.length ? `<button class="btn blue" data-go="shop">Shopping list (${toBuy.length})</button>` : ""}
-      <button class="btn" data-go="cook">Cook day plan</button>
+    const stat = (k, v, unit) => `<div class="stat"><div class="k">${k}</div><div class="v">${v ? Math.round(v) : "—"}${v && unit ? ` <small>${unit}</small>` : ""}</div></div>`;
+    h += `<div class="sect"><h2>Per portion</h2><span class="sub">${portions} portions</span></div>
+      <div class="stats">${stat("Calories", avg("kcal"), "kcal")}${stat("Protein", avg("p"), "g")}${stat("Fibre", avg("fib"), "g")}${stat("Carbs", avg("c"), "g")}${stat("Fat", avg("f"), "g")}</div>`;
+    h += `<div class="btn-row">${toBuy.length ? `<button class="btn" data-go="shop">Shopping list (${toBuy.length})</button>` : ""}
+      <div class="seg-ctl" role="group" aria-label="Veg"><button data-veg="fresh" aria-pressed="${plan.veg === "fresh"}">Fresh veg</button><button data-veg="frozen" aria-pressed="${plan.veg === "frozen"}">Frozen veg</button></div>
       ${cooked.length ? `<button class="btn plain" id="clear-cooked">Clear ${cooked.length} cooked</button>` : ""}</div>`;
-    h += `<div class="sect"><h2>Veg I'm buying</h2></div><div class="chips" style="margin-top:0">
-      <button data-veg="fresh" aria-pressed="${plan.veg === "fresh"}">Fresh</button><button data-veg="frozen" aria-pressed="${plan.veg === "frozen"}">Frozen</button></div>`;
   }
-  // suggestions
   const opts = suggestions();
   if (opts.length) {
-    h += `<div class="sect"><h2>${chosen.length ? "Add a set" : "Ideas for this week"}</h2><button class="act" id="shuffle">Shuffle</button></div>
-      <div class="opts">` + opts.map((o, i) => {
-        const list = [o.bf, o.a, o.b].filter(Boolean);
-        const kcal = Math.round((T(o.a, "kcal") + T(o.b, "kcal")) / 2), p = Math.round((T(o.a, "p") + T(o.b, "p")) / 2);
-        return `<div class="opt"><div class="opt-head"><h3>Option ${i + 1}</h3><span class="why">${esc(why(o))}</span></div>
-          ${list.map(r => row(r)).join("")}
-          <div class="opt-foot"><span class="facts">Mains about ${kcal} kcal and ${p} g protein a portion, both done in about ${o.together} min</span>
-          <button class="btn small" data-use="${list.map(r => r.id).join(",")}">Use this</button></div></div>`;
-      }).join("") + `</div><p class="note">Picked on the page from your favourites, what you've cooked lately, protein and fibre per calorie, and which mains can cook side by side. No AI involved.</p>`;
+    h += `<div class="sect"><h2>${chosen.length ? "Add a set" : "Plans that fit your kitchen"}</h2><button class="act" id="shuffle">Shuffle</button></div><div class="opts">` + opts.map((o, i) => {
+      const list = [o.bf, o.a, o.b].filter(Boolean);
+      const where = r => kitOf(r).map(k => KIT[k].name.toLowerCase() + (k === "hob" && r.rings > 1 ? " (" + ringText(r) + ")" : "")).join(" + ") || "no cooking";
+      const kcal = Math.round((T(o.a, "kcal") + T(o.b, "kcal")) / 2), p = Math.round((T(o.a, "p") + T(o.b, "p")) / 2);
+      return `<div class="opt"><div class="opt-head"><h3>Option ${i + 1}</h3><span class="why">${esc(where(o.a))} with ${esc(where(o.b))}</span></div>
+        ${list.map(row).join("")}
+        <div class="opt-foot"><span class="facts">Mains average ${kcal} kcal and ${p} g protein. Both cook at once, done in about ${len(o.together)}.</span>
+        <button class="btn small" data-use="${list.map(r => r.id).join(",")}">Use this</button></div></div>`;
+    }).join("") + `</div><p class="note">Worked out on this page from your kitchen, favourites, what you've cooked lately, and protein and fibre per calorie. No AI involved.</p>`;
   }
-  if (!chosen.length) h += `<div class="btn-row"><button class="btn orange" data-go="recipes">Browse all recipes</button></div>`;
+  if (!chosen.length) h += `<div class="btn-row"><button class="btn plain" data-go="recipes">Browse all recipes</button></div>`;
   return h;
 }
 
@@ -633,9 +733,9 @@ function recipesView() {
   const chip = (attr, val, label, cur, extra = "") => `<button data-${attr}="${val}" aria-pressed="${cur === val}">${extra}${label}</button>`;
   return `<div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="Search recipes or ingredients" value="${esc(filter.q)}" autocomplete="off"></div>
-    <div class="chips" id="meal-chips"><button data-favs="1" aria-pressed="${filter.favs}"><span class="heart">♥</span>Favourites</button>
+    <div class="chips"><button data-favs="1" aria-pressed="${filter.favs}"><span class="heart">♥</span>Favourites</button>
       ${chip("meal", "all", "All", filter.meal)}${MEAL_ORDER.map(m => chip("meal", m, MEAL_LABEL[m], filter.meal, mealTile(m, true))).join("")}</div>
-    <div class="chips" id="kit-chips">${chip("kit", "all", "Any kit", filter.kit)}${["oven", "hob", "af", "slow", "none"].map(k => chip("kit", k, KIT[k].name, filter.kit, `<span class="tile sm k-${k}">${KIT[k].icon}</span>`)).join("")}</div>
+    <div class="chips">${chip("kit", "all", "Any kit", filter.kit)}${["oven", "hob", "af", "none"].map(k => chip("kit", k, KIT[k].name, filter.kit, `<span class="tile sm k-${k}">${KIT[k].icon}</span>`)).join("")}</div>
     <div id="results">${recipeResults()}</div>`;
 }
 function recipeResults() {
@@ -643,49 +743,41 @@ function recipeResults() {
   const hit = r => words.every(w => (r.name + " " + r.protein + " " + r.cook + " " + r.ing.map(i => i.n || "").join(" ")).toLowerCase().includes(w));
   const kitOk = r => filter.kit === "all" || (filter.kit === "none" ? !kitOf(r).length : kitOf(r).includes(filter.kit) || (filter.kit === "af" && !!r.af));
   const shown = R.filter(r => (filter.meal === "all" || r.meal === filter.meal) && (!filter.favs || isFav(r.id)) && kitOk(r) && hit(r));
-  if (!shown.length) return `<div class="card" style="margin-top:16px"><div class="empty">${filter.favs ? "No favourites yet: tap the heart on a recipe you love." : "No recipes match."}</div></div>`;
-  let h = "";
-  MEAL_ORDER.concat([...new Set(shown.map(r => r.meal))].filter(m => !MEAL_ORDER.includes(m))).forEach(m => {
-    const rows = shown.filter(r => r.meal === m).sort((a, b) => isFav(b.id) - isFav(a.id));
-    if (rows.length) h += `<div class="sect m-${esc(m)}"><h2>${esc(MEAL_LABEL[m] || m)}</h2><span class="sub">${rows.length}</span></div><div class="card m-${esc(m)}">` + rows.map(r => row(r, { pick: true })).join("") + `</div>`;
-  });
-  return h;
+  if (!shown.length) return `<div class="card" style="margin-top:18px"><div class="empty">${filter.favs ? "No favourites yet. Tap the heart on a recipe you love." : "No recipes match."}</div></div>`;
+  return MEAL_ORDER.concat([...new Set(shown.map(r => r.meal))].filter(m => !MEAL_ORDER.includes(m)))
+    .map(m => board(m, shown.filter(r => r.meal === m).sort((a, b) => isFav(b.id) - isFav(a.id)), { pick: true })).join("");
 }
 
 /* ---------- one recipe ---------- */
-function kitchenDiagram(rs) {
-  const use = {};
-  rs.forEach(r => kitOf(r).forEach(k => (use[k] = use[k] || []).push(r)));
-  return `<div class="kitchen">` + ["oven", "hob", "af", "slow"].map(k => `<div class="appl k-${k}-b${use[k] ? " on" : ""}">
-    <span class="tile k-${k}">${KIT[k].icon}</span><b>${KIT[k].name}</b><span>${use[k] ? (rs.length > 1 ? use[k].map(r => esc(r.name.split(" ").slice(0, 2).join(" "))).join(", ") : "in use") : "free"}</span></div>`).join("") + `</div>`;
-}
 function recipeView(r) {
-  const v = V(r), s = st(r.id), picked = isPicked(r.id);
+  const v = V(r), s = st(r.id), picked = isPicked(r.id), n = needs(r);
   const ings = r.ing.concat(vegIng(r)).map(i => i.s ? `<li class="sub">${esc(i.s)}</li>` : `<li${i.veg ? ' class="veg"' : ""}><span class="q">${esc(i.q)}</span><span>${esc(i.n)}</span></li>`).join("");
-  const free = kitOf(r).length ? ["oven", "hob", "af"].filter(k => !kitOf(r).includes(k)).map(k => KIT[k].name.toLowerCase()) : [];
-  let h = `<div class="hero c-${esc(r.meal)}"><div class="kind">${esc(MEAL_LABEL[r.meal] || r.meal)}${r.protein && r.protein !== "None" ? ", " + esc(r.protein.toLowerCase()) : ""}</div>
+  const uses = [n.oven ? "the oven" : "", n.ring ? (r.rings > 1 ? r.rings + " hob rings" : "1 hob ring") : "", n.af ? "the air fryer" : ""].filter(Boolean);
+  const free = [!n.oven ? "the oven" : "", n.ring < 2 ? (n.ring ? "1 ring" : "both rings") : "", !n.af ? "the air fryer" : ""].filter(Boolean);
+  let h = `<div class="hero m-${esc(r.meal)}"><div class="kind">${mealTile(r.meal, true)}${esc(MEAL_LABEL[r.meal] || r.meal)}${r.protein && r.protein !== "None" ? ", " + esc(r.protein.toLowerCase()) : ""}</div>
       <h2>${esc(r.name)}</h2>
-      <div class="facts"><span>Makes ${r.servings}</span>${r.time ? `<span>${esc(r.time)}</span>` : ""}${r.grams ? `<span>~${r.grams} g a portion${r.gEst ? " (est.)" : ""}</span>` : ""}</div></div>
-    <div class="macros">
-      <div class="macro"><div class="k" style="color:var(--red-t)">kcal</div><div class="v">${T(r, "kcal")}</div></div>
-      <div class="macro"><div class="k" style="color:var(--blue-t)">Protein</div><div class="v">${Math.round(T(r, "p"))}</div></div>
-      <div class="macro"><div class="k" style="color:var(--green-t)">Fibre</div><div class="v">${T(r, "fib")}</div></div>
-      <div class="macro"><div class="k" style="color:var(--orange-t)">Carbs</div><div class="v">${Math.round(T(r, "c"))}</div></div>
-      <div class="macro"><div class="k" style="color:var(--purple-t)">Fat</div><div class="v">${Math.round(T(r, "f"))}</div></div></div>
+      <div class="facts"><span>Makes ${r.servings}</span><span>${esc(r.time || len(minutes(r)))}</span>${r.grams ? `<span>About ${r.grams} g a portion${r.gEst ? " (est.)" : ""}</span>` : ""}</div>
+      <div class="macros">
+        <div class="macro"><div class="k">kcal</div><div class="v">${T(r, "kcal")}</div></div>
+        <div class="macro"><div class="k">Protein</div><div class="v">${Math.round(T(r, "p"))}<small>g</small></div></div>
+        <div class="macro"><div class="k">Fibre</div><div class="v">${T(r, "fib")}<small>g</small></div></div>
+        <div class="macro"><div class="k">Carbs</div><div class="v">${Math.round(T(r, "c"))}<small>g</small></div></div>
+        <div class="macro"><div class="k">Fat</div><div class="v">${Math.round(T(r, "f"))}<small>g</small></div></div></div></div>
     <div class="btn-row">
       <button class="btn${picked ? " plain" : ""}" data-pick="${r.id}">${picked ? "Remove from this week" : "Add to this week"}</button>
-      <button class="btn plain" data-fav="${r.id}" style="flex:0 0 auto">${isFav(r.id) ? '<span class="heart">♥</span> Favourite' : "♡ Favourite"}</button></div>
-    ${picked ? `<div class="btn-row" style="margin-top:10px">${!s.bought ? `<button class="btn small blue" data-bought="${r.id}">I bought the groceries</button>` : ""}
-      <button class="btn small${s.cooked ? " plain" : ""}" data-cooked="${r.id}" data-on="${!s.cooked}">${s.cooked ? "Not cooked yet" : "I cooked it"}</button></div>
-      <p class="note">${s.cooked ? "Cooked " + esc(dayLabel(s.cooked)) + "." : s.bought ? "Groceries bought " + esc(dayLabel(s.bought)) + ", not cooked yet." : "In this week's plan, not bought yet."}</p>` : ""}
-    <div class="sect"><h2>Kit</h2><span class="sub">${free.length ? "Free for a second dish: " + free.join(", ") : kitOf(r).length ? "" : "No cooking"}</span></div>${kitchenDiagram([r])}
-    <div class="sect"><h2>Ingredients</h2>${vegIn(r) ? `<span class="badge b-veg">Veg cooked in</span>` : ""}</div><div class="card m-${esc(r.meal)}"><ul class="ing">${ings}</ul></div>`;
-  if (v && v.how) h += `<p class="note" style="color:var(--good)"><b>${v.fruit ? "Fruit" : "Veg"}:</b> ${esc(v.how)}</p>`;
+      <button class="btn plain fav-btn" data-fav="${r.id}" aria-pressed="${isFav(r.id)}"><span class="heart">${isFav(r.id) ? "♥" : "♡"}</span> Favourite</button></div>
+    ${picked ? `<div class="btn-row tight">${!s.bought ? `<button class="btn small plain" data-bought="${r.id}">I bought the groceries</button>` : ""}
+      <button class="btn small plain" data-cooked="${r.id}" data-on="${!s.cooked}">${s.cooked ? "Not cooked yet" : "I cooked it"}</button>${statusPill(r)}</div>` : ""}
+    <div class="sect"><h2>In your kitchen</h2></div>
+    <div class="uses">${uses.length ? `Uses ${uses.join(", ")}. Free alongside: ${free.join(", ") || "nothing"}.` : "No cooking needed."}${r.rings > CAP.ring ? " Wants 3 pans at once: cook the rice first, then the rest on two rings." : ""}</div>
+    ${kitOf(r).length ? kitchenBoard([r], true) : ""}
+    <div class="sect"><h2>Ingredients</h2>${vegIn(r) ? `<span class="badge b-veg">Veg cooked in</span>` : ""}</div><div class="card framed m-${esc(r.meal)}"><ul class="ing">${ings}</ul></div>`;
+  if (v && v.how) h += `<p class="note veg-note"><b>${v.fruit ? "Fruit" : "Veg"}:</b> ${esc(v.how)}</p>`;
   h += `<div class="sect"><h2>Method</h2></div><div class="card"><ol class="steps">${r.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>`;
-  const notes = [["Keeping & reheating", r.store, "var(--ink)"], ["Getting it to 550–750 kcal", r.tune, "var(--ink)"],
-                 [r.cook !== "Air fryer" && r.af ? "In the air fryer" : "", r.af, "var(--af-t)"], ["Worth knowing", r.flag, "var(--warn)"]].filter(n => n[0] && n[1]);
-  if (notes.length) h += `<div class="sect"><h2>Notes</h2></div><div class="card">` + notes.map(n => `<div class="text"><span class="k" style="color:${n[2]}">${esc(n[0])}</span>${esc(n[1])}</div>`).join("") + `</div>`;
-  if (r.src && r.src.u) h += `<p class="note">Adapted from <a href="${esc(r.src.u)}" target="_blank" rel="noopener">${esc(r.src.t || r.src.u)}</a>${r.added ? " · added by " + esc(r.added) : ""}</p>`;
+  const notes = [["Keeping and reheating", r.store, ""], ["Getting it to 550–750 kcal", r.tune, ""],
+                 [r.cook !== "Air fryer" && r.af ? "In the air fryer" : "", r.af, "af"], ["Worth knowing", r.flag, "warn"]].filter(x => x[0] && x[1]);
+  if (notes.length) h += `<div class="sect"><h2>Notes</h2></div><div class="card">` + notes.map(x => `<div class="text ${x[2]}"><span class="k">${esc(x[0])}</span>${esc(x[1])}</div>`).join("") + `</div>`;
+  if (r.src && r.src.u) h += `<p class="note">Adapted from <a href="${esc(r.src.u)}" target="_blank" rel="noopener">${esc(r.src.t || r.src.u)}</a>${r.added ? ", added by " + esc(r.added) : ""}.</p>`;
   return h;
 }
 
@@ -695,27 +787,27 @@ function shopView() {
   if (!chosen.length) {
     const any = plan.picked.length;
     return `<div class="sect"><h2>Shopping</h2></div><div class="card"><div class="empty">${any ? "Everything this week is bought." : "Add recipes to this week and the list builds itself."}</div></div>
-      <div class="btn-row"><button class="btn${any ? "" : " orange"}" data-go="${any ? "week" : "recipes"}">${any ? "Back to this week" : "Choose recipes"}</button></div>`;
+      <div class="btn-row"><button class="btn plain" data-go="${any ? "week" : "recipes"}">${any ? "Back to this week" : "Choose recipes"}</button></div>`;
   }
   const list = buildShoppingList(chosen);
   const checked = new Set(plan.checked);
   const total = list.cats.reduce((a, c) => a + c.items.length, 0);
   const done = list.cats.reduce((a, c) => a + c.items.filter(e => checked.has(e.label + "|" + e.fam)).length, 0);
-  let h = `<div class="sect"><h2>Shopping</h2><span class="sub">${done} of ${total}</span></div>
-    <div class="bar" style="height:8px;margin:0 4px"><i style="width:${total ? Math.round(done / total * 100) : 0}%"></i></div>
+  let h = `<div class="sect"><h2>Shopping</h2><span class="sub">${done} of ${total} in the basket</span></div>
+    <div class="progress"><i style="width:${total ? Math.round(done / total * 100) : 0}%"></i></div>
     <p class="note">For ${chosen.map(r => esc(r.name)).join(", ")}.</p>`;
   list.cats.forEach(c => {
-    h += `<div class="cat-title"><span class="tile sm" style="background:${CAT_COLOUR[c.cat] || "var(--gray)"}"></span>${esc(c.cat)}</div><div class="card">` + c.items.map(e => {
+    h += `<section class="aisle a-${esc(c.cat.replace(/\W+/g, ""))}"><header><h3>${esc(c.cat)}</h3><span class="sub">${c.items.length}</span></header>` + c.items.map(e => {
       const key = e.label + "|" + e.fam;
-      const tags = [e.from.size > 1 ? e.from.size + " recipes" : "", e.heads ? "≈ " + e.heads : "", e.first ? '<span class="first">use first</span>' : ""].filter(Boolean).join(" · ");
+      const tags = [e.from.size > 1 ? e.from.size + " recipes" : "", e.heads ? "about " + e.heads : "", e.first ? '<span class="first">use first</span>' : ""].filter(Boolean).join(", ");
       return `<label class="check"><input type="checkbox" data-check="${esc(key)}"${checked.has(key) ? " checked" : ""}><span class="item"><span class="q">${esc(e.qty)}</span>${esc(e.label)}${tags ? `<div class="tags">${tags}</div>` : ""}</span></label>`;
-    }).join("") + `</div>`;
+    }).join("") + `</section>`;
   });
-  if (list.staples.length) h += `<div class="cat-title"><span class="tile sm" style="background:#DDB08A"></span>Spice rack: check before you buy</div><div class="card"><div class="text">${list.staples.map(esc).join(" · ")}</div></div>`;
+  if (list.staples.length) h += `<section class="aisle a-Spices"><header><h3>Spice rack</h3><span class="sub">check before you buy</span></header><div class="text">${list.staples.map(esc).join(", ")}</div></section>`;
   if (list.fresh) h += `<p class="note">“Use first” veg keeps 3–5 days: buy it a day or two before you cook, and cook those recipes first.</p>`;
   if (list.merges) h += `<p class="note">${list.merges} duplicate line${list.merges === 1 ? "" : "s"} combined; ranges buy the larger amount.</p>`;
-  h += `<div class="btn-row"><button class="btn blue" id="all-bought">I bought these</button></div>
-    <p class="note">Marks ${chosen.length === 1 ? "this recipe" : "these " + chosen.length + " recipes"} as bought today, so the week shows what they were for until you cook them.</p>`;
+  h += `<div class="btn-row"><button class="btn" id="all-bought">I bought these</button></div>
+    <p class="note">Marks ${chosen.length === 1 ? "this recipe" : "these " + chosen.length + " recipes"} as bought today, so This week shows what they were for until you cook them.</p>`;
   return h;
 }
 
@@ -724,47 +816,38 @@ function cookView() {
   const todo = plan.picked.map(byId).filter(r => r && !st(r.id).cooked);
   let h = "";
   if (!todo.length) {
-    h += `<div class="sect"><h2>Cook day</h2></div><div class="card"><div class="empty">${plan.picked.length ? "Everything this week is cooked." : "Add recipes to this week, and this lays out what goes where and in what order."}</div></div>`;
+    h += `<div class="sect"><h2>Cook day</h2></div><div class="card"><div class="empty">${plan.picked.length ? "Everything this week is cooked." : "Add recipes to this week, and this lays out what goes where, in what order."}</div></div>`;
   } else {
-    h += `<div class="sect"><h2>What's on</h2></div>${kitchenDiagram(todo)}`;
-    // Timeline: a hob has four rings and an oven takes two trays, so those
-    // run side by side; the air fryer and slow cooker do one thing at a time.
-    const cooks = todo.filter(r => kitOf(r).length).sort((a, b) => minutes(b) - minutes(a));
+    const placed = schedule(todo);
     const none = todo.filter(r => !kitOf(r).length);
-    const single = { af: 0, slow: 0 };
-    const placed = cooks.map(r => {
-      const k = kitOf(r);
-      const start = Math.max(0, ...k.filter(x => x in single).map(x => single[x]));
-      const end = start + minutes(r);
-      k.filter(x => x in single).forEach(x => single[x] = end);
-      return { r, start, end, k };
-    });
-    const colours = { oven: "var(--oven)", hob: "var(--hob)", af: "var(--af)", slow: "var(--slow)" };
+    h += `<div class="sect"><h2>Your kitchen</h2></div>${kitchenBoard(todo)}`;
     if (placed.length) {
       const span = Math.max(30, ...placed.map(p => p.end));
-      const len = m => m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + m % 60 + " min" : "");
-      h += `<div class="sect"><h2>Timeline</h2><span class="sub">about ${len(span)} for everything</span></div><div class="card"><div class="lanes">` +
-        placed.map(p => `<div class="lane"><span class="label">${p.k.map(x => `<span class="tile sm k-${x}">${KIT[x].icon}</span>`).join("")}</span>
-          <div class="track"><span class="seg" style="left:${p.start / span * 100}%;width:${(p.end - p.start) / span * 100}%;background:${p.k.length > 1 ? `linear-gradient(90deg, ${p.k.map(x => colours[x]).join(", ")})` : colours[p.k[0]]}">${esc(p.r.name)}</span></div></div>`).join("") +
-        `<div class="axis"><div></div><div><span>0</span><span>${Math.round(span / 2)} min</span><span>${span} min</span></div></div></div></div>`;
-      const ovens = placed.filter(p => p.k.includes("oven"));
-      const temps = ovens.map(p => ((p.r.kit + " " + p.r.steps.join(" ")).match(/(\d{3})\s*°C/) || [])[1]).filter(Boolean);
-      h += `<div class="sect"><h2>Start order</h2></div><div class="card"><ol class="order">` + placed.slice().sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start)).map((p, i) => {
-        const kit = p.k.map(x => KIT[x].name.toLowerCase()).join(" + ");
-        const when = p.start === 0 ? (i === 0 ? "First" : "Straight after, alongside") : `When the ${p.k.includes("af") ? "air fryer" : "slow cooker"} frees up (${p.start} min)`;
+      const colour = p => p.n.oven ? "var(--oven)" : p.n.af ? "var(--af)" : "var(--hob)";
+      const lanes = [["oven", "Oven", p => p.n.oven], ["ring0", "Ring 1", p => p.lanes.includes(0)], ["ring1", "Ring 2", p => p.lanes.includes(1)], ["af", "Air fryer", p => p.n.af]]
+        .filter(l => placed.some(l[2]));
+      h += `<div class="sect"><h2>Timeline</h2><span class="sub">about ${len(span)}</span></div><div class="card"><div class="lanes">` +
+        lanes.map(l => `<div class="lane"><span class="label">${esc(l[1])}</span><div class="track">` +
+          placed.filter(l[2]).map(p => `<span class="seg" style="left:${p.start / span * 100}%;width:${(p.end - p.start) / span * 100}%;background:${l[0].startsWith("ring") ? "var(--hob)" : colour(p)}" title="${esc(p.r.name)}">${esc(p.r.name)}${p.side ? ": rice" : ""}</span>`).join("") +
+          `</div></div>`).join("") + `<div class="axis"><div></div><div><span>0</span><span>${len(Math.round(span / 2))}</span><span>${len(span)}</span></div></div></div></div>`;
+      const ovens = placed.filter(p => p.n.oven);
+      const spanAll = Math.max(...placed.map(p => p.end));
+      h += `<div class="sect"><h2>Start order</h2></div><div class="card"><ol class="order">` + placed.slice().sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start)).map(p => {
+        const when = p.start === 0 ? "Start now" : "At " + len(p.start);
+        if (p.side) return `<li><b>${when}:</b> rice for <a href="#recipe/${p.r.id}" data-open="${p.r.id}">${esc(p.r.name)}</a> on a ring, about 25 min.</li>`;
+        const where = [p.n.oven ? "oven" : "", p.n.ring ? (p.n.ring > 1 ? "two rings" : "a ring") : "", p.n.af ? "air fryer" : ""].filter(Boolean).join(" and ");
         const veg = p.r.meal !== "Breakfast" && vegIn(p.r) ? " Veg cooks in with it." : "";
-        return `<li><b>${when}:</b> <a href="#recipe/${p.r.id}" data-open="${p.r.id}">${esc(p.r.name)}</a>, ${kit}, ${esc(p.r.time || minutes(p.r) + " min")}.${veg}</li>`;
+        return `<li><b>${when}:</b> <a href="#recipe/${p.r.id}" data-open="${p.r.id}">${esc(p.r.name)}</a> on the ${where}, ${esc(len(minutes(p.r)))}.${veg}${p.tooMany ? " Cook its rice first." : ""}</li>`;
       }).join("") + `</ol></div>`;
-      if (ovens.length > 1) h += `<p class="note" style="color:var(--oven-t)">${ovens.length} dishes share the oven${new Set(temps).size > 1 ? ` at different temperatures (${[...new Set(temps)].join("°C, ")}°C): use the middle one and check the hotter dish a few minutes late` : ""}.</p>`;
-      h += `<p class="note">Start the longest one first and the rest while it cooks. Times are each recipe’s total, so treat it as a guide.</p>`;
+      if (ovens.length > 1) h += `<p class="note">One oven, so the oven dishes go one after another.</p>`;
+      h += `<p class="note">Longest first, each the moment its kit is free. Rice for oven and air fryer dishes goes on whichever ring is free. Times are each recipe's total, so treat it as a guide.</p>`;
     }
-    if (none.length) h += `<div class="sect"><h2>No cooking</h2><span class="sub">any time</span></div><div class="card">` + none.map(r => row(r)).join("") + `</div>`;
+    if (none.length) h += `<div class="sect"><h2>No cooking</h2><span class="sub">any time</span></div><div class="card">` + none.map(row).join("") + `</div>`;
   }
-  // the old guide, folded away
   const rhythm = [
-    ["Cook two, not seven", "Two lunch/dinner recipes on Sunday: one on the oven, one on the hob, so they run at the same time. The air fryer is a third burner."],
+    ["Cook two, not seven", "Two lunch/dinner recipes on cook day: one in the oven, one on the hob or in the air fryer, so they run at the same time."],
     ["Batch a breakfast", "Burritos or bowls in the freezer, or oats in jars: no decisions at 6am."],
-    ["Re-cook the starch mid-week", "Rice and potatoes go sad first. Fresh rice on Wednesday takes 12 minutes and rescues everything."],
+    ["Re-cook the starch mid-week", "Rice and potatoes go sad first. Fresh rice mid-week takes 12 minutes and rescues everything."],
     ["Cool the rice fast", "Spread it thin and fridge it within an hour; reheat until it steams. Cooked rice left out grows Bacillus cereus, which survives reheating."]
   ];
   h += `<div class="sect"><h2>Good to know</h2></div>
@@ -1069,7 +1152,7 @@ mainEl.addEventListener("click", e => {
   if (t.closest("#clear-cooked")) { clearCooked(); return; }
 });
 mainEl.addEventListener("keydown", e => {
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches(".row.tap")) { e.preventDefault(); go("recipe", e.target.dataset.open); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches(".row.tap, .rc")) { e.preventDefault(); go("recipe", e.target.dataset.open); }
 });
 mainEl.addEventListener("change", e => {
   const c = e.target.closest("[data-check]");
