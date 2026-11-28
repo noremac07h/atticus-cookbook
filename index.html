@@ -109,6 +109,32 @@
   .mboard.m-Breakfast > header h2 { color: var(--Breakfast-t); } .mboard.m-Main > header h2 { color: var(--Main-t); } .mboard.m-Base > header h2 { color: var(--Base-t); }
   .mboard > header .sub { font-size: 14px; color: var(--ink-2); }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .fridge { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .fr { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+  .fr-main { flex: 1; min-width: 0; }
+  .fr-main b { font: 650 16px/1.25 var(--display); cursor: pointer; }
+  .fr-meta { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+  .fr-meta .left { color: var(--ink); font-weight: 650; }
+  .fr-meta .warn { color: var(--warn); font-weight: 650; }
+  .dots { display: flex; gap: 4px; margin-top: 8px; }
+  .dots i { width: 14px; height: 6px; border-radius: 3px; background: var(--fill); }
+  .dots i.on { background: var(--Main); }
+  .fr-act { display: flex; flex-direction: column; gap: 6px; }
+  .cookday { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; }
+  .cookday b { font: 650 15px var(--display); }
+  .cookday label { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+  .cookday input { border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; background: var(--raised); font-size: 14px; }
+  .cookday .hint { color: var(--ink-3); font-size: 12.5px; }
+  .scale { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+  .sc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .sc-l { font-size: 14px; font-weight: 650; color: var(--ink-2); }
+  .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--raised); }
+  .stepper button { border: 0; background: none; width: 34px; height: 32px; font-size: 18px; }
+  .stepper b { min-width: 46px; text-align: center; font: 700 15px var(--display); font-variant-numeric: tabular-nums; }
+  .link { border: 0; background: none; color: var(--ink-2); text-decoration: underline; font-size: 13.5px; padding: 0; }
+  .sc-have { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 14.5px; }
+  .sc-have input { width: 90px; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; background: var(--raised); font-size: 15px; }
+  .sc-fridge { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14.5px; }
   .groupby { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--ink-2); font-weight: 600; }
   .jump { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px 4px; }
   .jump a { text-decoration: none; font-size: 13.5px; font-weight: 650; color: var(--Main-t); background: var(--raised); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; }
@@ -392,7 +418,7 @@ const Cloud = (function () {
     sb.channel("cook-" + uid)
       .on("postgres_changes", { event: "*", schema: "public", table: "docs", filter: "user_id=eq." + uid }, p => {
         const path = (p.new && p.new.path) || (p.old && p.old.path);
-        if (path && path.startsWith("cook/")) cb(path, p.eventType === "DELETE" ? null : p.new.data);
+        if (path && (path.startsWith("cook/") || path.startsWith("food/"))) cb(path, p.eventType === "DELETE" ? null : p.new.data);
       }).subscribe();
   }
   return { connect, read, change, watch, get online() { return !!uid; } };
@@ -406,6 +432,11 @@ const local = {
 let BASE = [], TOPUPS = [], R = [];
 let custom = local.get("recipes", { items: {}, hidden: [] });
 let plan = normalisePlan(local.get("plan", {}));
+/* Cooked batches (cook/batches) and the food log (food/log), shared with
+   the tracker: eating a portion is one log entry pointing at its batch, and
+   "portions left" is always worked out from the two, never stored. */
+let batches = local.get("batches", { items: [] });
+let foodLog = local.get("foodlog", { days: {} });
 let ui = local.get("ui", { view: "week", recipe: null, from: "week", at: 0 });
 const filter = { q: "", meal: "all", kit: "all", favs: false, group: local.get("group", "base") };
 let shuffle = 0;
@@ -414,7 +445,8 @@ function normalisePlan(p) {
   p = p || {};
   const arr = x => Array.isArray(x) ? x : [];
   return { picked: arr(p.picked), status: p.status || {}, veg: p.veg === "frozen" ? "frozen" : "fresh", checked: arr(p.checked),
-           favs: arr(p.favs), history: arr(p.history), updated: p.updated || null };
+           favs: arr(p.favs), history: arr(p.history), scale: p.scale || {}, portions: p.portions || {},
+           cookDay: p.cookDay || null, updated: p.updated || null };
 }
 function mergeRecipes() {
   const hidden = new Set(custom.hidden || []);
@@ -489,6 +521,58 @@ const len = m => m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " "
 const V = r => (r.veg && plan.veg === "frozen" && r.veg.fz) ? Object.assign({}, r.veg, r.veg.fz) : r.veg;
 const T = (r, k) => { const v = V(r); const t = (r[k] || 0) + (v && v.d ? (v.d[k] || 0) : 0); return k === "kcal" ? Math.round(t) : Math.round(t * 10) / 10; };
 const vegIng = r => { const v = V(r); return (v && v.ing && v.ing.length) ? [{ s: v.fruit ? "Fruit" : "Veg", veg: true }].concat(v.ing.map(i => Object.assign({ veg: true }, i))) : []; };
+/* ---------- scaling: batch size and how many portions it's split into ---------- */
+const scaleOf = id => plan.scale[id] || 1;
+const portionsOf = r => plan.portions[r.id] || Math.max(1, Math.round(r.servings * scaleOf(r.id)));
+/* per-portion macro for this batch: the recipe's per-serving figure × servings × scale ÷ portions */
+const P = (r, k) => { const t = T(r, k) * r.servings * scaleOf(r.id) / portionsOf(r); return k === "kcal" ? Math.round(t) : Math.round(t * 10) / 10; };
+function scaleQty(q, f) {
+  if (f === 1 || !q || /^(—|to taste|pinch)$/i.test(String(q).trim())) return q;
+  const metric = /\b(g|kg|ml|l)\b/i.test(q);
+  return String(q).replace(/(\d+(?:\.\d+)?)?\s*([½¼¾⅓⅔⅛⅜⅝⅞])|(\d+(?:\.\d+)?)/g, (m, whole, frac, num) => {
+    const v = (num ? parseFloat(num) : (whole ? parseFloat(whole) : 0) + FRAC[frac]) * f;
+    if (metric) return String(v >= 100 ? Math.round(v / 5) * 5 : Math.round(v));
+    return fmtFrac(v);
+  });
+}
+function scaled(r) {
+  const f = scaleOf(r.id);
+  if (f === 1) return r;
+  const one = i => i.s ? i : Object.assign({}, i, { q: scaleQty(i.q, f) });
+  const out = Object.assign({}, r, { ing: r.ing.map(one) });
+  if (r.veg && r.veg.ing) out.veg = Object.assign({}, r.veg, { ing: r.veg.ing.map(one) }, r.veg.fz ? { fz: Object.assign({}, r.veg.fz, { ing: (r.veg.fz.ing || []).map(one) }) } : {});
+  return out;
+}
+const eatenFrom = b => Object.values(foodLog.days || {}).flat().filter(e => e.batch === b.id).reduce((a, e) => a + (e.portions || 1), 0);
+const leftIn = b => Math.max(0, b.portions - eatenFrom(b));
+const ageOf = b => Math.round((new Date(today() + "T12:00:00") - new Date(b.cooked + "T12:00:00")) / 864e5);
+const fridge = () => (batches.items || []).filter(b => !b.gone && leftIn(b) > 0).sort((a, b) => a.cooked < b.cooked ? -1 : 1);
+function saveDoc(path, key, fn) {
+  const empty = () => key === "batches" ? { items: [] } : { days: {} };
+  const next = fn(JSON.parse(JSON.stringify(key === "batches" ? batches : foodLog)));
+  if (key === "batches") batches = next; else foodLog = next;
+  local.set(key === "batches" ? "batches" : "foodlog", next);
+  render();
+  if (!Cloud.online) return;
+  saving++; setSync("Saving…");
+  Cloud.change(path, c => fn(c && Object.keys(c).length ? c : empty()))
+    .then(d => { if (d) { if (key === "batches") batches = d; else foodLog = d; local.set(key === "batches" ? "batches" : "foodlog", d); } }, () => setSync("Not saved: offline"))
+    .finally(() => { if (--saving === 0) { setSync(""); render(); } });
+}
+function makeBatch(r) {
+  const per = {}; ["kcal", "p", "c", "f", "fib"].forEach(k => per[k] = P(r, k));
+  return { id: "b-" + Date.now().toString(36), recipe: r.id, name: r.name, cooked: today(), portions: portionsOf(r), scale: scaleOf(r.id), per };
+}
+function ateOne(batchId) {
+  const b = (batches.items || []).find(x => x.id === batchId); if (!b) return;
+  const d = new Date(), t = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  saveDoc("food/log", "log", doc => {
+    doc.days = doc.days || {};
+    (doc.days[today()] = doc.days[today()] || []).push(Object.assign({ id: "e-" + Date.now().toString(36), t, kind: "batch", batch: b.id, recipe: b.recipe, name: b.name, portions: 1 }, b.per));
+    return doc;
+  });
+}
+function batchGone(batchId) { saveDoc("cook/batches", "batches", doc => { (doc.items || []).forEach(b => { if (b.id === batchId) b.gone = true; }); return doc; }); }
 const vegIn = r => { const v = V(r); return v && (v.mode === "in" || v.mode === "none"); };
 
 /* ---------- saving ---------- */
@@ -531,6 +615,9 @@ function markBought(ids) {
 }
 function markCooked(id, on) {
   const d = today();
+  const r = byId(id);
+  if (r && on) saveDoc("cook/batches", "batches", doc => { doc.items = (doc.items || []).filter(b => !(b.recipe === id && b.cooked === d)).concat(makeBatch(r)).slice(-60); return doc; });
+  if (r && !on) saveDoc("cook/batches", "batches", doc => { doc.items = (doc.items || []).filter(b => !(b.recipe === id && b.cooked === d && !eatenFrom(b))); return doc; });
   savePlan(p => {
     const s = Object.assign({}, p.status[id]);
     if (on) { s.cooked = d; if (!s.bought) s.bought = d; p.history = p.history.filter(h => !(h.id === id && h.d === d)).concat({ id, d }).slice(-80); }
@@ -669,16 +756,17 @@ function statusPill(r) {
 }
 function macroBars(r) {
   const bar = (label, v, goal, unit) => `<div class="mb"><span>${label}</span><b>${v}${unit}</b><i><u style="width:${Math.min(100, Math.round(v / goal * 100))}%"></u></i></div>`;
-  return `<div class="mbars">${bar("kcal", T(r, "kcal"), 750, "")}${bar("protein", Math.round(T(r, "p")), 50, " g")}${bar("fibre", T(r, "fib"), 10, " g")}</div>`;
+  return `<div class="mbars">${bar("kcal", P(r, "kcal"), 750, "")}${bar("protein", Math.round(P(r, "p")), 50, " g")}${bar("fibre", P(r, "fib"), 10, " g")}</div>`;
 }
 /* a recipe card, used in the boards */
+function latestBatch(id) { return (batches.items || []).filter(b => b.recipe === id && !b.gone).sort((a, b) => a.cooked < b.cooked ? 1 : -1)[0]; }
 function card(r, opts = {}) {
   const right = opts.pick ? `<button class="add" data-pick="${r.id}" aria-pressed="${isPicked(r.id)}" aria-label="${isPicked(r.id) ? "Remove from" : "Add to"} this week">${isPicked(r.id) ? "✓" : "+"}</button>` : "";
   return `<article class="rc" data-open="${r.id}" role="button" tabindex="0">
     <div class="rc-top"><h3>${esc(r.name)}</h3>${right}</div>
     <div class="rc-kit">${kitBadges(r)}<span class="time">${esc(len(minutes(r)))}</span>${isFav(r.id) ? `<span class="heart" aria-label="favourite">♥</span>` : ""}</div>
     ${macroBars(r)}
-    ${opts.status ? `<div class="rc-foot">${statusPill(r)}</div>` : ""}
+    ${opts.status ? `<div class="rc-foot">${statusPill(r)}${(b => b && st(r.id).cooked ? `<span class="pill">${leftIn(b)} of ${b.portions} left</span>` : "")(latestBatch(r.id))}${scaleOf(r.id) !== 1 || plan.portions[r.id] ? `<span class="pill">×${scaleOf(r.id)}, ${portionsOf(r)} portions</span>` : ""}</div>` : ""}
   </article>`;
 }
 /* a meal board: colour-framed group of cards */
@@ -736,8 +824,23 @@ function weekView() {
     h += `<div class="banner"><strong>You've got the groceries for ${waiting.length === 1 ? "this" : "these"}</strong><span>Bought ${esc(when)}, not cooked yet.</span>
       <div class="links">${waiting.map(r => `<button data-open="${r.id}">${esc(r.name)}</button>`).join("")}</div></div>`;
   }
+  const inFridge = fridge();
+  if (inFridge.length) {
+    h += `<div class="sect"><h2>In the fridge</h2><span class="sub">cooked food keeps 4 days; freeze it before then</span></div><div class="fridge">` + inFridge.map(b => {
+      const age = ageOf(b), left = leftIn(b);
+      const by = new Date(new Date(b.cooked + "T12:00:00").getTime() + 4 * 864e5);
+      const warn = age >= 4 ? `<span class="warn">Past 4 days: freezer or bin</span>` : age >= 3 ? `<span class="warn">Eat or freeze by ${esc(by.toLocaleDateString(undefined, { weekday: "short" }))}</span>` : `<span>Good until ${esc(by.toLocaleDateString(undefined, { weekday: "short" }))}</span>`;
+      return `<div class="fr"><div class="fr-main"><b data-open="${esc(b.recipe)}">${esc(b.name)}</b><div class="fr-meta"><span class="left">${left} of ${b.portions} left</span><span>cooked ${esc(dayLabel(b.cooked))}</span>${warn}</div>
+        <div class="dots">${Array.from({ length: b.portions }, (_, i) => `<i class="${i < left ? "on" : ""}"></i>`).join("")}</div></div>
+        <div class="fr-act"><button class="btn small" data-ate="${b.id}">Ate one</button><button class="btn small plain" data-gone="${b.id}" title="Finished, frozen or binned">Done</button></div></div>`;
+    }).join("") + `</div>`;
+  }
   if (chosen.length) {
-    h += `<div class="sect"><h2>Your kitchen</h2><button class="act" data-go="cook">Cook day</button></div>`;
+    const cd = plan.cookDay;
+    h += `<div class="sect"><h2>Your kitchen</h2><button class="act" data-go="cook">Cook day</button></div>
+      <div class="cookday">${cd && cd.date ? `<b>Cook day: ${esc(new Date(cd.date + "T12:00:00").toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" }))}${cd.time ? " at " + esc(cd.time) : ""}</b>` : `<b>No cook day set</b>`}
+        <label>Day <input type="date" data-cookday="date" value="${esc(cd && cd.date || "")}"></label><label>Time <input type="time" data-cookday="time" value="${esc(cd && cd.time || "")}"></label>
+        <span class="hint">Atticus can pick a free slot and put it in your calendar.</span></div>`;
     h += toCook.length ? kitchenBoard(toCook) : `<div class="card"><div class="empty">Everything this week is cooked.</div></div>`;
     const groups = MEAL_ORDER.filter(m => chosen.some(r => r.meal === m));
     h += `<div class="boards${groups.length === 2 && groups[0] === "Breakfast" ? " two" : ""}">` + groups.map(m => board(m, chosen.filter(r => r.meal === m), { status: true })).join("") + `</div>`;
@@ -790,25 +893,36 @@ function recipeResults() {
 }
 
 /* ---------- one recipe ---------- */
-function recipeView(r) {
+function mainMeat(r) { return r.ing.find(i => !i.s && /^(Meat|Fish)$/.test(i.cat) && /^\s*\d+(\.\d+)?\s*g\b/.test(i.q || "")); }
+function recipeView(r0) {
+  const r = scaled(r0);
   const v = V(r), s = st(r.id), picked = isPicked(r.id), n = needs(r);
   const ings = r.ing.concat(vegIng(r)).map(i => i.s ? `<li class="sub">${esc(i.s)}</li>` : `<li${i.veg ? ' class="veg"' : ""}><span class="q">${esc(i.q)}</span><span>${esc(i.n)}</span></li>`).join("");
   const uses = [n.oven ? "the oven" : "", n.ring ? (r.rings > 1 ? r.rings + " hob rings" : "1 hob ring") : "", n.af ? "the air fryer" : ""].filter(Boolean);
   const free = [!n.oven ? "the oven" : "", n.ring < 2 ? (n.ring ? "1 ring" : "both rings") : "", !n.af ? "the air fryer" : ""].filter(Boolean);
   let h = `<div class="hero m-${esc(r.meal)}"><div class="kind">${mealTile(r.meal, true)}${esc(MEAL_LABEL[r.meal] || r.meal)}${r.protein && r.protein !== "None" ? ", " + esc(r.protein.toLowerCase()) : ""}</div>
       <h2>${esc(r.name)}</h2>
-      <div class="facts"><span>Makes ${r.servings}</span><span>${esc(r.time || len(minutes(r)))}</span>${r.grams ? `<span>About ${r.grams} g a portion${r.gEst ? " (est.)" : ""}</span>` : ""}</div>
+      <div class="facts"><span>Makes ${portionsOf(r)}${portionsOf(r) !== r.servings || scaleOf(r.id) !== 1 ? ` (recipe makes ${r.servings})` : ""}</span><span>${esc(r.time || len(minutes(r)))}</span>${r.grams ? `<span>About ${r.grams} g a portion${r.gEst ? " (est.)" : ""}</span>` : ""}</div>
       <div class="macros">
-        <div class="macro"><div class="k">kcal</div><div class="v">${T(r, "kcal")}</div></div>
-        <div class="macro"><div class="k">Protein</div><div class="v">${Math.round(T(r, "p"))}<small>g</small></div></div>
-        <div class="macro"><div class="k">Fibre</div><div class="v">${T(r, "fib")}<small>g</small></div></div>
-        <div class="macro"><div class="k">Carbs</div><div class="v">${Math.round(T(r, "c"))}<small>g</small></div></div>
-        <div class="macro"><div class="k">Fat</div><div class="v">${Math.round(T(r, "f"))}<small>g</small></div></div></div></div>
+        <div class="macro"><div class="k">kcal</div><div class="v">${P(r, "kcal")}</div></div>
+        <div class="macro"><div class="k">Protein</div><div class="v">${Math.round(P(r, "p"))}<small>g</small></div></div>
+        <div class="macro"><div class="k">Fibre</div><div class="v">${P(r, "fib")}<small>g</small></div></div>
+        <div class="macro"><div class="k">Carbs</div><div class="v">${Math.round(P(r, "c"))}<small>g</small></div></div>
+        <div class="macro"><div class="k">Fat</div><div class="v">${Math.round(P(r, "f"))}<small>g</small></div></div></div></div>
     <div class="btn-row">
       <button class="btn${picked ? " plain" : ""}" data-pick="${r.id}">${picked ? "Remove from this week" : "Add to this week"}</button>
       <button class="btn plain fav-btn" data-fav="${r.id}" aria-pressed="${isFav(r.id)}"><span class="heart">${isFav(r.id) ? "♥" : "♡"}</span> Favourite</button></div>
     ${picked ? `<div class="btn-row tight">${!s.bought ? `<button class="btn small plain" data-bought="${r.id}">I bought the groceries</button>` : ""}
       <button class="btn small plain" data-cooked="${r.id}" data-on="${!s.cooked}">${s.cooked ? "Not cooked yet" : "I cooked it"}</button>${statusPill(r)}</div>` : ""}
+    ${(() => {
+      const f = scaleOf(r.id), meat = mainMeat(r0), b = latestBatch(r.id);
+      return `<div class="scale"><div class="sc-row"><span class="sc-l">Batch size</span><div class="stepper"><button data-scale="-0.25" aria-label="Smaller">−</button><b>×${f}</b><button data-scale="0.25" aria-label="Bigger">+</button></div>
+        <span class="sc-l">Portions</span><div class="stepper"><button data-portions="-1" aria-label="Fewer portions">−</button><b>${portionsOf(r)}</b><button data-portions="1" aria-label="More portions">+</button></div>
+        ${f !== 1 || plan.portions[r.id] ? `<button class="link" data-scale-reset="1">Reset</button>` : ""}</div>
+        ${meat ? `<label class="sc-have">I have <input type="number" inputmode="numeric" min="50" step="10" data-have="${esc(r.id)}" placeholder="${esc(String(parseFloat(meat.q)))}" value="${f !== 1 ? Math.round(parseFloat(meat.q) * f) : ""}"> g of ${esc(meat.n.split(",")[0])}</label>` : ""}
+        <p class="note">Ingredients, the shopping list and the per-portion numbers above follow this. Changing one ingredient on its own will get exact macros once the food tracker has its nutrition database.</p>
+        ${b && st(r.id).cooked ? `<div class="sc-fridge"><b>${leftIn(b)} of ${b.portions} left</b>, cooked ${esc(dayLabel(b.cooked))} <button class="btn small" data-ate="${b.id}">Ate one</button></div>` : ""}</div>`;
+    })()}
     <div class="sect"><h2>In your kitchen</h2></div>
     <div class="uses">${uses.length ? `Uses ${uses.join(", ")}. Free alongside: ${free.join(", ") || "nothing"}.` : "No cooking needed."}${r.rings > CAP.ring ? " Wants 3 pans at once: cook the rice first, then the rest on two rings." : ""}</div>
     ${kitOf(r).length ? kitchenBoard([r], true) : ""}
@@ -830,7 +944,7 @@ function shopView() {
     return `<div class="sect"><h2>Shopping</h2></div><div class="card"><div class="empty">${any ? "Everything this week is bought." : "Add recipes to this week and the list builds itself."}</div></div>
       <div class="btn-row"><button class="btn plain" data-go="${any ? "week" : "recipes"}">${any ? "Back to this week" : "Choose recipes"}</button></div>`;
   }
-  const list = buildShoppingList(chosen);
+  const list = buildShoppingList(chosen.map(scaled));
   const checked = new Set(plan.checked);
   const total = list.cats.reduce((a, c) => a + c.items.length, 0);
   const done = list.cats.reduce((a, c) => a + c.items.filter(e => checked.has(e.label + "|" + e.fam)).length, 0);
@@ -1190,6 +1304,11 @@ mainEl.addEventListener("click", e => {
   const meal = t.closest("[data-meal]"); if (meal) { filter.meal = meal.dataset.meal; render(); return; }
   const kit = t.closest("[data-kit]"); if (kit) { filter.kit = kit.dataset.kit; render(); return; }
   if (t.closest("[data-favs]")) { filter.favs = !filter.favs; render(); return; }
+  const ate = t.closest("[data-ate]"); if (ate) { e.stopPropagation(); ateOne(ate.dataset.ate); return; }
+  const gone = t.closest("[data-gone]"); if (gone) { batchGone(gone.dataset.gone); return; }
+  const sc = t.closest("[data-scale]"); if (sc && ui.recipe) { const id = ui.recipe; savePlan(p => { const v = Math.min(4, Math.max(.5, Math.round(((p.scale[id] || 1) + parseFloat(sc.dataset.scale)) * 4) / 4)); if (v === 1) delete p.scale[id]; else p.scale[id] = v; delete p.portions[id]; return p; }); return; }
+  const po = t.closest("[data-portions]"); if (po && ui.recipe) { const r = byId(ui.recipe); if (r) savePlan(p => { p.portions[r.id] = Math.max(1, Math.min(20, portionsOf(r) + parseInt(po.dataset.portions, 10))); return p; }); return; }
+  if (t.closest("[data-scale-reset]") && ui.recipe) { const id = ui.recipe; savePlan(p => { delete p.scale[id]; delete p.portions[id]; return p; }); return; }
   const grp = t.closest("[data-group]"); if (grp) { filter.group = grp.dataset.group; local.set("group", filter.group); render(); return; }
   const jump = t.closest("[data-jump]"); if (jump) { e.preventDefault(); const el = document.getElementById(jump.dataset.jump); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - document.querySelector("header.top").offsetHeight - 12, behavior: "smooth" }); return; }
   if (t.closest("#shuffle")) { shuffle++; render(); return; }
@@ -1200,6 +1319,12 @@ mainEl.addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && e.target.matches(".row.tap, .rc")) { e.preventDefault(); go("recipe", e.target.dataset.open); }
 });
 mainEl.addEventListener("change", e => {
+  const have = e.target.closest("[data-have]");
+  if (have) { const r = byId(have.dataset.have), m = r && mainMeat(r), g = parseFloat(have.value);
+    if (m && g > 0) savePlan(p => { const f = Math.round(g / parseFloat(m.q) * 100) / 100; if (f === 1) delete p.scale[r.id]; else p.scale[r.id] = f; delete p.portions[r.id]; return p; });
+    return; }
+  const cdi = e.target.closest("[data-cookday]");
+  if (cdi) { const k = cdi.dataset.cookday, v = cdi.value; savePlan(p => { p.cookDay = Object.assign({}, p.cookDay || {}, { [k]: v || undefined }); if (!p.cookDay.date && !p.cookDay.time) p.cookDay = null; return p; }); return; }
   const c = e.target.closest("[data-check]");
   if (c) { const k = c.dataset.check, on = c.checked; savePlan(p => { p.checked = p.checked.filter(x => x !== k); if (on) p.checked.push(k); return p; }); }
 });
@@ -1226,7 +1351,9 @@ window.addEventListener("hashchange", () => {
   if (/[?&]local\b/.test(location.search) || !(await Cloud.connect().catch(() => false))) { setSync("On this device only"); return; }
   setSync("Syncing…");
   try {
-    const [p, u, c] = await Promise.all([Cloud.read("cook/plan"), Cloud.read("cook/ui"), Cloud.read("cook/recipes")]);
+    const [p, u, c, bt, fl] = await Promise.all([Cloud.read("cook/plan"), Cloud.read("cook/ui"), Cloud.read("cook/recipes"), Cloud.read("cook/batches"), Cloud.read("food/log")]);
+    if (bt) { batches = bt; local.set("batches", bt); }
+    if (fl) { foodLog = fl; local.set("foodlog", fl); }
     if (c) { custom = c; local.set("recipes", custom); mergeRecipes(); }
     if (p) { plan = normalisePlan(p); local.set("plan", plan); }
     else if (plan.picked.length) Cloud.change("cook/plan", () => plan).catch(() => {});
@@ -1236,6 +1363,8 @@ window.addEventListener("hashchange", () => {
   render();
   Cloud.watch((path, data) => {
     if (path === "cook/plan" && data && !saving) { plan = normalisePlan(data); local.set("plan", plan); render(); }
+    if (path === "cook/batches" && data && !saving) { batches = data; local.set("batches", data); render(); }
+    if (path === "food/log" && data && !saving) { foodLog = data; local.set("foodlog", data); render(); }
     if (path === "cook/recipes" && data) { custom = data; local.set("recipes", custom); mergeRecipes(); render(); }
     if (path === "cook/ui" && data && (data.at || 0) > (ui.at || 0) + 1000) { ui = Object.assign(ui, data); local.set("ui", ui); render(); }
   });
