@@ -478,6 +478,7 @@ function inPantry(label, exact) {
   // a whole-word match ("Chicken thighs" ↔ "chicken thighs, boneless"), never "garlic" ↔ "garlic powder"
   const words = x => x.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 2);
   return (pantry.items || []).find(it => {
+    if (isTreat(it)) return false;
     const a = it.label.toLowerCase(), n = it.name.toLowerCase();
     const canon = (canonicalise(it.name) || {}).label;   // "Carrot Bag" → "Carrots", the recipes' name for it
     if (a === l || n === l || (canon && canon.toLowerCase() === l)) return true;
@@ -488,16 +489,12 @@ function inPantry(label, exact) {
 }
 function savePantry(fn) {
   pantry = fn(JSON.parse(JSON.stringify(pantry))); local.set("pantry", pantry); render();
-  if (!Cloud.online) return;
-  saving++; setSync("Saving…");
-  Cloud.change("cook/pantry", d => fn(d && d.items ? d : { items: [] }))
-    .then(d => { if (d) { pantry = d; local.set("pantry", pantry); } }, () => setSync("Not saved: offline"))
-    .finally(() => { if (--saving === 0) { setSync(""); render(); } });
+  cloudSave("cook/pantry", d => fn(d && d.items ? d : { items: [] }), d => { pantry = d; local.set("pantry", pantry); });
 }
 /* Recount: confirm what's really there (scan it or tap "Still here"); on
    finishing, anything in that area that wasn't confirmed is removed. The
    session lives in the pantry document, so it can carry on on another device. */
-const AREAS = { all: ["All of it", null], fridge: ["Fridge", ["Meat", "Fish", "Produce", "Dairy & eggs"]], freezer: ["Freezer", ["Freezer"]], cupboard: ["Cupboard", ["Pantry", "Spices", "Other"]] };
+const AREAS = { all: ["All of it", null], fridge: ["Fridge", ["Meat", "Fish", "Produce", "Dairy & eggs"]], freezer: ["Freezer", ["Freezer"]], cupboard: ["Cupboard", ["Pantry", "Spices", "Snacks", "Other"]] };
 const inArea = (it, area) => { const cats = (AREAS[area] || AREAS.all)[1]; return !cats || cats.includes(it.cat || "Other"); };
 const recount = () => pantry.stocktake || null;
 function startRecount(area) { savePantry(doc => { doc.stocktake = { area, started: today(), seen: [] }; return doc; }); }
@@ -529,7 +526,7 @@ function addToPantry(names, extra = {}) {
         id = ex.id;
       } else {
         id = "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-        (doc.items = doc.items || []).push(Object.assign({ id, name: name.charAt(0).toUpperCase() + name.slice(1), label: c.label, cat: c.cat || extra.cat || "Other", level: "full", added: d }, extra));
+        (doc.items = doc.items || []).push(Object.assign({ id, name: name.charAt(0).toUpperCase() + name.slice(1), label: c.label, cat: c.cat || extra.cat || (TREAT.test(name) ? "Snacks" : "Other"), level: "full", added: d }, extra));
       }
       if (doc.stocktake && !doc.stocktake.seen.includes(id)) doc.stocktake.seen.push(id);
     });
@@ -578,7 +575,10 @@ function dayLabel(s) {
 }
 const MEAL_LABEL = { Breakfast: "Breakfast", Main: "Lunch & dinner", Base: "Base" };
 const MEAL_ORDER = ["Breakfast", "Main", "Base"];
-const CAT_ORDER = ["Meat", "Fish", "Produce", "Dairy & eggs", "Pantry", "Freezer", "Spices"];
+const CAT_ORDER = ["Meat", "Fish", "Produce", "Dairy & eggs", "Pantry", "Freezer", "Spices", "Snacks"];
+/* Snacks and treats: listed apart and never matched to recipe ingredients. */
+const TREAT = /\b(crisps|tortilla chips|chocolate|choc|ice cream|sweets|mints?|biscuits?|cookies|bars|gingerbread|pringles|doritos|haribo|pie|cake|popcorn|pizza)\b/i;
+const isTreat = it => it.treat || it.cat === "Snacks";
 const CAT_COLOUR = { "Meat": "#C98B82", "Fish": "#8FB3C2", "Produce": "#9DBFA8", "Dairy & eggs": "#E3CF9A", "Pantry": "#BBA58C", "Freezer": "#A9BDE0", "Spices": "#DDB08A" };
 
 /* ================================================================
@@ -659,11 +659,8 @@ function saveDoc(path, key, fn) {
   const next = fn(JSON.parse(JSON.stringify(isLog ? (foodLogs[month] || empty()) : batches)));
   if (isLog) { foodLogs[month] = next; local.set("foodlogs", foodLogs); } else { batches = next; local.set("batches", batches); }
   render();
-  if (!Cloud.online) return;
-  saving++; setSync("Saving…");
-  Cloud.change(path, c => fn(c && Object.keys(c).length ? c : empty()))
-    .then(d => { if (d) { if (isLog) { foodLogs[month] = d; local.set("foodlogs", foodLogs); } else { batches = d; local.set("batches", batches); } } }, () => setSync("Not saved: offline"))
-    .finally(() => { if (--saving === 0) { setSync(""); render(); } });
+  cloudSave(path, c => fn(c && Object.keys(c).length ? c : empty()),
+    d => { if (isLog) { foodLogs[month] = d; local.set("foodlogs", foodLogs); } else { batches = d; local.set("batches", batches); } });
 }
 function makeBatch(r) {
   const per = {}; ["kcal", "p", "c", "f", "fib"].forEach(k => per[k] = P(r, k));
@@ -684,17 +681,42 @@ const vegIn = r => { const v = V(r); return v && (v.mode === "in" || v.mode === 
 
 /* ---------- saving ---------- */
 let saving = 0;
+/* Writes that fail (no signal in the shop) wait here and replay in order
+   when the connection's back. If the page is closed first, the paths stay
+   marked, and on the next open this device's copy is sent up instead of
+   being replaced by the cloud's. */
+const pending = [];
+const dirty = new Set(local.get("dirty", []));
+let flushing = false;
+const waitingNote = () => setSync(`Offline: ${pending.length || dirty.size} change${(pending.length || dirty.size) === 1 ? "" : "s"} waiting`);
+function cloudSave(path, fn, done) {
+  if (!Cloud.online) return;
+  saving++; setSync("Saving…");
+  const op = { path, fn, done };
+  (pending.length ? Promise.reject("queued") : Cloud.change(path, fn))
+    .then(d => { if (d) done(d); }, () => { pending.push(op); dirty.add(path); local.set("dirty", [...dirty]); })
+    .finally(() => { if (--saving === 0) { pending.length ? waitingNote() : setSync(""); render(); } });
+}
+async function flushPending() {
+  if (flushing || !pending.length || !Cloud.online) return;
+  flushing = true;
+  while (pending.length) {
+    const op = pending[0];
+    try { const d = await Cloud.change(op.path, op.fn); if (d) op.done(d); pending.shift(); } catch (e) { break; }
+  }
+  if (!pending.length) { dirty.clear(); local.set("dirty", []); setSync(""); render(); } else waitingNote();
+  flushing = false;
+}
+window.addEventListener("online", flushPending);
+setInterval(flushPending, 20000);
 const setSync = t => { document.getElementById("sync").textContent = t; };
 function savePlan(fn) {
   plan = normalisePlan(fn(JSON.parse(JSON.stringify(plan))));
   plan.updated = new Date().toISOString();
   local.set("plan", plan);
   render();
-  if (!Cloud.online) return;
-  saving++; setSync("Saving…");
-  Cloud.change("cook/plan", cur => { const n = normalisePlan(fn(normalisePlan(cur))); n.updated = plan.updated; return n; })
-    .then(d => { if (d) { plan = normalisePlan(d); local.set("plan", plan); } }, () => setSync("Not saved: offline"))
-    .finally(() => { if (--saving === 0) { setSync(""); render(); } });
+  const stamp = plan.updated;
+  cloudSave("cook/plan", cur => { const n = normalisePlan(fn(normalisePlan(cur))); n.updated = stamp; return n; }, d => { plan = normalisePlan(d); local.set("plan", plan); });
 }
 let uiTimer = null;
 function saveUI() {
@@ -1555,16 +1577,22 @@ window.addEventListener("hashchange", () => {
   try {
     const months = recentMonths();
     const [p, u, c, bt, ...fl] = await Promise.all([Cloud.read("cook/plan"), Cloud.read("cook/ui"), Cloud.read("cook/recipes"), Cloud.read("cook/batches")].concat(months.map(m => Cloud.read("food/log/" + m))));
-    if (bt) { batches = bt; local.set("batches", bt); }
+    const mine = path => dirty.has(path);   // changed here while offline, never sent
+    if (bt && !mine("cook/batches")) { batches = bt; local.set("batches", bt); }
     const pt = await Cloud.read("cook/pantry").catch(() => null);
-    if (pt) { pantry = pt; local.set("pantry", pantry); }
-    months.forEach((m, i) => { foodLogs[m] = fl[i] || { days: {} }; });
+    if (pt && !mine("cook/pantry")) { pantry = pt; local.set("pantry", pantry); }
+    months.forEach((m, i) => { if (!mine("food/log/" + m)) foodLogs[m] = fl[i] || { days: {} }; });
     local.set("foodlogs", foodLogs);
     if (c) { custom = c; local.set("recipes", custom); mergeRecipes(); }
-    if (p) { plan = normalisePlan(p); local.set("plan", plan); }
-    else if (plan.picked.length) Cloud.change("cook/plan", () => plan).catch(() => {});
+    if (p && !mine("cook/plan")) { plan = normalisePlan(p); local.set("plan", plan); }
+    else if (plan.picked.length || mine("cook/plan")) Cloud.change("cook/plan", () => plan).catch(() => {});
     if (u && (u.at || 0) > (ui.at || 0) && !h) { ui = Object.assign(ui, u); local.set("ui", ui); }
     setSync("");
+    if (dirty.size) {
+      const copy = { "cook/plan": () => plan, "cook/pantry": () => pantry, "cook/batches": () => batches };
+      for (const path of dirty) pending.push({ path, fn: () => (copy[path] ? copy[path]() : foodLogs[path.slice(9)]) || {}, done: () => {} });
+      dirty.clear(); flushPending();
+    }
   } catch (e) { setSync("Couldn't sync"); }
   render();
   Cloud.watch((path, data) => {
