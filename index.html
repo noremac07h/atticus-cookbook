@@ -436,7 +436,9 @@ let plan = normalisePlan(local.get("plan", {}));
    the tracker: eating a portion is one log entry pointing at its batch, and
    "portions left" is always worked out from the two, never stored. */
 let batches = local.get("batches", { items: [] });
-let foodLog = local.get("foodlog", { days: {} });
+let foodLogs = local.get("foodlogs", {});   // "YYYY-MM" → { days: {} } (food/log/YYYY-MM, shared with Plate)
+const monthKey = d => d.slice(0, 7);
+const recentMonths = () => [...new Set([0, -35].map(n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d).slice(0, 7); }))];
 let ui = local.get("ui", { view: "week", recipe: null, from: "week", at: 0 });
 const filter = { q: "", meal: "all", kit: "all", favs: false, group: local.get("group", "base") };
 let shuffle = 0;
@@ -543,20 +545,20 @@ function scaled(r) {
   if (r.veg && r.veg.ing) out.veg = Object.assign({}, r.veg, { ing: r.veg.ing.map(one) }, r.veg.fz ? { fz: Object.assign({}, r.veg.fz, { ing: (r.veg.fz.ing || []).map(one) }) } : {});
   return out;
 }
-const eatenFrom = b => Object.values(foodLog.days || {}).flat().filter(e => e.batch === b.id).reduce((a, e) => a + (e.portions || 1), 0);
+const eatenFrom = b => Object.values(foodLogs).flatMap(m => Object.values(m.days || {}).flat()).filter(e => e.batch === b.id).reduce((a, e) => a + (e.portions || 1), 0);
 const leftIn = b => Math.max(0, b.portions - eatenFrom(b));
 const ageOf = b => Math.round((new Date(today() + "T12:00:00") - new Date(b.cooked + "T12:00:00")) / 864e5);
 const fridge = () => (batches.items || []).filter(b => !b.gone && leftIn(b) > 0).sort((a, b) => a.cooked < b.cooked ? -1 : 1);
 function saveDoc(path, key, fn) {
-  const empty = () => key === "batches" ? { items: [] } : { days: {} };
-  const next = fn(JSON.parse(JSON.stringify(key === "batches" ? batches : foodLog)));
-  if (key === "batches") batches = next; else foodLog = next;
-  local.set(key === "batches" ? "batches" : "foodlog", next);
+  const isLog = key !== "batches", month = isLog ? path.slice(9) : null;
+  const empty = () => isLog ? { days: {} } : { items: [] };
+  const next = fn(JSON.parse(JSON.stringify(isLog ? (foodLogs[month] || empty()) : batches)));
+  if (isLog) { foodLogs[month] = next; local.set("foodlogs", foodLogs); } else { batches = next; local.set("batches", batches); }
   render();
   if (!Cloud.online) return;
   saving++; setSync("Saving…");
   Cloud.change(path, c => fn(c && Object.keys(c).length ? c : empty()))
-    .then(d => { if (d) { if (key === "batches") batches = d; else foodLog = d; local.set(key === "batches" ? "batches" : "foodlog", d); } }, () => setSync("Not saved: offline"))
+    .then(d => { if (d) { if (isLog) { foodLogs[month] = d; local.set("foodlogs", foodLogs); } else { batches = d; local.set("batches", batches); } } }, () => setSync("Not saved: offline"))
     .finally(() => { if (--saving === 0) { setSync(""); render(); } });
 }
 function makeBatch(r) {
@@ -566,9 +568,10 @@ function makeBatch(r) {
 function ateOne(batchId) {
   const b = (batches.items || []).find(x => x.id === batchId); if (!b) return;
   const d = new Date(), t = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-  saveDoc("food/log", "log", doc => {
+  const h = d.getHours(), meal = h < 11 ? "breakfast" : h < 15 ? "lunch" : h < 21 ? "dinner" : "snack";
+  saveDoc("food/log/" + monthKey(today()), "log", doc => {
     doc.days = doc.days || {};
-    (doc.days[today()] = doc.days[today()] || []).push(Object.assign({ id: "e-" + Date.now().toString(36), t, kind: "batch", batch: b.id, recipe: b.recipe, name: b.name, portions: 1 }, b.per));
+    (doc.days[today()] = doc.days[today()] || []).push(Object.assign({ id: "e-" + Date.now().toString(36), t, meal, kind: "batch", batch: b.id, recipe: b.recipe, name: b.name, portions: 1 }, b.per));
     return doc;
   });
 }
@@ -1351,9 +1354,11 @@ window.addEventListener("hashchange", () => {
   if (/[?&]local\b/.test(location.search) || !(await Cloud.connect().catch(() => false))) { setSync("On this device only"); return; }
   setSync("Syncing…");
   try {
-    const [p, u, c, bt, fl] = await Promise.all([Cloud.read("cook/plan"), Cloud.read("cook/ui"), Cloud.read("cook/recipes"), Cloud.read("cook/batches"), Cloud.read("food/log")]);
+    const months = recentMonths();
+    const [p, u, c, bt, ...fl] = await Promise.all([Cloud.read("cook/plan"), Cloud.read("cook/ui"), Cloud.read("cook/recipes"), Cloud.read("cook/batches")].concat(months.map(m => Cloud.read("food/log/" + m))));
     if (bt) { batches = bt; local.set("batches", bt); }
-    if (fl) { foodLog = fl; local.set("foodlog", fl); }
+    months.forEach((m, i) => { foodLogs[m] = fl[i] || { days: {} }; });
+    local.set("foodlogs", foodLogs);
     if (c) { custom = c; local.set("recipes", custom); mergeRecipes(); }
     if (p) { plan = normalisePlan(p); local.set("plan", plan); }
     else if (plan.picked.length) Cloud.change("cook/plan", () => plan).catch(() => {});
@@ -1364,7 +1369,7 @@ window.addEventListener("hashchange", () => {
   Cloud.watch((path, data) => {
     if (path === "cook/plan" && data && !saving) { plan = normalisePlan(data); local.set("plan", plan); render(); }
     if (path === "cook/batches" && data && !saving) { batches = data; local.set("batches", data); render(); }
-    if (path === "food/log" && data && !saving) { foodLog = data; local.set("foodlog", data); render(); }
+    if (path.startsWith("food/log/") && data && !saving) { foodLogs[path.slice(9)] = data; local.set("foodlogs", foodLogs); render(); }
     if (path === "cook/recipes" && data) { custom = data; local.set("recipes", custom); mergeRecipes(); render(); }
     if (path === "cook/ui" && data && (data.at || 0) > (ui.at || 0) + 1000) { ui = Object.assign(ui, data); local.set("ui", ui); render(); }
   });
