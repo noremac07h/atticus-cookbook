@@ -804,7 +804,8 @@
    "store": "Fridge up to 4 days. Microwave 2–3 minutes; add the sour cream after heating rather than before.",
    "tune": "Add 130 g cooked rice (+170 kcal) and it clears 620 kcal. Or keep the rice and add ½ an avocado (+160 kcal, +5 g fibre) for 615 kcal with better fats.",
    "flag": "Swapped to basmati: the fibre above is down from the source's 6 g to 4 g, and the rice cooks in 12 minutes instead of 35. Separately, 1,348 mg sodium — the jarred salsa is doing that; a no-salt-added salsa drops it by roughly a third with no real change in flavour.",
-   "rings": 2
+   "rings": 2,
+   "base": "Rice"
   },
   {
    "id": "ranch-chicken",
@@ -927,7 +928,8 @@
    "store": "Fridge 4 days. Keep the ranch in a separate pot and add it cold after reheating — heated ranch splits.",
    "tune": "The published 486 kcal excludes the dressing; 2 Tbsp ranch adds about 130 kcal, so as-packed you're at roughly 615 kcal. That's already in your window — no top-up needed.",
    "flag": "8 g fibre a box, the best of the chicken recipes, thanks to the skin-on potato and a full 450 g of broccoli.",
-   "rings": 1
+   "rings": 1,
+   "base": "Potato"
   },
   {
    "id": "chipotle-steak",
@@ -1083,7 +1085,8 @@
    "store": "Fridge up to 5 days — one of the better keepers here, because the rice is fried rather than steamed.",
    "tune": "Add 100 g cooked rice (+130 kcal) or 60 g extra steak (+110 kcal, +18 g protein) to reach 610–630 kcal.",
    "flag": "The baking soda in the marinade is a velveting trick: it raises the surface pH so a cheap round steak stays tender in a hot pan. Rinse nothing off — half a teaspoon across 680 g is imperceptible.",
-   "rings": 2
+   "rings": 2,
+   "base": "Rice"
   },
   {
    "id": "korean-beef",
@@ -1224,7 +1227,8 @@
    "store": "Fridge 4 days. Pack the cucumber separately — it weeps if it sits in the sauce. 30 minutes start to finish makes this the one to cook on a weeknight when Sunday's prep ran out.",
    "tune": "The lightest main here. Add 150 g cooked rice (+195 kcal) and a fried egg (+90 kcal, +6 g protein) for 680 kcal / 36 g protein — the egg on top is traditional anyway.",
    "flag": "Swapped to basmati, so the fibre is 2 g rather than the source's 4 g. This is the recipe where that matters least — the cucumber and the fried egg do more for the meal than the rice bran ever did.",
-   "rings": 2
+   "rings": 2,
+   "base": "Rice"
   },
   {
    "id": "buffalo-chicken",
@@ -1362,7 +1366,8 @@
    "store": "Fridge up to 4 days; microwave about 3 minutes. Chicken breast in buffalo sauce holds up unusually well because the sauce keeps it wet.",
    "tune": "49.5 g protein is the highest protein-per-calorie ratio on this page. Add 100 g cooked rice (+130 kcal) and half an avocado (+160 kcal) to land at 775 — or just the rice for 615.",
    "flag": "Swapped to basmati, so fibre is 5 g rather than the source's 7 g — the black beans hold most of it. Separately, 1,200 mg sodium, almost all of it the buffalo sauce: Frank's is about 190 mg per teaspoon, so if you're eating these several times a week, cut the sauce with a spoon of melted butter or Greek yoghurt — that's what makes it taste like restaurant buffalo anyway.",
-   "rings": 3
+   "rings": 3,
+   "base": "Rice"
   },
   {
    "id": "chicken-alfredo",
@@ -1480,7 +1485,8 @@
    "store": "Fridge 4 days. Reheat with a splash of milk, stirring halfway. It freezes, but the sauce turns slightly grainy, so the fridge is better.",
    "tune": "About 735 kcal and 59 g protein with the broccoli. To come down, use 70 g pasta a portion (about 690 kcal).",
    "flag": "This replaces the cottage-cheese alfredo, whose sauce split. Sauce from Six Sisters' Stuff, scaled up to five meal-prep portions with more chicken and broccoli; the macros are my calculation from standard values, not the source's.",
-   "rings": 2
+   "rings": 2,
+   "base": "Pasta"
   },
   {
    "id": "taco-salad",
@@ -1629,7 +1635,8 @@
    "store": "Fridge up to 5 days with the dressing kept separate — the avocado dressing browns a little on top but stir it and it's fine. Lettuce underneath warm beef wilts, so let the beef cool before you build these.",
    "tune": "421 kcal is under your window but the fibre makes up for it. Add 100 g cooked basmati or half an avocado (+160 kcal, +7 g fibre) and you're at 580 with 23 g of fibre in one meal.",
    "flag": "16 g of fibre a serving — the highest of anything on this page, and more than a whole average day of the other recipes combined. Black beans, corn, romaine and avocado all pulling at once. If you eat one of these a day the fibre problem largely goes away.",
-   "rings": 1
+   "rings": 1,
+   "base": "Beans"
   },
   {
    "id": "freezer-burritos",
@@ -1747,7 +1754,8 @@
    "store": "Freezer 3 months. Reheat on the microwave's defrost setting (about 260 W) for 7–8 minutes, then 3–4 minutes on full. Check it's piping hot in the middle — 75°C / 165°F.",
    "tune": "513 kcal and 46 g protein as written, which is already in range. A dollop of salsa or hot sauce costs nothing; sour cream adds about 60 kcal.",
    "flag": "900 g of beef across six burritos is 150 g each, which is why the protein is so high. Laughing Cow is doing unglamorous but real work here — it emulsifies, so the filling stays creamy through a freeze and thaw where cheddar alone would go oily.",
-   "rings": 1
+   "rings": 1,
+   "base": "Wraps"
   },
   {
    "id": "oven-chicken-rice",
@@ -1898,7 +1906,8 @@
    "store": "Fridge 3–4 days. Reheat with a splash of water over the rice and cover — baked rice dries out faster than boiled.",
    "tune": "Already at 574 kcal. Serve with a big handful of steamed green beans or a side salad to fix the one weak spot (see the flag) at almost no calorie cost.",
    "flag": "Two caveats. The published 574 kcal / 29 g fat looks calculated with the skin on; with the skin actually removed as the method says, expect closer to 460–490 kcal and 15–18 g fat. And 1 g fibre is the lowest here — this dish needs a vegetable beside it.",
-   "rings": 0
+   "rings": 0,
+   "base": "Rice"
   },
   {
    "id": "southwest-steak",
@@ -2039,7 +2048,8 @@
    "store": "Fridge 4 days. The steak keeps better sliced thick and only sliced thin when you eat it, but sliced-and-packed is fine for 3 days.",
    "tune": "643 kcal with 8 g fibre — no adjustment needed. This is the best all-round balance in the collection and the one to cook if you only cook one.",
    "flag": "Swapped to basmati: fibre drops from the source's 11 g to about 8 g, and the broth comes down to 2¼ cups for 1½ cups of rice. The black beans and corn are carrying the fibre here anyway, which is why this one survives the swap best.",
-   "rings": 2
+   "rings": 2,
+   "base": "Rice"
   },
   {
    "id": "pork-tenderloin",
@@ -2157,7 +2167,8 @@
    "store": "Fridge up to 3 days — pork tenderloin is lean and goes dry faster than thigh or shoulder, so eat this one early in the week.",
    "tune": "The biggest gap to your target. Add 200 g cooked basmati (+260 kcal) for 634 kcal, or 150 g rice plus the full sauce for around 600 kcal. One tray, one starch, done.",
    "flag": "145°F / 63°C is the target and it will be faintly pink in the middle — that's correct for whole-muscle pork and has been USDA guidance since 2011. Overcooking to 160°F is what makes pork tenderloin taste like cardboard.",
-   "rings": 0
+   "rings": 0,
+   "base": "Potato"
   },
   {
    "id": "beef-chili",
@@ -2285,7 +2296,8 @@
    "store": "Fridge 3 days, freezer 3 months. Freeze in single portions — this is the recipe that saves you during exam weeks, and it reheats better than anything else here.",
    "tune": "526 kcal / 43 g protein / 12 g fibre already. Over 150 g cooked white rice it's 720 kcal / 46 g protein, which is the top of your window and a genuinely excellent dinner.",
    "flag": "12 g fibre a bowl is the highest here. If your fibre intake is currently low, ramp up over a few days rather than eating two of these on day one.",
-   "rings": 1
+   "rings": 1,
+   "base": "Beans"
   },
   {
    "id": "bolognese",
@@ -2413,7 +2425,8 @@
    "store": "Fridge 3–4 days. The sauce alone freezes for 3 months — freeze sauce and cook fresh pasta, never freeze the assembled dish.",
    "tune": "315 kcal a portion is low because the source splits it eight ways. Two portions is 630 kcal with 64 g protein and is the honest serving for you. That, or one portion with 100 g extra cooked pasta and a slice of garlic bread.",
    "flag": "The fish sauce is not optional if you care about the result — it's the anchovy-and-parmesan savouriness that a 30-minute bolognese otherwise takes four hours to build. Two tablespoons across eight servings tastes of nothing but depth.",
-   "rings": 3
+   "rings": 3,
+   "base": "Pasta"
   },
   {
    "id": "penne-vodka",
@@ -2536,7 +2549,8 @@
    "store": "Fridge up to 4 days. Reheat at 50% power, stirring, with a splash of water. Freezing isn't recommended — the blended cottage cheese goes grainy on thaw.",
    "tune": "As published (no meat) it's 433 kcal with 19 g protein. The 450 g of lean beef adds about 130 kcal and 17 g protein a portion, which is the 563 / 36 g shown above and lands it in your window without touching the pasta.",
    "flag": "The vodka isn't for the alcohol — it releases tomato flavour compounds that neither water nor fat will, which is the entire reason the dish exists. The vinegar substitute works but tastes noticeably flatter.",
-   "rings": 2
+   "rings": 2,
+   "base": "Pasta"
   },
   {
    "id": "shepherds-pie",
@@ -2706,7 +2720,8 @@
    "store": "Fridge 3 days, freezer 3 months. It can also be assembled raw and refrigerated up to 2 days, then baked from cold for about 30 minutes — which makes it a good Saturday-night-for-Monday job.",
    "tune": "275 kcal is a light portion. Cut it into four rather than six (413 kcal / 33 g protein) and eat it with buttered wholemeal bread, or serve a sixth alongside 150 g of the smashed potatoes below.",
    "flag": "Strictly this is a cottage pie — shepherd's pie is lamb. Nobody outside a pub quiz will mind, but the beef is what makes it cheap.",
-   "rings": 2
+   "rings": 2,
+   "base": "Potato"
   },
   {
    "id": "sushi-bake",
@@ -2862,7 +2877,8 @@
    "store": "Fridge 3 days — see the note. Scoop a square onto a sheet of nori and eat it like a hand roll, which is closer to the Philadelphia-roll experience than eating it with a fork.",
    "tune": "439 kcal with 23 g protein is the lowest protein density here. Bake a second 225 g salmon fillet alongside and flake it in: about 530 kcal and 36 g protein a square, which is where this dish should be. Edamame or cucumber on the side costs almost nothing.",
    "flag": "Two things. First, do not meal-prep raw fish — a Philadelphia roll made Sunday and eaten Wednesday is a genuine food-safety problem, and this baked version is the way to get that flavour into a container safely. Second, the source says leftovers keep \"up to a week\"; that's too long for cooked fish and rice. Three days, refrigerated promptly, and reheat until piping hot.",
-   "rings": 1
+   "rings": 1,
+   "base": "Rice"
   },
   {
    "id": "loaded-chicken-potato",
@@ -2982,7 +2998,8 @@
    "store": "Fridge 4 days. Reheat covered in the microwave, or 10 minutes at 200°C if you want the cheese to crisp again.",
    "tune": "419 kcal with only 19.5 g carbs — this one is protein and fat heavy. Serve it with 150 g extra potato or a bread roll to get to 580–620, or eat one-and-a-half portions.",
    "flag": "2 cups of cheddar across 5 servings is 45 g each, and it's most of the 22.5 g of fat. Cut to 1 cup and you lose about 90 kcal a serving and very little of the point.",
-   "rings": 0
+   "rings": 0,
+   "base": "Potato"
   },
   {
    "id": "beef-potato-skillet",
@@ -3116,7 +3133,8 @@
    "store": "Fridge 4 days. It sets firm when cold and cuts into neat squares, which makes it one of the easier things here to portion.",
    "tune": "215 kcal for a 160 g portion — the source cuts it small. Two portions is 430 kcal / 44 g protein, and with a slice of buttered soda bread you're at 570. Treat a 'serving' here as two.",
    "flag": "A skillet of thinly sliced potato baked in milk is a gratin, and this is where a mandoline or the slicing side of a box grater earns its keep — even slices cook evenly, uneven ones give you raw centres and mush.",
-   "rings": 1
+   "rings": 1,
+   "base": "Potato"
   },
   {
    "id": "chicken-potato-curry",
@@ -3287,7 +3305,8 @@
    "store": "Fridge 3 days, freezer 3 months — it's one of the best freezers here. Thaw overnight before reheating.",
    "tune": "505 kcal and 42 g protein already. Over 150 g of basmati it's 700 kcal / 45 g protein, which is the top of your window and the way this is meant to be eaten.",
    "flag": "30 g of fat, 22 g of it saturated, almost entirely from the coconut cream — this is the richest thing on the page by some distance. Using the whole tin of coconut milk rather than just the thick top thins the sauce but cuts the fat by roughly a third.",
-   "rings": 1
+   "rings": 1,
+   "base": "Potato"
   },
   {
    "id": "sausage-potato-tray",
@@ -3391,7 +3410,8 @@
    "store": "Fridge 4 days. This is the lowest-effort thing on the page — one bowl, one tray, one spoon.",
    "tune": "325 kcal a portion. Eat it with two fried eggs (+180 kcal, +12 g protein) for 505, or one-and-a-half portions plus an egg to clear 600.",
    "flag": "The sausage goes in 15 minutes late on purpose: it's already cooked and only needs browning, and putting it in at the start renders it dry while the potatoes are still hard.",
-   "rings": 0
+   "rings": 0,
+   "base": "Potato"
   },
   {
    "id": "greek-meatballs",
@@ -3536,7 +3556,8 @@
    "store": "Fridge 4 days. Reheats well — ground chicken meatballs stay moist because of the feta and breadcrumb.",
    "tune": "370 kcal. Two extra meatballs (+120 kcal, +12 g protein) and a dollop of tzatziki puts you around 540; add 150 g more potato for 700.",
    "flag": "The whole thing runs in the oven on one pan, so your hob is completely free — this is the one to pair with a stovetop dish when you're cooking two things at once.",
-   "rings": 0
+   "rings": 0,
+   "base": "Potato"
   },
   {
    "id": "shawarma-tray",
@@ -3675,7 +3696,8 @@
    "store": "Fridge 4 days, freezer 3 months. Thaw overnight then microwave, or reheat 10 minutes at 200°C.",
    "tune": "371 kcal with 40 g protein and 7.5 g fibre — a strong profile, just small. Serve over 150 g basmati (+195 kcal) for 565, or add a flatbread.",
    "flag": "The cinnamon is what makes this taste like shawarma rather than generic roast chicken — half a teaspoon, and you'd never place it. Oven-only, hob free.",
-   "rings": 0
+   "rings": 0,
+   "base": "Beans"
   },
   {
    "id": "buffalo-pasta-bake",
@@ -3801,7 +3823,8 @@
    "store": "Fridge 4 days. Reheat with a splash of milk stirred through — cream-cheese sauces tighten up cold.",
    "tune": "375 kcal a portion. Eat one and a half (560 kcal / 51 g protein), or serve a portion with a big green salad and garlic bread.",
    "flag": "Greek yoghurt plus reduced-fat cream cheese is doing the job double cream normally does, which is where the 34 g of protein for 375 kcal comes from. Only the pasta pot touches the hob, and only for eight minutes.",
-   "rings": 1
+   "rings": 1,
+   "base": "Pasta"
   },
   {
    "id": "enchilada-bake",
@@ -3914,7 +3937,8 @@
    "store": "Fridge 5 days, and it freezes unbaked for 3 months, which makes it a good thing to build twice and bank one.",
    "tune": "454 kcal with 43 g protein and 9 g fibre — one of the better-balanced dishes here. A quarter of an avocado and a spoon of salsa takes it to about 540.",
    "flag": "Cottage cheese and Greek yoghurt replace the sour cream and most of the cheese, which is how it holds 43 g of protein at 11 g of fat. There's also a slow-cooker version on the source page if you'd rather not use the hob at all.",
-   "rings": 1
+   "rings": 1,
+   "base": "Wraps"
   },
   {
    "id": "baked-pork-chops",
@@ -4043,7 +4067,8 @@
    "store": "Fridge 3 days. Pork chops go dry on reheat faster than most things here — warm them gently, covered, with a spoon of the pan juices.",
    "tune": "555 kcal and already in your window, but only 27 g protein for 33 g fat — the weakest protein-to-fat ratio on the page. Trimming the chops and skipping the basting oil pulls the fat down meaningfully.",
    "flag": "One tray, oven only, 40 minutes start to finish. The ketchup-and-brown-sugar rub is doing a lot of work for six store-cupboard ingredients.",
-   "rings": 0
+   "rings": 0,
+   "base": "Potato"
   },
   {
    "id": "af-steak-potatoes",
@@ -4155,7 +4180,8 @@
    "store": "The source says 1–2 days, which is unusually short — that's about the steak going tough rather than going off. Treat it as a cook-tonight dish, or portion the steak slightly underdone and finish it on reheat: 1–2 minutes back in the air fryer.",
    "tune": "374 kcal for a fairly small 175 g portion. This one wants a starch beside it — 200 g basmati (+260 kcal) or a second helping of potatoes puts you at 630.",
    "flag": "The only recipe here that uses neither the hob nor the oven, which makes it the natural third burner. Everything else about your Sunday can keep running while this cooks.",
-   "rings": 0
+   "rings": 0,
+   "base": "Potato"
   },
   {
    "id": "af-fajitas",
@@ -4274,7 +4300,8 @@
    "store": "Fridge 4 days. Reheat 3–4 minutes in the air fryer rather than the microwave, or you lose everything the cornflour bought you.",
    "tune": "140 kcal is a filling, not a meal — but 25 g protein for 140 kcal is the leanest ratio on this page. Over 200 g basmati with 30 g cheese and soured cream you're at about 590 kcal with 34 g protein. Two tortillas instead of rice lands similar.",
    "flag": "Cooks in a single 12-minute basket load with no hob and no oven, so this is the one to run alongside a tray bake when you're prepping two things at once.",
-   "rings": 0
+   "rings": 0,
+   "base": "No starch"
   },
   {
    "id": "af-salmon-bites",
@@ -4426,7 +4453,8 @@
    "store": "Fridge 3 days — cooked fish, so stick to that. Reheat gently in a pan with a splash of water, or 2 minutes in the air fryer.",
    "tune": "177 kcal is the salmon alone. Over 200 g rice with cucumber, edamame and a spoon of sriracha mayo it's about 600 kcal with 32 g protein — that's the bowl this is designed for.",
    "flag": "Salmon cubes overcook in about 90 seconds flat, so start checking at 5 minutes. Unlike the sushi bake, these are eaten hot rather than packed cold, which is why the marinade carries honey — it caramelises in the basket.",
-   "rings": 0
+   "rings": 0,
+   "base": "Rice"
   },
   {
    "id": "af-pork-meatballs",
@@ -4547,7 +4575,8 @@
    "store": "Fridge 3–4 days, reheat 4–5 minutes at 350°F / 175°C. They freeze for 3 months raw or cooked — freeze them spread on a tray first, then bag, and they can go straight from frozen into a sauce.",
    "tune": "251 kcal for 14 g protein is the weakest ratio on the page, because ground pork is fatty. Swap to ground chicken or turkey and it's roughly 175 kcal with 22 g protein. Over pasta with the vodka sauce, or in the penne bake, it's a full meal.",
    "flag": "The real value here is the freezer. A double batch gives you 24 meatballs banked, and frozen meatballs dropped into a jar of sauce is a genuine ten-minute dinner on a night when nothing else is going to happen.",
-   "rings": 0
+   "rings": 0,
+   "base": "No starch"
   },
   {
    "id": "egg-roll-bowl",
@@ -4652,7 +4681,8 @@
    "store": "Fridge 3 days (the source's figure), or freeze up to 3 months.",
    "tune": "685 kcal with the rice. For more protein, use 5%-fat pork mince or swap half for chicken mince. Without rice it's 454 kcal, the source's number.",
    "flag": "Source macros (454 kcal, 29 g protein a portion) are the dish alone; the rice is my addition, calculated from standard values. About 1,250 mg sodium a portion, mostly the soy sauce: reduced-salt soy roughly halves it.",
-   "rings": 2
+   "rings": 2,
+   "base": "Rice"
   },
   {
    "id": "thai-red-curry",
@@ -4795,7 +4825,8 @@
    "store": "Fridge 4 days. To freeze, undercook the veg slightly so it doesn't go soft on reheating.",
    "tune": "About 615 kcal with the beans: inside your window as written.",
    "flag": "Source gives 601 kcal, 38 g protein, 57 g carbs, 24 g fat a portion and no fibre; the fibre and the green beans are my additions, calculated from standard values.",
-   "rings": 2
+   "rings": 2,
+   "base": "Rice"
   },
   {
    "id": "teriyaki-tray",
@@ -4910,7 +4941,8 @@
    "store": "Fridge 4 days.",
    "tune": "623 kcal with the rice. Inside your window as written.",
    "flag": "Source macros (356 kcal, 38 g protein a portion) are without rice; the rice is my addition. The source lists about 2,670 mg sodium a portion: use a reduced-salt teriyaki and skip the added salt to cut that a lot.",
-   "rings": 1
+   "rings": 1,
+   "base": "Rice"
   },
   {
    "id": "af-chicken-veg",
@@ -5009,7 +5041,8 @@
    "store": "Fridge 4 days.",
    "tune": "565 kcal with the rice and the extra chicken. Add 15 g of grated Parmesan or a spoon of pesto for about +60 kcal.",
    "flag": "Source: 230 kcal, 26 g protein a portion for 450 g chicken and no rice. I've raised the chicken to 680 g and added the rice to reach your window; those changes are my calculation from standard values.",
-   "rings": 1
+   "rings": 1,
+   "base": "Rice"
   },
   {
    "id": "af-chicken-thighs",

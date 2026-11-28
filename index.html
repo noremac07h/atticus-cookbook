@@ -109,6 +109,14 @@
   .mboard.m-Breakfast > header h2 { color: var(--Breakfast-t); } .mboard.m-Main > header h2 { color: var(--Main-t); } .mboard.m-Base > header h2 { color: var(--Base-t); }
   .mboard > header .sub { font-size: 14px; color: var(--ink-2); }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .groupby { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--ink-2); font-weight: 600; }
+  .jump { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px 4px; }
+  .jump a { text-decoration: none; font-size: 13.5px; font-weight: 650; color: var(--Main-t); background: var(--raised); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; }
+  .jump a span { color: var(--ink-3); font-weight: 600; margin-left: 2px; }
+  .sub-group { margin-top: 16px; }
+  .sub-group > h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 4px 9px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); font: 700 17px/1.2 var(--display); color: var(--Main-t); }
+  .sub-group > h3 span { font: 600 13px var(--font); color: var(--ink-3); }
+  .sub-group:first-of-type > h3 { border-top: 0; padding-top: 0; }
   .rc { background: var(--raised); border: 1px solid var(--line-2); border-radius: 14px; padding: 12px 13px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
   .rc:hover { border-color: var(--accent, var(--line)); }
   .rc-top { display: flex; align-items: flex-start; gap: 10px; }
@@ -399,7 +407,7 @@ let BASE = [], TOPUPS = [], R = [];
 let custom = local.get("recipes", { items: {}, hidden: [] });
 let plan = normalisePlan(local.get("plan", {}));
 let ui = local.get("ui", { view: "week", recipe: null, from: "week", at: 0 });
-const filter = { q: "", meal: "all", kit: "all", favs: false };
+const filter = { q: "", meal: "all", kit: "all", favs: false, group: local.get("group", "base") };
 let shuffle = 0;
 
 function normalisePlan(p) {
@@ -674,10 +682,23 @@ function card(r, opts = {}) {
   </article>`;
 }
 /* a meal board: colour-framed group of cards */
+const GROUPS = {
+  base: { label: "Base", key: r => r.base || "Other", order: ["Rice", "Pasta", "Potato", "Wraps", "Beans", "No starch", "Other"] },
+  protein: { label: "Protein", key: r => r.protein && r.protein !== "None" ? r.protein : "Other", order: ["Chicken", "Beef", "Pork", "Turkey", "Fish", "Eggs", "Other"] },
+  kit: { label: "Kit", key: r => { const k = kitOf(r); return k.length ? k.map(x => KIT[x].name).join(" + ") : "No cooking"; }, order: ["Oven", "Hob", "Air fryer", "Oven + Hob", "Air fryer + Hob", "No cooking"] }
+};
 function board(meal, rs, opts) {
   if (!rs.length) return "";
-  return `<section class="mboard m-${esc(meal)}"><header>${mealTile(meal, true)}<h2>${esc(MEAL_LABEL[meal] || meal)}</h2><span class="sub">${rs.length}</span></header>
-    <div class="cards">${rs.map(r => card(r, opts)).join("")}</div></section>`;
+  const g = opts.group && GROUPS[opts.group];
+  let inner;
+  if (g && rs.length > 4) {
+    const by = {};
+    rs.forEach(r => (by[g.key(r)] = by[g.key(r)] || []).push(r));
+    const names = g.order.filter(n => by[n]).concat(Object.keys(by).filter(n => !g.order.includes(n)).sort());
+    inner = `<nav class="jump">${names.map(n => `<a href="#" data-jump="g-${esc(meal)}-${esc(n.replace(/\W+/g, ""))}">${esc(n)} <span>${by[n].length}</span></a>`).join("")}</nav>` +
+      names.map(n => `<div class="sub-group" id="g-${esc(meal)}-${esc(n.replace(/\W+/g, ""))}"><h3>${esc(n)}<span>${by[n].length}</span></h3><div class="cards">${by[n].map(r => card(r, opts)).join("")}</div></div>`).join("");
+  } else inner = `<div class="cards">${rs.map(r => card(r, opts)).join("")}</div>`;
+  return `<section class="mboard m-${esc(meal)}"><header>${mealTile(meal, true)}<h2>${esc(MEAL_LABEL[meal] || meal)}</h2><span class="sub">${rs.length}</span></header>${inner}</section>`;
 }
 /* a compact row (inside suggestion options) */
 function row(r) {
@@ -755,6 +776,7 @@ function recipesView() {
     <div class="chips"><button data-favs="1" aria-pressed="${filter.favs}"><span class="heart">♥</span>Favourites</button>
       ${chip("meal", "all", "All", filter.meal)}${MEAL_ORDER.map(m => chip("meal", m, MEAL_LABEL[m], filter.meal, mealTile(m, true))).join("")}</div>
     <div class="chips">${chip("kit", "all", "Any kit", filter.kit)}${["oven", "hob", "af", "none"].map(k => chip("kit", k, KIT[k].name, filter.kit, `<span class="tile sm k-${k}">${KIT[k].icon}</span>`)).join("")}</div>
+    <div class="groupby"><span>Group lunch & dinner by</span><div class="seg-ctl" role="group" aria-label="Group by">${["base", "protein", "kit", "none"].map(k => `<button data-group="${k}" aria-pressed="${filter.group === k}">${k === "none" ? "None" : GROUPS[k].label}</button>`).join("")}</div></div>
     <div id="results">${recipeResults()}</div>`;
 }
 function recipeResults() {
@@ -764,7 +786,7 @@ function recipeResults() {
   const shown = R.filter(r => (filter.meal === "all" || r.meal === filter.meal) && (!filter.favs || isFav(r.id)) && kitOk(r) && hit(r));
   if (!shown.length) return `<div class="card" style="margin-top:18px"><div class="empty">${filter.favs ? "No favourites yet. Tap the heart on a recipe you love." : "No recipes match."}</div></div>`;
   return MEAL_ORDER.concat([...new Set(shown.map(r => r.meal))].filter(m => !MEAL_ORDER.includes(m)))
-    .map(m => board(m, shown.filter(r => r.meal === m).sort((a, b) => isFav(b.id) - isFav(a.id)), { pick: true })).join("");
+    .map(m => board(m, shown.filter(r => r.meal === m).sort((a, b) => isFav(b.id) - isFav(a.id)), { pick: true, group: m === "Main" && filter.group !== "none" ? filter.group : null })).join("");
 }
 
 /* ---------- one recipe ---------- */
@@ -1168,6 +1190,8 @@ mainEl.addEventListener("click", e => {
   const meal = t.closest("[data-meal]"); if (meal) { filter.meal = meal.dataset.meal; render(); return; }
   const kit = t.closest("[data-kit]"); if (kit) { filter.kit = kit.dataset.kit; render(); return; }
   if (t.closest("[data-favs]")) { filter.favs = !filter.favs; render(); return; }
+  const grp = t.closest("[data-group]"); if (grp) { filter.group = grp.dataset.group; local.set("group", filter.group); render(); return; }
+  const jump = t.closest("[data-jump]"); if (jump) { e.preventDefault(); const el = document.getElementById(jump.dataset.jump); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - document.querySelector("header.top").offsetHeight - 12, behavior: "smooth" }); return; }
   if (t.closest("#shuffle")) { shuffle++; render(); return; }
   if (t.closest("#all-bought")) { markBought(plan.picked.filter(id => !st(id).bought)); go("week"); return; }
   if (t.closest("#clear-cooked")) { clearCooked(); return; }
