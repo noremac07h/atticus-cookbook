@@ -472,7 +472,8 @@ function inPantry(label, exact) {
   const words = x => x.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 2);
   return (pantry.items || []).find(it => {
     const a = it.label.toLowerCase(), n = it.name.toLowerCase();
-    if (a === l || n === l) return true;
+    const canon = (canonicalise(it.name) || {}).label;   // "Carrot Bag" → "Carrots", the recipes' name for it
+    if (a === l || n === l || (canon && canon.toLowerCase() === l)) return true;
     if (exact) return false;
     const lw = words(l), aw = words(a);
     return lw.length && aw.length && (lw.every(w => aw.includes(w)) || aw.every(w => lw.includes(w))) && !/powder|dried|ground|flakes/.test(l + " " + a);
@@ -1188,7 +1189,7 @@ const CANON = [
   [/\bgarlic\b/, "Garlic", "Produce"],
   [/sweet potato/, "Sweet potatoes", "Produce"],
   [/potato/, "Potatoes", "Produce"],
-  [/bell pepper|green and red bell/, "Bell peppers", "Produce"],
+  [/bell pepper|green and red bell|\b(red|green|yellow|orange) peppers?\b(?! flakes)/, "Bell peppers", "Produce"],
   [/red chilli/, "Fresh red chilli", "Produce"],
   [/jalape/, "Jalapeños", "Produce"],
   [/frozen broccoli/, "Frozen broccoli", "Freezer"],
