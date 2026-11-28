@@ -1,0 +1,5513 @@
+{
+ "recipes": [
+  {
+   "id": "bfast-bowls",
+   "af": "Reheat the sweet potato rounds at 175°C for 6–8 minutes and they crisp back up — this is what the source actually recommends.",
+   "cook": "Oven + hob",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": true,
+    "have": 0,
+    "how": "Second tray, same 230°C oven, for the last 20 minutes of the sweet potatoes. Pack them in beside the eggs.",
+    "add": 78,
+    "ing": [
+     {
+      "q": "3",
+      "n": "bell peppers, cut into strips",
+      "cat": "Produce"
+     },
+     {
+      "q": "1",
+      "n": "red onion, cut into wedges",
+      "cat": "Produce"
+     },
+     {
+      "q": "2 tsp",
+      "n": "olive oil, for the veg",
+      "cat": "Pantry"
+     }
+    ],
+    "d": {
+     "kcal": 47,
+     "p": 1,
+     "c": 6.8,
+     "f": 1.8,
+     "fib": 2
+    }
+   },
+   "n": 6,
+   "name": "High-Protein Breakfast Sausage Bowls",
+   "meal": "Breakfast",
+   "protein": "Turkey",
+   "src": {
+    "t": "Mason Fit",
+    "u": "https://masonfit.com/healthy-breakfast-sausage-bowls/"
+   },
+   "servings": 6,
+   "grams": 420,
+   "gEst": true,
+   "time": "1 hr",
+   "kit": "Oven (450°F/230°C) + large skillet",
+   "kcal": 650,
+   "p": 60,
+   "c": 50,
+   "f": 23,
+   "fib": 6,
+   "ing": [
+    {
+     "s": "Bowls"
+    },
+    {
+     "q": "900 g",
+     "n": "sweet potatoes, sliced into ½\" rounds",
+     "cat": "Produce"
+    },
+    {
+     "q": "3 Tbsp",
+     "n": "olive oil, divided",
+     "cat": "Pantry"
+    },
+    {
+     "q": "12",
+     "n": "large eggs",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "2 cups",
+     "n": "low-fat cottage cheese",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "1 large",
+     "n": "avocado, diced",
+     "cat": "Produce"
+    },
+    {
+     "s": "Turkey breakfast sausage"
+    },
+    {
+     "q": "900 g",
+     "n": "ground turkey",
+     "cat": "Meat"
+    },
+    {
+     "q": "½ cup",
+     "n": "maple syrup",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ cup",
+     "n": "chicken broth or water",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 tsp ea",
+     "n": "black pepper, red pepper flakes, smoked paprika, kosher salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp",
+     "n": "ground sage",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "allspice",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Toss the sweet potato rounds with 2 Tbsp olive oil on a parchment-lined sheet pan in a single layer. Bake at 450°F / 230°C on the bottom rack for 40–45 minutes, until caramelised and browned. Salt immediately out of the oven.",
+    "While they roast, mix the sausage spices with the maple syrup and broth in one bowl, and whisk the eggs in another. Set both aside until the potatoes have about 15 minutes left.",
+    "Brown the ground turkey in ½ Tbsp olive oil over medium-high for 3–4 minutes, breaking it apart. Once cooked through, pour in the spice-and-syrup mixture and cook 2–3 minutes more until barely any liquid remains.",
+    "Scramble the eggs in a large non-stick skillet over medium heat with the remaining ½ Tbsp oil. Season with salt and pepper and pull them slightly underdone — they finish cooking on reheat.",
+    "Assemble each bowl: roughly 115 g sausage, 9 sweet potato slices, 85 g egg, ¼ cup cottage cheese, and one-sixth of the avocado."
+   ],
+   "store": "Fridge 4–5 days; the sausage and potatoes freeze well. Reheat at 50% microwave power in 60-second bursts, or crisp the potatoes back under the grill for 3–4 minutes.",
+   "tune": "Already inside your window at 650 kcal with 60 g protein — this is the single best macro profile in the collection. Cut the maple syrup to ¼ cup if you want it less sweet; it costs about 20 kcal a bowl.",
+   "flag": "Assemble the avocado fresh rather than packing it — it browns over four days where everything else here holds fine."
+  },
+  {
+   "id": "burritos",
+   "af": "From thawed: unwrap, spritz with oil, 200°C for 8–9 minutes, turning halfway. Far better shell than the microwave gives you.",
+   "cook": "Hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 30,
+    "how": "Cook the mushrooms and extra pepper with the onion until the pan is properly dry, then wilt the spinach in before the eggs go on. Dry veg is what keeps a freezer burrito from going soggy.",
+    "add": 75,
+    "ing": [
+     {
+      "q": "250 g",
+      "n": "mushrooms, finely chopped",
+      "cat": "Produce"
+     },
+     {
+      "q": "1",
+      "n": "bell pepper, diced",
+      "cat": "Produce"
+     },
+     {
+      "q": "200 g",
+      "n": "baby spinach",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 18,
+     "p": 1.9,
+     "c": 3.1,
+     "f": 0.2,
+     "fib": 1.3
+    }
+   },
+   "n": 8,
+   "name": "Freezer Breakfast Burritos",
+   "meal": "Breakfast",
+   "protein": "Eggs",
+   "src": {
+    "t": "Budget Bytes",
+    "u": "https://www.budgetbytes.com/freezer-breakfast-burritos/"
+   },
+   "servings": 8,
+   "grams": 250,
+   "gEst": true,
+   "time": "50 min",
+   "kit": "One large skillet",
+   "kcal": 421,
+   "p": 28,
+   "c": 18,
+   "f": 26,
+   "fib": 2,
+   "ing": [
+    {
+     "q": "12",
+     "n": "large eggs",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "225 g",
+     "n": "cheddar cheese, shredded",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "450 g",
+     "n": "cooked ham, diced",
+     "cat": "Meat"
+    },
+    {
+     "q": "1",
+     "n": "yellow onion, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1",
+     "n": "bell pepper, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "butter, divided",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "8",
+     "n": "large burrito-size flour tortillas",
+     "cat": "Pantry"
+    },
+    {
+     "q": "to taste",
+     "n": "salt and pepper",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Shred the cheese; dice the onion and bell pepper. Sauté the vegetables in ½ Tbsp butter until the onion turns translucent, season, and tip into a bowl.",
+    "Dice the ham and brown it in another ½ Tbsp butter. Move to a separate bowl and wipe the skillet.",
+    "Whisk the eggs. Melt the last 1 Tbsp butter and scramble over medium heat until mostly set but still moist — stop early, they cook again on reheat. Season.",
+    "Lay out the tortillas and divide the eggs, vegetables, cheese and ham between them.",
+    "Roll each one: fold the bottom up over the filling, fold both sides in, then finish the roll.",
+    "Wrap each burrito in parchment using the same folds, label, and stack in freezer bags."
+   ],
+   "store": "Freezer up to 3 months. From thawed: 1–2 minutes in the microwave, or 5 minutes a side in a dry skillet for a crisp shell. From frozen: 5 minutes on defrost, then 1–2 minutes on high.",
+   "tune": "At 421 kcal it's a light breakfast. Two burritos is 842 kcal and 56 g protein — too much; one burrito plus a 170 g pot of Greek yoghurt lands at 545 kcal / 45 g protein, which is exactly right.",
+   "flag": "1,275 mg sodium per burrito, mostly from the ham and tortilla. If you're eating these daily, swap the ham for cooked ground turkey or chicken sausage and it roughly halves."
+  },
+  {
+   "id": "frittata",
+   "cook": "Oven + hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 8,
+    "how": "Soften the pepper with the sausage, stir the extra spinach into the eggs, and dot the halved tomatoes over the top before it goes into the oven.",
+    "add": 100,
+    "ing": [
+     {
+      "q": "1",
+      "n": "bell pepper, diced",
+      "cat": "Produce"
+     },
+     {
+      "q": "100 g",
+      "n": "baby spinach",
+      "cat": "Produce"
+     },
+     {
+      "q": "150 g",
+      "n": "cherry tomatoes, halved",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 24,
+     "p": 1.4,
+     "c": 4.6,
+     "f": 0.3,
+     "fib": 1.8
+    }
+   },
+   "n": 4,
+   "name": "Cottage Cheese, Egg & Sausage Frittata",
+   "meal": "Breakfast",
+   "protein": "Eggs",
+   "src": {
+    "t": "Skinnytaste",
+    "u": "https://www.skinnytaste.com/cottage-cheese-egg-and-sausage-frittata/"
+   },
+   "servings": 4,
+   "grams": 145,
+   "gEst": true,
+   "time": "30 min",
+   "kit": "10\" oven-safe skillet",
+   "kcal": 233,
+   "p": 21.5,
+   "c": 2,
+   "f": 15,
+   "fib": 0.5,
+   "ing": [
+    {
+     "q": "8",
+     "n": "large eggs",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "½ cup",
+     "n": "1% cottage cheese",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "½ cup",
+     "n": "grated Pecorino Romano or Parmesan",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "1 link",
+     "n": "Italian chicken sausage, casing removed",
+     "cat": "Meat"
+    },
+    {
+     "q": "1 cup",
+     "n": "baby spinach, chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "¾ tsp",
+     "n": "kosher salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "to taste",
+     "n": "freshly ground black pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "—",
+     "n": "cooking spray",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 350°F / 175°C with a rack in the second-highest position. Lightly spray a 10-inch oven-safe skillet.",
+    "Whisk the eggs, cottage cheese, Pecorino, spinach, salt and pepper together in a bowl and set aside.",
+    "Break the sausage into small pieces in the skillet over medium heat and cook until browned through, about 4 minutes.",
+    "Pour the egg mixture into the skillet and cook 1 minute, just to set the bottom.",
+    "Bake 16–18 minutes, until the top is set.",
+    "Slide the frittata onto a board and cut into 4 wedges."
+   ],
+   "store": "Wedges keep 3–4 days in the fridge. Bring to room temperature or microwave in 30-second bursts.",
+   "tune": "233 kcal is a component, not a meal. A wedge with two slices of wholemeal toast and butter is 520 kcal / 30 g protein / 8 g fibre. Two wedges plus one slice gets you to 640 kcal / 48 g protein.",
+   "flag": ""
+  },
+  {
+   "id": "oats",
+   "cook": "No cook",
+   "veg": {
+    "mode": "in",
+    "fruit": true,
+    "freeze": true,
+    "have": 0,
+    "how": "Stir fresh raspberries in the night before, or scatter them on in the morning. Highest-fibre fruit there is.",
+    "add": 80,
+    "ing": [
+     {
+      "q": "80 g",
+      "n": "fresh raspberries",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 42,
+     "p": 1,
+     "c": 9.5,
+     "f": 0.6,
+     "fib": 5.2
+    },
+    "fz": {
+     "add": 80,
+     "ing": [
+      {
+       "q": "80 g",
+       "n": "frozen raspberries",
+       "cat": "Freezer"
+      }
+     ],
+     "d": {
+      "kcal": 42,
+      "p": 1,
+      "c": 9.5,
+      "f": 0.6,
+      "fib": 5.2
+     },
+     "how": "Drop them in frozen with everything else — they thaw overnight and bleed into the oats."
+    }
+   },
+   "n": 1,
+   "name": "High-Protein Overnight Oats",
+   "meal": "Breakfast",
+   "protein": "Eggs",
+   "src": {
+    "t": "Oh Snap Macros",
+    "u": "https://ohsnapmacros.com/high-protein-overnight-oats/"
+   },
+   "servings": 1,
+   "grams": 325,
+   "gEst": true,
+   "time": "5 min + overnight",
+   "kit": "A jar",
+   "kcal": 428,
+   "p": 40,
+   "c": 46,
+   "f": 9,
+   "fib": 6,
+   "ing": [
+    {
+     "q": "180 ml",
+     "n": "milk",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "¼ cup",
+     "n": "rolled oats",
+     "cat": "Pantry"
+    },
+    {
+     "q": "¼ cup",
+     "n": "plain non-fat Greek yoghurt",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "1 scoop",
+     "n": "vanilla or chocolate protein powder (whey–casein blend)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "honey or maple syrup",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "chia seeds",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ Tbsp",
+     "n": "cocoa powder — chocolate version only",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Put everything in a jar or sealable container.",
+    "Shake hard until the protein powder is fully dispersed — this is the step people skip and then find clumps.",
+    "Refrigerate overnight.",
+    "Stir and eat cold. Add crunchy toppings the morning of, not the night before."
+   ],
+   "store": "Up to 5 days in sealed jars — build five on Sunday and breakfast is done for the week.",
+   "tune": "Add 1 Tbsp peanut butter (+95 kcal, +4 g protein) and a sliced banana (+105 kcal, +3 g fibre) and the jar hits about 630 kcal / 45 g protein / 9 g fibre.",
+   "flag": "Built with ordinary milk rather than the almond milk the source uses, which is why these macros are higher than the published 359 kcal — semi-skimmed adds roughly 70 kcal, 5 g protein and 7 g carbs per jar. Whole milk adds about 30 kcal more again. It's the one recipe here with no meat, and the one to make when you have a 7am start."
+  },
+  {
+   "id": "pancakes",
+   "cook": "Hob",
+   "veg": {
+    "mode": "side",
+    "fruit": true,
+    "freeze": true,
+    "have": 0,
+    "how": "Pack 100 g beside the pancakes. Fresh raspberries only keep 2–3 days, so they're the thing to buy closest to cook day.",
+    "add": 100,
+    "ing": [
+     {
+      "q": "200 g",
+      "n": "fresh raspberries",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 52,
+     "p": 1.2,
+     "c": 11.9,
+     "f": 0.7,
+     "fib": 6.5
+    },
+    "fz": {
+     "add": 100,
+     "ing": [
+      {
+       "q": "200 g",
+       "n": "frozen raspberries",
+       "cat": "Freezer"
+      }
+     ],
+     "d": {
+      "kcal": 52,
+      "p": 1.2,
+      "c": 11.9,
+      "f": 0.7,
+      "fib": 6.5
+     },
+     "how": "Pack 100 g frozen in the box beside the pancakes; they're thawed by breakfast. Or a minute in the microwave for a warm sauce."
+    }
+   },
+   "n": 2,
+   "name": "Blender Cottage Cheese Protein Pancakes",
+   "meal": "Breakfast",
+   "protein": "Eggs",
+   "src": {
+    "t": "Eat the Gains",
+    "u": "https://eatthegains.com/cottage-cheese-pancakes/"
+   },
+   "servings": 2,
+   "grams": 195,
+   "gEst": true,
+   "time": "15 min",
+   "kit": "Blender + non-stick pan",
+   "kcal": 393,
+   "p": 25.3,
+   "c": 44,
+   "f": 12.2,
+   "fib": 6.7,
+   "ing": [
+    {
+     "q": "1 cup",
+     "n": "cottage cheese, full fat blends smoothest",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "2",
+     "n": "large eggs",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "1 cup",
+     "n": "rolled oats",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 tsp",
+     "n": "baking powder",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 tsp",
+     "n": "cinnamon",
+     "cat": "Spices"
+    },
+    {
+     "q": "2 tsp",
+     "n": "vanilla extract",
+     "cat": "Pantry"
+    },
+    {
+     "q": "pinch",
+     "n": "salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "—",
+     "n": "butter, oil or spray for the pan",
+     "cat": "Pantry"
+    },
+    {
+     "s": "Your version — see the note below"
+    },
+    {
+     "q": "1 scoop",
+     "n": "vanilla protein powder",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2–4 Tbsp",
+     "n": "milk, to loosen the batter back out",
+     "cat": "Dairy & eggs"
+    }
+   ],
+   "steps": [
+    "Put everything in a high-speed blender in the order listed and blend about 30 seconds, until smooth. Don't over-blend — the oats going gluey is what makes rubbery pancakes.",
+    "Let the batter sit 5 minutes. This is the step that matters: the oats hydrate and the batter thickens, and skipping it gives you thin, floppy pancakes.",
+    "Heat a large non-stick skillet or griddle over low-to-medium heat and add your cooking fat. Low and slow — a hot pan burns the outside before the middle sets.",
+    "Pour about ¼ cup of batter per pancake and shape them into even rounds.",
+    "Cook 3–4 minutes, until the batter has clearly set at the edges, then flip and cook 1–2 minutes more until golden."
+   ],
+   "store": "Fridge 4 days, freezer 3 months. Freeze them flat on parchment first, then bag them — a frozen pancake goes straight in the toaster, which is the whole point.",
+   "tune": "Adding your usual scoop of protein powder puts one serving at roughly 513 kcal / 49 g protein — but protein powder soaks up liquid, so add 2–4 Tbsp of milk or the batter turns to paste. Two servings' worth (all six pancakes) with a sliced banana is about 620 kcal and 52 g protein.",
+   "flag": "This version gets its 25 g protein from the cottage cheese and eggs alone — no powder. If you'd rather swap the oats for pancake mix, use about 90 g of mix and drop the baking powder, since the mix already has raising agent in it; expect roughly the same calories with 4–5 g less fibre."
+  },
+  {
+   "id": "parfait",
+   "cook": "No cook",
+   "veg": {
+    "mode": "in",
+    "fruit": true,
+    "freeze": true,
+    "have": 70,
+    "how": "50 g into each jar with the mango and blueberries.",
+    "add": 50,
+    "ing": [
+     {
+      "q": "200 g",
+      "n": "fresh raspberries",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 26,
+     "p": 0.6,
+     "c": 6,
+     "f": 0.3,
+     "fib": 3.2
+    },
+    "fz": {
+     "add": 50,
+     "ing": [
+      {
+       "q": "200 g",
+       "n": "frozen raspberries",
+       "cat": "Freezer"
+      }
+     ],
+     "d": {
+      "kcal": 26,
+      "p": 0.6,
+      "c": 6,
+      "f": 0.3,
+      "fib": 3.2
+     },
+     "how": "50 g frozen into each jar — they thaw by morning and loosen the yoghurt slightly."
+    }
+   },
+   "n": 4,
+   "name": "Yoghurt, Granola & Fruit Jars",
+   "meal": "Breakfast",
+   "protein": "None",
+   "src": {
+    "t": "Lauren Fit Foodie",
+    "u": "https://laurenfitfoodie.com/meal-prep-greek-yogurt-parfaits-with-granola-and-fruit/"
+   },
+   "servings": 4,
+   "grams": 321,
+   "gEst": true,
+   "time": "10 min",
+   "kit": "Four jars",
+   "kcal": 341,
+   "p": 23,
+   "c": 51,
+   "f": 4,
+   "fib": 3.3,
+   "ing": [
+    {
+     "q": "4 cups",
+     "n": "vanilla non-fat Greek yoghurt",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "1 cup",
+     "n": "granola",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 cup",
+     "n": "diced mango",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 cup",
+     "n": "blueberries",
+     "cat": "Produce"
+    }
+   ],
+   "steps": [
+    "Layer the yoghurt and fruit into four jars: 1 cup yoghurt, ¼ cup mango and ¼ cup blueberries each.",
+    "Put the granola in a separate small container or bag — 24 g per jar. Do not layer it in.",
+    "Refrigerate. Tip the granola in the moment you eat it."
+   ],
+   "store": "Jars keep 4–5 days. Granola lives in the cupboard, not the fridge.",
+   "tune": "Two scoops (60 g) of granola instead of one plus a tablespoon of peanut butter takes a jar to about 545 kcal / 28 g protein. Or stir a half-scoop of protein powder through the yoghurt: +60 kcal, +12 g protein, no change in volume.",
+   "flag": "The source publishes no nutrition, so these macros are my calculation from the gram weights listed, using standard values for vanilla non-fat Greek yoghurt and a typical granola. Your granola is the swing factor — they run from 380 to 500 kcal per 100 g, so check the packet and adjust."
+  },
+  {
+   "id": "salsa-chicken",
+   "cook": "Oven + hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 85,
+    "how": "Roasted on the pepper tray for the last 15 minutes: same tray, same oven, done when the peppers are.",
+    "add": 68,
+    "ing": [
+     {
+      "q": "350 g",
+      "n": "broccoli florets",
+      "cat": "Produce"
+     },
+     {
+      "q": "1 tsp",
+      "n": "olive oil, for the veg",
+      "cat": "Pantry"
+     }
+    ],
+    "d": {
+     "kcal": 40,
+     "p": 2.4,
+     "c": 5.8,
+     "f": 1.5,
+     "fib": 2.3
+    }
+   },
+   "n": 4,
+   "name": "Salsa Chicken Meal Prep Bowls",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "Budget Bytes",
+    "u": "https://www.budgetbytes.com/salsa-chicken-meal-prep-bowls/"
+   },
+   "servings": 4,
+   "grams": 495,
+   "gEst": true,
+   "time": "1 hr",
+   "kit": "Oven + two pots",
+   "kcal": 456,
+   "p": 38,
+   "c": 51,
+   "f": 12,
+   "fib": 4,
+   "ing": [
+    {
+     "s": "Basmati rice"
+    },
+    {
+     "q": "1 cup",
+     "n": "basmati rice",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1½ cups",
+     "n": "water",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ tsp",
+     "n": "salt",
+     "cat": "Spices"
+    },
+    {
+     "s": "Salsa chicken"
+    },
+    {
+     "q": "590 g",
+     "n": "boneless skinless chicken breast (about 2)",
+     "cat": "Meat"
+    },
+    {
+     "q": "450 g",
+     "n": "salsa",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ cup",
+     "n": "chicken broth",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 tsp",
+     "n": "chilli powder",
+     "cat": "Spices"
+    },
+    {
+     "s": "Peppers & toppings"
+    },
+    {
+     "q": "3",
+     "n": "bell peppers",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "cooking oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2",
+     "n": "spring onions, sliced",
+     "cat": "Produce"
+    },
+    {
+     "q": "4 Tbsp",
+     "n": "sour cream",
+     "cat": "Dairy & eggs"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 425°F / 220°C. Rinse the basmati until the water runs clear, then put it in a covered pot with the salt and water, bring to the boil, drop to low and simmer 12 minutes. Take it off the heat and leave it covered another 10 minutes before fluffing.",
+    "Put the chicken breasts in a medium saucepan with the salsa, broth and chilli powder and stir briefly.",
+    "Cover, bring to the boil on high, then reduce to low and simmer 30 minutes at a steady simmer.",
+    "Cut the peppers into ½-inch strips, spread on a baking sheet, drizzle with oil, toss and salt.",
+    "Toss the broccoli with 1 tsp oil and a pinch of salt; it joins the peppers on the same tray for their last 15 minutes.",
+    "Roast 20–25 minutes until browned at the edges, stirring once halfway.",
+    "Lift the chicken onto a board, shred with two forks, and return it to the salsa.",
+    "Into each container: about ¾ cup rice, a quarter of the roasted peppers and broccoli, a quarter of the chicken, and a spoonful of the salsa liquid.",
+    "Top with spring onion and a dollop of sour cream. Keeps 4 days."
+   ],
+   "store": "Fridge up to 4 days. Microwave 2–3 minutes; add the sour cream after heating rather than before.",
+   "tune": "Add 130 g cooked rice (+170 kcal) and it clears 620 kcal. Or keep the rice and add ½ an avocado (+160 kcal, +5 g fibre) for 615 kcal with better fats.",
+   "flag": "Swapped to basmati: the fibre above is down from the source's 6 g to 4 g, and the rice cooks in 12 minutes instead of 35. Separately, 1,348 mg sodium — the jarred salsa is doing that; a no-salt-added salsa drops it by roughly a third with no real change in flavour."
+  },
+  {
+   "id": "ranch-chicken",
+   "af": "Do the potatoes in the air fryer at 200°C for 15–18 minutes instead of the oven, and cook the chicken on the hob at the same time — halves the wall-clock time.",
+   "cook": "Oven + hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 90,
+    "how": "On the broccoli tray, in 10 minutes ahead of the broccoli so the carrots finish with it.",
+    "add": 58,
+    "ing": [
+     {
+      "q": "300 g",
+      "n": "carrots, cut into batons",
+      "cat": "Produce"
+     },
+     {
+      "q": "1 tsp",
+      "n": "olive oil, for the veg",
+      "cat": "Pantry"
+     }
+    ],
+    "d": {
+     "kcal": 41,
+     "p": 0.7,
+     "c": 7.2,
+     "f": 1.3,
+     "fib": 2.1
+    }
+   },
+   "n": 4,
+   "name": "Parmesan Potato & Ranch Chicken Prep",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "Budget Bytes",
+    "u": "https://www.budgetbytes.com/ranch-chicken-meal-prep/"
+   },
+   "servings": 4,
+   "grams": 355,
+   "gEst": true,
+   "time": "1 hr 5 min",
+   "kit": "Oven (400°F/200°C) + skillet",
+   "kcal": 486,
+   "p": 35,
+   "c": 52,
+   "f": 17,
+   "fib": 8,
+   "ing": [
+    {
+     "q": "900 g",
+     "n": "russet potatoes, diced ¾\"",
+     "cat": "Produce"
+    },
+    {
+     "q": "450 g",
+     "n": "boneless skinless chicken breast",
+     "cat": "Meat"
+    },
+    {
+     "q": "450 g",
+     "n": "broccoli florets",
+     "cat": "Produce"
+    },
+    {
+     "q": "⅓ cup",
+     "n": "grated Parmesan",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "3 Tbsp",
+     "n": "cooking oil, divided",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "garlic-herb seasoning",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "paprika",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "salt, divided",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ cup",
+     "n": "ranch dressing (2 Tbsp per box)",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 400°F / 200°C. Wash and dice the potatoes into ¾-inch pieces.",
+    "Mix the Parmesan, garlic powder, paprika and salt, then toss it through the potatoes with 1 Tbsp oil.",
+    "Spread the potatoes on a parchment-lined baking sheet and roast 30 minutes, until golden.",
+    "While the potatoes roast, toss the carrot batons with 1 tsp oil and salt on the second sheet and put them in 10 minutes before the broccoli joins them.",
+    "Toss the broccoli with oil, salt and pepper and add it to the carrot sheet.",
+    "Roast the broccoli and carrots together about 20 minutes, until browned at the edges.",
+    "Butterfly the chicken breasts into thinner fillets and season with the garlic-herb blend.",
+    "Heat a large skillet over medium, add 1 Tbsp oil, and cook the chicken 5–6 minutes a side.",
+    "Rest the chicken 5 minutes on a board, then slice into strips.",
+    "Divide potatoes, broccoli, carrots and chicken between four containers with 2 Tbsp ranch each."
+   ],
+   "store": "Fridge 4 days. Keep the ranch in a separate pot and add it cold after reheating — heated ranch splits.",
+   "tune": "The published 486 kcal excludes the dressing; 2 Tbsp ranch adds about 130 kcal, so as-packed you're at roughly 615 kcal. That's already in your window — no top-up needed.",
+   "flag": "8 g fibre a box, the best of the chicken recipes, thanks to the skin-on potato and a full 450 g of broccoli."
+  },
+  {
+   "id": "chipotle-steak",
+   "cook": "Hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 64,
+    "how": "Steamed in the steak pan before the peppers go in, then fried through with everything else. One pan.",
+    "add": 86,
+    "ing": [
+     {
+      "q": "450 g",
+      "n": "green beans, trimmed",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 28,
+     "p": 1.6,
+     "c": 6.3,
+     "f": 0.2,
+     "fib": 2.4
+    },
+    "fz": {
+     "add": 86,
+     "ing": [
+      {
+       "q": "450 g",
+       "n": "frozen green beans",
+       "cat": "Freezer"
+      }
+     ],
+     "d": {
+      "kcal": 28,
+      "p": 1.6,
+      "c": 6.3,
+      "f": 0.2,
+      "fib": 2.4
+     },
+     "how": "Microwave-steam from frozen: covered bowl, 3 Tbsp water, 7–8 minutes, stir halfway."
+    }
+   },
+   "n": 5,
+   "name": "Chipotle Steak & Pepper Bowls",
+   "meal": "Main",
+   "protein": "Beef",
+   "src": {
+    "t": "The Meal Prep Manual",
+    "u": "https://mealprepmanual.com/chipotle-steak-and-pepper-bowls/"
+   },
+   "servings": 5,
+   "grams": 340,
+   "gEst": true,
+   "time": "45 min + marinade",
+   "kit": "One large skillet",
+   "kcal": 497,
+   "p": 38,
+   "c": 57,
+   "f": 13,
+   "fib": 4.5,
+   "ing": [
+    {
+     "s": "Steak & marinade"
+    },
+    {
+     "q": "680 g",
+     "n": "top round / London broil steak",
+     "cat": "Meat"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "oil (1 for marinade, 1 for cooking)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "soy sauce",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 tsp ea",
+     "n": "chilli powder, onion powder, garlic powder, black pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "baking soda — this is the tenderiser, don't skip it",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ tsp",
+     "n": "salt",
+     "cat": "Spices"
+    },
+    {
+     "s": "Rice & veg"
+    },
+    {
+     "q": "250 g",
+     "n": "basmati rice, uncooked (yields about 600 g cooked)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "3 Tbsp",
+     "n": "chipotle peppers in adobo, minced",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "soy sauce",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2",
+     "n": "bell peppers, one green one red",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 small",
+     "n": "onion",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 cloves",
+     "n": "garlic",
+     "cat": "Produce"
+    },
+    {
+     "q": "150 g",
+     "n": "frozen corn",
+     "cat": "Freezer"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "lime juice",
+     "cat": "Produce"
+    }
+   ],
+   "steps": [
+    "Cook the rice the day before if you can — day-old rice dries out slightly and fries far better.",
+    "Firm the steak in the freezer for a couple of hours; it makes thin slicing possible.",
+    "Mix 1 Tbsp oil, 1 Tbsp soy sauce, all the seasonings and the baking soda into a marinade.",
+    "Slice the steak thin (¼ inch) against the grain, then dice into small pieces. Massage the marinade in and leave 30–60 minutes.",
+    "Dice the peppers, slice the onion thin, mince the garlic, and mince 3 Tbsp of chipotle in adobo.",
+    "Cook the steak in a hot skillet in two batches with ½ Tbsp oil each — undisturbed 2 minutes, flip, 2 minutes more. Set aside.",
+    "Cut the green beans into thirds. Tip them into the hot pan with 2 Tbsp water, lid on, 3 minutes; then lid off until the water has boiled away.",
+    "Add 2 tsp oil with the onion and peppers to the beans and cook 2–3 minutes. Add the corn and garlic for 1–2 minutes.",
+    "Push everything to the sides, add the rice, soy sauce, lime juice and chipotle into the middle, and stir to break the rice up.",
+    "Return the steak, stir through, and adjust the salt. Divide evenly between five containers."
+   ],
+   "store": "Fridge up to 5 days — one of the better keepers here, because the rice is fried rather than steamed.",
+   "tune": "Add 100 g cooked rice (+130 kcal) or 60 g extra steak (+110 kcal, +18 g protein) to reach 610–630 kcal.",
+   "flag": "The baking soda in the marinade is a velveting trick: it raises the surface pH so a cheap round steak stays tender in a hot pan. Rinse nothing off — half a teaspoon across 680 g is imperceptible."
+  },
+  {
+   "id": "korean-beef",
+   "cook": "Hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 45,
+    "how": "Into the beef pan for the last 3–4 minutes of the simmer, lid on: it steams in the sauce and picks up the flavour. No second pan.",
+    "add": 119,
+    "ing": [
+     {
+      "q": "500 g",
+      "n": "broccoli florets",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 42,
+     "p": 3.5,
+     "c": 8.2,
+     "f": 0.5,
+     "fib": 3.2
+    },
+    "fz": {
+     "add": 119,
+     "ing": [
+      {
+       "q": "500 g",
+       "n": "frozen broccoli florets",
+       "cat": "Freezer"
+      }
+     ],
+     "d": {
+      "kcal": 42,
+      "p": 3.5,
+      "c": 8.2,
+      "f": 0.5,
+      "fib": 3.2
+     },
+     "how": "Microwave-steam from frozen, covered, 6–7 minutes. Drizzle some of the beef sauce over it in the box."
+    }
+   },
+   "n": 4,
+   "name": "Korean Beef Rice Bowls",
+   "meal": "Main",
+   "protein": "Beef",
+   "src": {
+    "t": "Skinnytaste",
+    "u": "https://www.skinnytaste.com/korean-beef-rice-bowls/"
+   },
+   "servings": 4,
+   "grams": 300,
+   "gEst": true,
+   "time": "30 min",
+   "kit": "One non-stick skillet",
+   "kcal": 394,
+   "p": 30,
+   "c": 47,
+   "f": 9,
+   "fib": 2,
+   "ing": [
+    {
+     "q": "450 g",
+     "n": "93% lean ground beef",
+     "cat": "Meat"
+    },
+    {
+     "q": "1 cup",
+     "n": "basmati rice, uncooked (makes the 3 cups cooked)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "¼ cup",
+     "n": "low-sodium soy sauce",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 tsp",
+     "n": "light brown sugar",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 tsp",
+     "n": "sesame oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ tsp",
+     "n": "crushed red pepper flakes",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ cup",
+     "n": "yellow onion, chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 cloves",
+     "n": "garlic, crushed",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 tsp",
+     "n": "fresh ginger, grated",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 small",
+     "n": "cucumber, sliced, skin on",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "gochujang sauce",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ Tbsp",
+     "n": "sesame seeds",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2",
+     "n": "spring onions, sliced",
+     "cat": "Produce"
+    }
+   ],
+   "steps": [
+    "Combine the soy sauce, 2 Tbsp water, brown sugar, sesame oil and red pepper flakes in a small bowl.",
+    "Heat a large non-stick skillet on high, spray with oil, add the beef and cook about 5 minutes, breaking it up as it browns.",
+    "Add the onion, garlic and ginger and cook 1 minute.",
+    "Pour the sauce over the beef, cover, and simmer on low for 10 minutes.",
+    "For the last 3–4 minutes of the simmer, stir the broccoli florets into the sauce and put the lid back on.",
+    "Build each bowl with ¾ cup rice, a scant ⅔ cup of the beef and broccoli, cucumber, gochujang, sesame seeds and spring onion."
+   ],
+   "store": "Fridge 4 days. Pack the cucumber separately — it weeps if it sits in the sauce. 30 minutes start to finish makes this the one to cook on a weeknight when Sunday's prep ran out.",
+   "tune": "The lightest main here. Add 150 g cooked rice (+195 kcal) and a fried egg (+90 kcal, +6 g protein) for 680 kcal / 36 g protein — the egg on top is traditional anyway.",
+   "flag": "Swapped to basmati, so the fibre is 2 g rather than the source's 4 g. This is the recipe where that matters least — the cucumber and the fried egg do more for the meal than the rice bran ever did."
+  },
+  {
+   "id": "buffalo-chicken",
+   "cook": "Hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 15,
+    "how": "Steamed in the chicken skillet once the chicken's out, then tossed with a spoon of the buffalo sauce. No extra pan.",
+    "add": 142,
+    "ing": [
+     {
+      "q": "400 g",
+      "n": "broccoli florets",
+      "cat": "Produce"
+     },
+     {
+      "q": "200 g",
+      "n": "carrots, cut into batons",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 54,
+     "p": 3.2,
+     "c": 11.4,
+     "f": 0.5,
+     "fib": 4
+    },
+    "fz": {
+     "add": 142,
+     "ing": [
+      {
+       "q": "400 g",
+       "n": "frozen broccoli florets",
+       "cat": "Freezer"
+      },
+      {
+       "q": "200 g",
+       "n": "carrots, cut into batons",
+       "cat": "Produce"
+      }
+     ],
+     "d": {
+      "kcal": 54,
+      "p": 3.2,
+      "c": 11.4,
+      "f": 0.5,
+      "fib": 4
+     },
+     "how": "Carrot batons in the microwave for 2 minutes, then add the frozen broccoli for 6 more."
+    }
+   },
+   "n": 4,
+   "name": "Buffalo Chicken Rice Bowls",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "Skinnytaste",
+    "u": "https://www.skinnytaste.com/buffalo-chicken-rice-bowls/"
+   },
+   "servings": 4,
+   "grams": 385,
+   "gEst": true,
+   "time": "30 min",
+   "kit": "One pot + one skillet",
+   "kcal": 485,
+   "p": 49.5,
+   "c": 47.5,
+   "f": 9.5,
+   "fib": 5,
+   "ing": [
+    {
+     "q": "680 g",
+     "n": "boneless skinless chicken breasts, diced into ½\" cubes",
+     "cat": "Meat"
+    },
+    {
+     "q": "½ cup",
+     "n": "buffalo sauce (Frank's)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 cup",
+     "n": "basmati rice, uncooked (makes the 3 cups cooked)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 cup",
+     "n": "low-sodium black beans, rinsed and drained",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ cup",
+     "n": "red onion, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "½ cup",
+     "n": "part-skim cheddar",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "¼ cup",
+     "n": "spring onions, chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 tsp",
+     "n": "olive or rapeseed oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ tsp ea",
+     "n": "paprika, cumin",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "kosher salt",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Heat the oil in a medium pot over medium-low, add the red onion and cook until caramelised, about 5 minutes.",
+    "Stir in the black beans, paprika, cumin and salt and heat through, 3–4 minutes.",
+    "Get a large skillet properly hot over high heat, spray with oil and add the diced chicken.",
+    "Cook about 5 minutes, turning for even browning, until cooked through.",
+    "Tip the chicken into a bowl and toss it with the buffalo sauce off the heat — sauce added to a screaming pan just burns.",
+    "Same skillet, no wash: add the carrots with 3 Tbsp water, lid on 2 minutes, then the broccoli for 3–4 minutes more. Lid off until dry, then toss with a spoon of the buffalo sauce.",
+    "Divide the rice between four containers and top each with ¼ cup of the bean mixture and the cheese.",
+    "Add the chicken and the buffalo veg, then 30 seconds in the microwave to melt the cheese. Finish with spring onions."
+   ],
+   "store": "Fridge up to 4 days; microwave about 3 minutes. Chicken breast in buffalo sauce holds up unusually well because the sauce keeps it wet.",
+   "tune": "49.5 g protein is the highest protein-per-calorie ratio on this page. Add 100 g cooked rice (+130 kcal) and half an avocado (+160 kcal) to land at 775 — or just the rice for 615.",
+   "flag": "Swapped to basmati, so fibre is 5 g rather than the source's 7 g — the black beans hold most of it. Separately, 1,200 mg sodium, almost all of it the buffalo sauce: Frank's is about 190 mg per teaspoon, so if you're eating these several times a week, cut the sauce with a spoon of melted butter or Greek yoghurt — that's what makes it taste like restaurant buffalo anyway."
+  },
+  {
+   "id": "chicken-alfredo",
+   "name": "Light Chicken Alfredo with Broccoli",
+   "meal": "Main",
+   "protein": "Chicken",
+   "cook": "Hob",
+   "kit": "Skillet + pasta pot",
+   "time": "35 min",
+   "servings": 5,
+   "grams": 575,
+   "gEst": true,
+   "src": {
+    "t": "Six Sisters' Stuff (sauce)",
+    "u": "https://www.sixsistersstuff.com/wprm_print/89090"
+   },
+   "kcal": 701,
+   "p": 56,
+   "c": 73,
+   "f": 19,
+   "fib": 3,
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 0,
+    "how": "Into the pasta pot for the pasta's last 3 minutes, then drained together. No extra pan.",
+    "add": 100,
+    "ing": [
+     {
+      "q": "500 g",
+      "n": "broccoli florets",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 34,
+     "p": 2.8,
+     "c": 6.6,
+     "f": 0.4,
+     "fib": 2.6
+    }
+   },
+   "ing": [
+    {
+     "s": "Sauce"
+    },
+    {
+     "q": "600 ml",
+     "n": "semi-skimmed milk",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "115 g",
+     "n": "light cream cheese",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "3 Tbsp",
+     "n": "plain flour",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 tsp",
+     "n": "salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "butter",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "3",
+     "n": "cloves garlic, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "65 g",
+     "n": "Parmesan, finely grated",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "s": "The rest"
+    },
+    {
+     "q": "750 g",
+     "n": "chicken breast, raw weight",
+     "cat": "Meat"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 tsp",
+     "n": "Italian seasoning",
+     "cat": "Spices"
+    },
+    {
+     "q": "425 g",
+     "n": "dry fettuccine or penne (85 g a portion)",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Season the chicken with the oil, salt and Italian seasoning. Sear in the skillet over medium 5–6 minutes a side until 74°C inside, then rest it on a board.",
+    "Put a big pot of well-salted water on to boil for the pasta.",
+    "Blend the milk, cream cheese, flour and salt until completely smooth.",
+    "Wipe the skillet, melt the butter over medium and cook the garlic 1 minute. Pour in the milk mixture and stir constantly 3–5 minutes until it simmers, then keep stirring a few minutes more until it coats a spoon. Unlike the cottage-cheese sauce, this one is safe to simmer: the flour holds it together.",
+    "Cook the pasta. For its last 3 minutes, add the broccoli to the same pot. Save half a cup of the water, then drain pasta and broccoli together.",
+    "Take the sauce off the heat and stir in the Parmesan (off the heat, so it melts instead of clumping). Toss with the pasta and broccoli, loosening with pasta water. Slice the chicken over the top and divide into five containers."
+   ],
+   "store": "Fridge 4 days. Reheat with a splash of milk, stirring halfway. It freezes, but the sauce turns slightly grainy, so the fridge is better.",
+   "tune": "About 735 kcal and 59 g protein with the broccoli. To come down, use 70 g pasta a portion (about 690 kcal).",
+   "flag": "This replaces the cottage-cheese alfredo, whose sauce split. Sauce from Six Sisters' Stuff, scaled up to five meal-prep portions with more chicken and broccoli; the macros are my calculation from standard values, not the source's."
+  },
+  {
+   "id": "taco-salad",
+   "cook": "Hob",
+   "veg": {
+    "mode": "none",
+    "fruit": false,
+    "freeze": false,
+    "have": 225,
+    "how": "Already there — lettuce, tomato and onion, plus the beans and corn on top of that.",
+    "add": 0,
+    "ing": [],
+    "d": {
+     "kcal": 0,
+     "p": 0,
+     "c": 0,
+     "f": 0,
+     "fib": 0
+    }
+   },
+   "n": 4,
+   "name": "Meal Prep Taco Salad",
+   "meal": "Main",
+   "protein": "Beef",
+   "src": {
+    "t": "Stephanie Kay Nutrition",
+    "u": "https://kaynutrition.com/meal-prep-taco-salad/"
+   },
+   "servings": 4,
+   "grams": 590,
+   "gEst": true,
+   "time": "30 min",
+   "kit": "One pan + blender",
+   "kcal": 421,
+   "p": 40,
+   "c": 42,
+   "f": 12,
+   "fib": 16,
+   "ing": [
+    {
+     "s": "Salads"
+    },
+    {
+     "q": "450 g",
+     "n": "extra-lean ground beef",
+     "cat": "Meat"
+    },
+    {
+     "q": "1 head",
+     "n": "romaine lettuce, finely chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 cups",
+     "n": "cherry tomatoes, halved",
+     "cat": "Produce"
+    },
+    {
+     "q": "1",
+     "n": "onion, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "400 g tin",
+     "n": "black beans, drained and rinsed",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 cup",
+     "n": "frozen corn, thawed",
+     "cat": "Freezer"
+    },
+    {
+     "q": "¼ cup",
+     "n": "cotija or feta, crumbled",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "chilli powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp",
+     "n": "ground cumin",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "oregano",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "salt",
+     "cat": "Spices"
+    },
+    {
+     "s": "Avocado coriander dressing"
+    },
+    {
+     "q": "1",
+     "n": "avocado, stoned and peeled",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 cup",
+     "n": "fresh coriander",
+     "cat": "Produce"
+    },
+    {
+     "q": "½ cup",
+     "n": "plain yoghurt",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "2 cloves",
+     "n": "garlic",
+     "cat": "Produce"
+    },
+    {
+     "q": "1",
+     "n": "lime, juiced",
+     "cat": "Produce"
+    },
+    {
+     "q": "¼ cup",
+     "n": "water",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Brown the ground beef in a large pan with a little olive oil, breaking it into pieces as it cooks.",
+    "When it's about two-thirds done, add the minced onion, the spices and the salt, and cook 2–3 minutes more until the beef is through.",
+    "Blend the avocado, coriander, yoghurt, garlic, lime juice, water and a pinch of salt until smooth. Add water a splash at a time until it pours.",
+    "Chop the lettuce finely, halve the tomatoes, and get the beans and corn ready.",
+    "Layer into four containers: lettuce first, then tomatoes, beans, corn and the beef on top.",
+    "Scatter the cheese over. Put the dressing in four separate small pots.",
+    "Dress it the moment you eat it, not before."
+   ],
+   "store": "Fridge up to 5 days with the dressing kept separate — the avocado dressing browns a little on top but stir it and it's fine. Lettuce underneath warm beef wilts, so let the beef cool before you build these.",
+   "tune": "421 kcal is under your window but the fibre makes up for it. Add 100 g cooked basmati or half an avocado (+160 kcal, +7 g fibre) and you're at 580 with 23 g of fibre in one meal.",
+   "flag": "16 g of fibre a serving — the highest of anything on this page, and more than a whole average day of the other recipes combined. Black beans, corn, romaine and avocado all pulling at once. If you eat one of these a day the fibre problem largely goes away."
+  },
+  {
+   "id": "freezer-burritos",
+   "af": "Once thawed through, 3–4 minutes at 200°C crisps the outside without drying the filling.",
+   "cook": "Hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 92,
+    "how": "Cook with the onions until the pan is dry, before the tomatoes go in. The filling goes from about 225 g to 285 g a burrito — 28 cm tortillas take it; roll tight.",
+    "add": 92,
+    "ing": [
+     {
+      "q": "2",
+      "n": "bell peppers, finely diced",
+      "cat": "Produce"
+     },
+     {
+      "q": "1",
+      "n": "courgette, finely diced",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 23,
+     "p": 1,
+     "c": 4.3,
+     "f": 0.3,
+     "fib": 1.5
+    }
+   },
+   "n": 6,
+   "name": "Beef & Cheese Freezer Burritos",
+   "meal": "Main",
+   "protein": "Beef",
+   "src": {
+    "t": "Beast in Balance",
+    "u": "https://beastinbalance.com/meal-prep-freezer-burritos/"
+   },
+   "servings": 6,
+   "grams": 300,
+   "gEst": true,
+   "time": "35 min",
+   "kit": "One large pan",
+   "kcal": 513,
+   "p": 46,
+   "c": 42,
+   "f": 15,
+   "fib": 4,
+   "ing": [
+    {
+     "q": "900 g",
+     "n": "extra-lean ground beef (5% fat)",
+     "cat": "Meat"
+    },
+    {
+     "q": "6",
+     "n": "large wheat tortillas (28 cm)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 large",
+     "n": "onion, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "300 g",
+     "n": "tinned chopped tomatoes",
+     "cat": "Pantry"
+    },
+    {
+     "q": "120 g",
+     "n": "reduced-fat mozzarella, shredded",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "4",
+     "n": "Laughing Cow cheese wedges",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "1 tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp",
+     "n": "oregano",
+     "cat": "Spices"
+    },
+    {
+     "q": "to taste",
+     "n": "salt and black pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "olive oil",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Heat the oil in a large pan over medium-high.",
+    "Brown the ground beef for 4–5 minutes, stirring now and then.",
+    "Add the diced onion and cook 5–6 minutes, until translucent and taking colour.",
+    "Add the chopped tomatoes with the garlic powder, oregano, salt and pepper, and stir for a minute.",
+    "Stir in the Laughing Cow wedges and keep stirring 2–3 minutes until they've melted through — this is what makes the filling creamy rather than wet.",
+    "Add the mozzarella and stir until glossy.",
+    "Spread the filling on a flat plate and cool it in the fridge for 20 minutes. Warm filling steams the tortilla and you get a soggy burrito.",
+    "Lay a tortilla on a sheet of foil, weigh out 225 g of filling, and spread it across the lower-middle third.",
+    "Fold the sides in, roll forward while tucking, and wrap tightly in the foil.",
+    "Freeze all six in a bag — up to 3 months."
+   ],
+   "store": "Freezer 3 months. Reheat on the microwave's defrost setting (about 260 W) for 7–8 minutes, then 3–4 minutes on full. Check it's piping hot in the middle — 75°C / 165°F.",
+   "tune": "513 kcal and 46 g protein as written, which is already in range. A dollop of salsa or hot sauce costs nothing; sour cream adds about 60 kcal.",
+   "flag": "900 g of beef across six burritos is 150 g each, which is why the protein is so high. Laughing Cow is doing unglamorous but real work here — it emulsifies, so the filling stays creamy through a freeze and thaw where cheddar alone would go oily."
+  },
+  {
+   "id": "oven-chicken-rice",
+   "cook": "Oven",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 20,
+    "how": "Scattered over the rice when the foil comes off, so it roasts in the same dish for the last 20 minutes. Cut the carrots thin.",
+    "add": 117,
+    "ing": [
+     {
+      "q": "450 g",
+      "n": "green beans, trimmed",
+      "cat": "Produce"
+     },
+     {
+      "q": "300 g",
+      "n": "carrots, cut into batons",
+      "cat": "Produce"
+     },
+     {
+      "q": "1 tsp",
+      "n": "olive oil, for the veg",
+      "cat": "Pantry"
+     }
+    ],
+    "d": {
+     "kcal": 61,
+     "p": 2.2,
+     "c": 12.1,
+     "f": 1.2,
+     "fib": 4.1
+    },
+    "fz": {
+     "add": 142,
+     "ing": [
+      {
+       "q": "400 g",
+       "n": "frozen peas",
+       "cat": "Freezer"
+      },
+      {
+       "q": "400 g",
+       "n": "green beans, trimmed",
+       "cat": "Produce"
+      },
+      {
+       "q": "1 tsp",
+       "n": "olive oil, for the veg",
+       "cat": "Pantry"
+      }
+     ],
+     "d": {
+      "kcal": 94,
+      "p": 5.6,
+      "c": 16.5,
+      "f": 1.4,
+      "fib": 5.8
+     },
+     "how": "Stir the frozen peas into the rice when the foil comes off. Fresh green beans on a small tray alongside for that last 20 minutes."
+    }
+   },
+   "n": 5,
+   "name": "Oven-Baked Chicken and Rice",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "RecipeTin Eats",
+    "u": "https://www.recipetineats.com/oven-baked-chicken-and-rice/"
+   },
+   "servings": 5,
+   "grams": 318,
+   "gEst": false,
+   "time": "1 hr 20 min",
+   "kit": "One baking dish, ~10×15\"",
+   "kcal": 574,
+   "p": 28,
+   "c": 47,
+   "f": 29,
+   "fib": 1,
+   "ing": [
+    {
+     "q": "5",
+     "n": "bone-in chicken thigh fillets, skin removed",
+     "cat": "Meat"
+    },
+    {
+     "q": "1½ cups",
+     "n": "basmati or other white rice, uncooked",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1½ cups",
+     "n": "chicken stock, hot",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1¼ cups",
+     "n": "water, hot",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1",
+     "n": "onion, chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 cloves",
+     "n": "garlic, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "butter",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "s": "Chicken rub"
+    },
+    {
+     "q": "1 tsp ea",
+     "n": "paprika, dried thyme",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp ea",
+     "n": "garlic powder, onion powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "¾ tsp",
+     "n": "salt + black pepper",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 350°F / 180°C.",
+    "Scatter the onion and garlic in the baking dish, put the butter in the middle, and bake 15 minutes (check at 12).",
+    "Mix the rub ingredients and sprinkle them over the chicken.",
+    "Pull the dish out, add the rice, and stir it through the softened onion and butter.",
+    "Sit the chicken on top of the rice and pour the hot stock and water in around it — hot liquid matters, cold liquid stalls the bake.",
+    "Cover tightly with foil and bake 30 minutes.",
+    "Remove the foil. Scatter the green beans and thin-cut carrots over the rice around the chicken, spray or brush everything with a little oil, salt the veg, and bake 20 minutes more until the liquid is absorbed.",
+    "Stand 5 minutes, lift the chicken off, fluff the rice, and put it back. Parsley or thyme on top."
+   ],
+   "store": "Fridge 3–4 days. Reheat with a splash of water over the rice and cover — baked rice dries out faster than boiled.",
+   "tune": "Already at 574 kcal. Serve with a big handful of steamed green beans or a side salad to fix the one weak spot (see the flag) at almost no calorie cost.",
+   "flag": "Two caveats. The published 574 kcal / 29 g fat looks calculated with the skin on; with the skin actually removed as the method says, expect closer to 460–490 kcal and 15–18 g fat. And 1 g fibre is the lowest here — this dish needs a vegetable beside it."
+  },
+  {
+   "id": "southwest-steak",
+   "cook": "Hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 58,
+    "how": "Straight into the steak pan after the onion, fajita-style, while the steak rests. Same pan, same ring.",
+    "add": 112,
+    "ing": [
+     {
+      "q": "3",
+      "n": "bell peppers, sliced",
+      "cat": "Produce"
+     },
+     {
+      "q": "1",
+      "n": "courgette, sliced",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 36,
+     "p": 1.5,
+     "c": 7,
+     "f": 0.4,
+     "fib": 2.4
+    }
+   },
+   "n": 5,
+   "name": "Southwest Steak Bowls",
+   "meal": "Main",
+   "protein": "Beef",
+   "src": {
+    "t": "Budget Bytes",
+    "u": "https://www.budgetbytes.com/southwest-steak-bowls/"
+   },
+   "servings": 5,
+   "grams": 415,
+   "gEst": true,
+   "time": "1 hr 5 min",
+   "kit": "Skillet + rice pot",
+   "kcal": 643,
+   "p": 35,
+   "c": 79,
+   "f": 22,
+   "fib": 8,
+   "ing": [
+    {
+     "s": "Steak"
+    },
+    {
+     "q": "450 g",
+     "n": "flank or skirt steak",
+     "cat": "Meat"
+    },
+    {
+     "q": "1½ Tbsp",
+     "n": "olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 clove",
+     "n": "garlic",
+     "cat": "Produce"
+    },
+    {
+     "q": "½ tsp",
+     "n": "ground cumin",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "1",
+     "n": "lime",
+     "cat": "Produce"
+    },
+    {
+     "s": "Rice & the rest"
+    },
+    {
+     "q": "1½ cups",
+     "n": "basmati rice, uncooked",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2¼ cups",
+     "n": "chicken broth (cook the rice in this, not water)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 small",
+     "n": "onion, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 large",
+     "n": "tomato, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 cup",
+     "n": "fresh coriander, chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "400 g tin",
+     "n": "black beans, drained and rinsed",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 cup",
+     "n": "frozen corn, thawed",
+     "cat": "Freezer"
+    },
+    {
+     "q": "225 g",
+     "n": "sour cream",
+     "cat": "Dairy & eggs"
+    }
+   ],
+   "steps": [
+    "Mince the garlic and combine with the olive oil, cumin, salt and the juice of half the lime. Coat the steak in it and refrigerate about 30 minutes while the rice cooks.",
+    "Rinse the basmati until the water runs clear, then cook it in the chicken broth instead of water — boil, cover, 12 minutes on low, 10 minutes off the heat.",
+    "Make the pico: diced tomato, half the diced onion, juice from the other lime half, ¼ tsp salt and roughly chopped coriander. Taste and adjust.",
+    "Get a large skillet very hot. Cook the steak 3–5 minutes a side until deeply browned, then rest it 5 minutes on a board.",
+    "Slice the remaining half onion thin and cook it in the same pan about 3 minutes, until softened and browned at the edges.",
+    "Add the sliced peppers and courgette to the onion and cook 5–6 minutes until charred at the edges.",
+    "Slice the rested steak thinly against the grain.",
+    "Layer each bowl: 1 cup rice, then ¼ cup each of beans, corn and pico, the peppers, courgette and onion, then the steak and a spoon of sour cream."
+   ],
+   "store": "Fridge 4 days. The steak keeps better sliced thick and only sliced thin when you eat it, but sliced-and-packed is fine for 3 days.",
+   "tune": "643 kcal with 8 g fibre — no adjustment needed. This is the best all-round balance in the collection and the one to cook if you only cook one.",
+   "flag": "Swapped to basmati: fibre drops from the source's 11 g to about 8 g, and the broth comes down to 2¼ cups for 1½ cups of rice. The black beans and corn are carrying the fibre here anyway, which is why this one survives the swap best."
+  },
+  {
+   "id": "pork-tenderloin",
+   "af": "The tenderloin alone fits: 200°C for 20–22 minutes to 63°C internal. Roast the potatoes in the oven, or do them in a second basket load.",
+   "cook": "Oven",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 90,
+    "how": "Onto the sheet with the asparagus, same 20–25 minutes. Use a second tray only if the first is crowded.",
+    "add": 68,
+    "ing": [
+     {
+      "q": "350 g",
+      "n": "tenderstem broccoli",
+      "cat": "Produce"
+     },
+     {
+      "q": "1 tsp",
+      "n": "olive oil, for the veg",
+      "cat": "Pantry"
+     }
+    ],
+    "d": {
+     "kcal": 40,
+     "p": 2.4,
+     "c": 5.8,
+     "f": 1.5,
+     "fib": 2.3
+    }
+   },
+   "n": 4,
+   "name": "Sheet-Pan Pork Tenderloin",
+   "meal": "Main",
+   "protein": "Pork",
+   "src": {
+    "t": "The Real Food Dietitians",
+    "u": "https://therealfooddietitians.com/sheet-pan-pork-tenderloin/"
+   },
+   "servings": 4,
+   "grams": 320,
+   "gEst": true,
+   "time": "45 min",
+   "kit": "One sheet pan (425°F/220°C)",
+   "kcal": 374,
+   "p": 37,
+   "c": 18,
+   "f": 15,
+   "fib": 2,
+   "ing": [
+    {
+     "q": "570 g",
+     "n": "pork tenderloin",
+     "cat": "Meat"
+    },
+    {
+     "q": "680 g",
+     "n": "Yukon gold baby potatoes, sliced ¼\" thick",
+     "cat": "Produce"
+    },
+    {
+     "q": "450 g",
+     "n": "asparagus, ends trimmed",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "avocado or olive oil, divided",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1½ tsp",
+     "n": "chilli powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp ea",
+     "n": "onion powder, garlic powder, fine salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "black pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "⅛ tsp",
+     "n": "chipotle powder (optional)",
+     "cat": "Spices"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "mayonnaise",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "wholegrain mustard",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 425°F / 220°C.",
+    "Combine the chilli powder, onion powder, garlic powder, salt, pepper and chipotle powder in a small bowl.",
+    "Spread the sliced potatoes on a large sheet pan, drizzle with ½ Tbsp oil and ½ tsp of the seasoning, toss and spread out evenly.",
+    "Pat the pork dry and lay it down the middle of the pan.",
+    "Reserve ½ tsp of seasoning for the asparagus and rub the rest over the pork on all sides.",
+    "Bake 10 minutes.",
+    "Pull the pan, toss the potatoes and clear space for the asparagus.",
+    "Add the asparagus and the tenderstem broccoli, drizzle with the last ½ Tbsp oil plus 1 tsp more and the reserved seasoning, toss and spread out (spill onto a second tray if crowded).",
+    "Return to the oven and bake 20–25 minutes more, until the pork hits 145°F / 63°C internal.",
+    "Stir the mayo and mustard together for the sauce. Slice the pork and serve with the vegetables and sauce."
+   ],
+   "store": "Fridge up to 3 days — pork tenderloin is lean and goes dry faster than thigh or shoulder, so eat this one early in the week.",
+   "tune": "The biggest gap to your target. Add 200 g cooked basmati (+260 kcal) for 634 kcal, or 150 g rice plus the full sauce for around 600 kcal. One tray, one starch, done.",
+   "flag": "145°F / 63°C is the target and it will be faintly pink in the middle — that's correct for whole-muscle pork and has been USDA guidance since 2011. Overcooking to 160°F is what makes pork tenderloin taste like cardboard."
+  },
+  {
+   "id": "beef-chili",
+   "cook": "Hob",
+   "veg": {
+    "mode": "none",
+    "fruit": false,
+    "freeze": true,
+    "have": 175,
+    "how": "Already there — onion, pepper, jalapeño and a lot of tomato, plus two tins of beans.",
+    "add": 0,
+    "ing": [],
+    "d": {
+     "kcal": 0,
+     "p": 0,
+     "c": 0,
+     "f": 0,
+     "fib": 0
+    }
+   },
+   "n": 6,
+   "name": "High-Protein Beef Chili",
+   "meal": "Main",
+   "protein": "Beef",
+   "src": {
+    "t": "Real Life Nutritionist",
+    "u": "https://reallifenutritionist.com/high-protein-chili/"
+   },
+   "servings": 6,
+   "grams": 490,
+   "gEst": true,
+   "time": "1 hr 15 min",
+   "kit": "One large pot",
+   "kcal": 526,
+   "p": 43,
+   "c": 41,
+   "f": 22,
+   "fib": 12,
+   "ing": [
+    {
+     "q": "900 g",
+     "n": "extra-lean ground beef (90–93%)",
+     "cat": "Meat"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½",
+     "n": "white onion, diced small",
+     "cat": "Produce"
+    },
+    {
+     "q": "1",
+     "n": "bell pepper, diced small",
+     "cat": "Produce"
+    },
+    {
+     "q": "2",
+     "n": "jalapeños, seeded and diced small",
+     "cat": "Produce"
+    },
+    {
+     "q": "3 cloves",
+     "n": "garlic, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "tomato paste",
+     "cat": "Pantry"
+    },
+    {
+     "q": "800 g (2 × 400 g tins)",
+     "n": "fire-roasted crushed tomatoes",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1½ cups",
+     "n": "beef broth",
+     "cat": "Pantry"
+    },
+    {
+     "q": "500 g tin",
+     "n": "kidney beans, drained and rinsed",
+     "cat": "Pantry"
+    },
+    {
+     "q": "500 g tin",
+     "n": "pinto beans, drained and rinsed",
+     "cat": "Pantry"
+    },
+    {
+     "q": "340 g tin",
+     "n": "sweet corn, drained (optional)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "chilli powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp ea",
+     "n": "cumin, paprika, oregano, salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "cayenne + black pepper to taste",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Heat the oil to medium and brown the ground beef, breaking it into small crumbles. Remove and set aside.",
+    "Sauté the onion, bell pepper and jalapeños 3–5 minutes, until softened.",
+    "Add the garlic and cook 1 minute, until fragrant.",
+    "Stir in the tomato paste and cook it out 1–2 minutes — this is what stops chili tasting thin.",
+    "Return the beef with the tomatoes, broth and all the spices. Cover and simmer on low at least 45 minutes, stirring now and then.",
+    "Add the beans and corn and cook covered another 15–20 minutes, until heated through.",
+    "Serve with whatever toppings you like."
+   ],
+   "store": "Fridge 3 days, freezer 3 months. Freeze in single portions — this is the recipe that saves you during exam weeks, and it reheats better than anything else here.",
+   "tune": "526 kcal / 43 g protein / 12 g fibre already. Over 150 g cooked white rice it's 720 kcal / 46 g protein, which is the top of your window and a genuinely excellent dinner.",
+   "flag": "12 g fibre a bowl is the highest here. If your fibre intake is currently low, ramp up over a few days rather than eating two of these on day one."
+  },
+  {
+   "id": "bolognese",
+   "cook": "Hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 144,
+    "how": "Grate it in with the carrot. It melts into the sauce and nobody finds it.",
+    "add": 31,
+    "ing": [
+     {
+      "q": "1",
+      "n": "courgette, grated",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 5,
+     "p": 0.4,
+     "c": 1,
+     "f": 0.1,
+     "fib": 0.3
+    }
+   },
+   "n": 8,
+   "name": "Fettuccine Bolognese",
+   "meal": "Main",
+   "protein": "Beef",
+   "src": {
+    "t": "Mason Fit",
+    "u": "https://masonfit.com/fettuccine-bolognese/"
+   },
+   "servings": 8,
+   "grams": 250,
+   "gEst": false,
+   "time": "40 min",
+   "kit": "Two skillets + pasta pot",
+   "kcal": 315,
+   "p": 32,
+   "c": 29,
+   "f": 7,
+   "fib": 3,
+   "ing": [
+    {
+     "q": "900 g",
+     "n": "ground beef, 96/4 lean",
+     "cat": "Meat"
+    },
+    {
+     "q": "6 slices",
+     "n": "streaky bacon, thinly cut",
+     "cat": "Meat"
+    },
+    {
+     "q": "800 g (2 × 400 g tins)",
+     "n": "crushed tomatoes",
+     "cat": "Pantry"
+    },
+    {
+     "q": "250 g",
+     "n": "fresh fettuccine",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 medium",
+     "n": "sweet onion, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 medium",
+     "n": "carrots, peeled and finely grated",
+     "cat": "Produce"
+    },
+    {
+     "q": "4 cloves",
+     "n": "garlic, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "red wine vinegar",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "fish sauce (optional but do it)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ Tbsp",
+     "n": "dried oregano",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp",
+     "n": "crushed red pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "black pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "3",
+     "n": "bay leaves (optional)",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ cup",
+     "n": "reserved pasta water",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Brown the ground beef in a large skillet over medium-high until no pink remains, then set it aside.",
+    "Cook the bacon in a second skillet over medium-high until done. Lift the bacon out and keep the fat in the pan.",
+    "Deglaze that pan with the red wine vinegar, then cook the onion, grated carrot and garlic 5–7 minutes until softened. The grated carrot is what makes this taste slow-cooked in half an hour.",
+    "Stir in the crushed tomatoes, the cooked bacon, the fish sauce and the dried spices. Cook 2–3 minutes, then drop to medium-low.",
+    "Add the bay leaves and the beef and simmer 10–15 minutes while the pasta cooks.",
+    "Cook the fettuccine in salted water, add ½ cup pasta water to the sauce, then fold the drained pasta through."
+   ],
+   "store": "Fridge 3–4 days. The sauce alone freezes for 3 months — freeze sauce and cook fresh pasta, never freeze the assembled dish.",
+   "tune": "315 kcal a portion is low because the source splits it eight ways. Two portions is 630 kcal with 64 g protein and is the honest serving for you. That, or one portion with 100 g extra cooked pasta and a slice of garlic bread.",
+   "flag": "The fish sauce is not optional if you care about the result — it's the anchovy-and-parmesan savouriness that a 30-minute bolognese otherwise takes four hours to build. Two tablespoons across eight servings tastes of nothing but depth."
+  },
+  {
+   "id": "penne-vodka",
+   "cook": "Hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 147,
+    "how": "Stir through with the pasta off the heat — it wilts in the residual warmth in about a minute.",
+    "add": 42,
+    "ing": [
+     {
+      "q": "250 g",
+      "n": "baby spinach",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 10,
+     "p": 1.2,
+     "c": 1.5,
+     "f": 0.2,
+     "fib": 0.9
+    }
+   },
+   "n": 6,
+   "name": "Penne alla Vodka with Beef",
+   "meal": "Main",
+   "protein": "Beef",
+   "src": {
+    "t": "The Clean Eating Couple",
+    "u": "https://thecleaneatingcouple.com/healthy-penne-alla-vodka/"
+   },
+   "servings": 6,
+   "grams": 425,
+   "gEst": true,
+   "time": "30 min",
+   "kit": "Blender + sauté pan + pasta pot",
+   "kcal": 563,
+   "p": 36,
+   "c": 71,
+   "f": 13,
+   "fib": 5,
+   "ing": [
+    {
+     "q": "450 g",
+     "n": "dry penne",
+     "cat": "Pantry"
+    },
+    {
+     "q": "800 g (2 × 400 g tins)",
+     "n": "crushed tomatoes",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 cup",
+     "n": "cottage cheese (4% blends creamiest)",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "½ cup",
+     "n": "grated Parmesan",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "½ cup",
+     "n": "onion, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "garlic, minced (about 3 cloves)",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "vodka, or ½ tsp white wine vinegar",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ tsp",
+     "n": "dried basil, or ¼ cup fresh",
+     "cat": "Spices"
+    },
+    {
+     "q": "⅛ tsp ea",
+     "n": "salt and black pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ cup",
+     "n": "reserved pasta water",
+     "cat": "Pantry"
+    },
+    {
+     "s": "My addition — makes it a meal-prep dinner"
+    },
+    {
+     "q": "450 g",
+     "n": "lean ground beef (or Italian sausage meat)",
+     "cat": "Meat"
+    }
+   ],
+   "steps": [
+    "Put a large pot of salted water on for the penne.",
+    "Blend the cottage cheese on its own for a full 60 seconds, until completely smooth, and set it aside. (The source blends it with the tomatoes and simmers the lot — tomato acid plus heat is the fastest way to split cottage cheese, so it stays out of the pan until the end.)",
+    "Brown the ground beef in the sauté pan, season it, and set it aside. (Skip this step for the recipe exactly as published.)",
+    "Heat the olive oil in the same pan over medium for 3 minutes, then cook the finely chopped onion and garlic over medium-low for 3–5 minutes, until softened.",
+    "Add the vodka and cook 5 minutes, until the alcohol smell has gone.",
+    "Stir in the crushed tomatoes with the salt, pepper and basil, return the beef, and simmer on medium for 10 minutes.",
+    "Cook the penne to al dente. Reserve ¼ cup pasta water before draining.",
+    "Take the sauce OFF the heat and let it stop bubbling for a minute. Stir in the blended cottage cheese, then the drained pasta, the Parmesan and the pasta water until everything is coated. It should never go back on the ring after the cottage cheese is in."
+   ],
+   "store": "Fridge up to 4 days. Reheat at 50% power, stirring, with a splash of water. Freezing isn't recommended — the blended cottage cheese goes grainy on thaw.",
+   "tune": "As published (no meat) it's 433 kcal with 19 g protein. The 450 g of lean beef adds about 130 kcal and 17 g protein a portion, which is the 563 / 36 g shown above and lands it in your window without touching the pasta.",
+   "flag": "The vodka isn't for the alcohol — it releases tomato flavour compounds that neither water nor fat will, which is the entire reason the dish exists. The vinegar substitute works but tastes noticeably flatter."
+  },
+  {
+   "id": "shepherds-pie",
+   "cook": "Oven + hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 117,
+    "how": "Soften them with the onion and mushrooms — fresh needs a few minutes longer than frozen. Want the whole pie fresh? Swap the recipe's own bag of frozen mixed veg for the same again.",
+    "add": 48,
+    "ing": [
+     {
+      "q": "150 g",
+      "n": "carrots, diced small",
+      "cat": "Produce"
+     },
+     {
+      "q": "135 g",
+      "n": "green beans, cut short",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 17,
+     "p": 0.6,
+     "c": 4,
+     "f": 0.1,
+     "fib": 1.3
+    },
+    "fz": {
+     "add": 48,
+     "ing": [
+      {
+       "q": "285 g",
+       "n": "frozen mixed vegetables",
+       "cat": "Freezer"
+      }
+     ],
+     "d": {
+      "kcal": 34,
+      "p": 1.6,
+      "c": 6.4,
+      "f": 0.2,
+      "fib": 1.9
+     },
+     "how": "A second bag of frozen mixed veg into the filling — double what the source uses. Use a deeper dish."
+    }
+   },
+   "n": 6,
+   "name": "Lightened-Up Shepherd's Pie",
+   "meal": "Main",
+   "protein": "Beef",
+   "src": {
+    "t": "Skinnytaste",
+    "u": "https://www.skinnytaste.com/shepards-pie-lightened-up/"
+   },
+   "servings": 6,
+   "grams": 325,
+   "gEst": true,
+   "time": "1 hr 40 min",
+   "kit": "Oven (400°F/200°C) + pot + skillet",
+   "kcal": 275,
+   "p": 22,
+   "c": 31,
+   "f": 7,
+   "fib": 5,
+   "ing": [
+    {
+     "s": "Mash"
+    },
+    {
+     "q": "680 g",
+     "n": "Yukon gold / white potatoes, peeled and diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "¾ cup",
+     "n": "chicken broth",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "reduced-fat sour cream",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "—",
+     "n": "salt, pepper, paprika",
+     "cat": "Spices"
+    },
+    {
+     "s": "Filling"
+    },
+    {
+     "q": "450 g",
+     "n": "95% lean ground beef",
+     "cat": "Meat"
+    },
+    {
+     "q": "225 g",
+     "n": "mushrooms, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "285 g",
+     "n": "frozen mixed vegetables",
+     "cat": "Freezer"
+    },
+    {
+     "q": "1 medium",
+     "n": "onion, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 stalk",
+     "n": "celery, chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 cloves",
+     "n": "garlic, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 cup",
+     "n": "fat-free beef broth",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "plain flour",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "tomato paste",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 tsp",
+     "n": "Worcestershire sauce",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 tsp",
+     "n": "olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 tsp",
+     "n": "fresh rosemary and thyme, chopped",
+     "cat": "Produce"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 400°F / 200°C.",
+    "Boil the potatoes in salted water until soft, drain, and mash with the chicken broth, sour cream, salt and pepper.",
+    "Brown the ground beef in a large skillet, season, and set aside.",
+    "Drop the heat to medium-low and soften the onion, garlic, mushrooms and celery.",
+    "Add the frozen vegetables, tomato paste, Worcestershire, herbs and the cooked beef.",
+    "Whisk the beef broth and flour together until lump-free and pour it over the mixture.",
+    "Cover and simmer on low 8–10 minutes, until thickened.",
+    "Spread the filling in a casserole dish, top with the mash, and dust with paprika.",
+    "Bake 20–25 minutes, then grill 1–2 minutes until the top is golden. Rest 5 minutes before cutting."
+   ],
+   "store": "Fridge 3 days, freezer 3 months. It can also be assembled raw and refrigerated up to 2 days, then baked from cold for about 30 minutes — which makes it a good Saturday-night-for-Monday job.",
+   "tune": "275 kcal is a light portion. Cut it into four rather than six (413 kcal / 33 g protein) and eat it with buttered wholemeal bread, or serve a sixth alongside 150 g of the smashed potatoes below.",
+   "flag": "Strictly this is a cottage pie — shepherd's pie is lamb. Nobody outside a pub quiz will mind, but the beef is what makes it cheap."
+  },
+  {
+   "id": "sushi-bake",
+   "cook": "Oven + hob",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": false,
+    "have": 0,
+    "how": "Raw, sushi-bowl style, and prepped while the salmon bakes: nothing extra to cook.",
+    "add": 158,
+    "ing": [
+     {
+      "q": "450 g",
+      "n": "sugar snap peas",
+      "cat": "Produce"
+     },
+     {
+      "q": "1",
+      "n": "cucumber, sliced",
+      "cat": "Produce"
+     },
+     {
+      "q": "200 g",
+      "n": "carrots, grated",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 53,
+     "p": 2.8,
+     "c": 10.7,
+     "f": 0.3,
+     "fib": 3.1
+    },
+    "fz": {
+     "add": 155,
+     "ing": [
+      {
+       "q": "450 g",
+       "n": "frozen edamame, shelled",
+       "cat": "Freezer"
+      },
+      {
+       "q": "1",
+       "n": "cucumber, sliced",
+       "cat": "Produce"
+      },
+      {
+       "q": "200 g",
+       "n": "carrots, grated",
+       "cat": "Produce"
+      }
+     ],
+     "d": {
+      "kcal": 112,
+      "p": 9.6,
+      "c": 11.7,
+      "f": 4,
+      "fib": 5.1
+     },
+     "how": "Microwave the edamame from frozen, 4–5 minutes covered. Cucumber and carrot go in raw. Edamame adds about 9 g more protein a box than sugar snaps."
+    }
+   },
+   "n": 6,
+   "name": "Salmon & Cream Cheese Sushi Bake",
+   "meal": "Main",
+   "protein": "Fish",
+   "src": {
+    "t": "Macrostax",
+    "u": "https://www.macrostax.com/recipes/salmon-sushi-bake/"
+   },
+   "servings": 6,
+   "grams": 230,
+   "gEst": false,
+   "time": "1 hr",
+   "kit": "Oven (400°F/200°C) + 9×9\" dish",
+   "kcal": 439,
+   "p": 23,
+   "c": 53,
+   "f": 15,
+   "fib": 1,
+   "ing": [
+    {
+     "q": "2 cups",
+     "n": "sushi or short-grain white rice, dry",
+     "cat": "Pantry"
+    },
+    {
+     "q": "450 g",
+     "n": "salmon fillet",
+     "cat": "Fish"
+    },
+    {
+     "q": "115 g",
+     "n": "Philadelphia Light cream cheese",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "2 sheets",
+     "n": "nori",
+     "cat": "Pantry"
+    },
+    {
+     "q": "⅓ cup",
+     "n": "rice vinegar",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "soy sauce or coconut aminos",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "sugar",
+     "cat": "Pantry"
+    },
+    {
+     "q": "to taste",
+     "n": "sriracha",
+     "cat": "Pantry"
+    },
+    {
+     "q": "3",
+     "n": "spring onions",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "sesame seeds",
+     "cat": "Pantry"
+    },
+    {
+     "q": "—",
+     "n": "salt and pepper",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 400°F / 200°C.",
+    "Rinse the rice until the water runs clear and drain it fully — this is what stops the bake turning to paste.",
+    "Combine the rice with 1½ cups water, bring to the boil, cover, simmer 10 minutes, then rest off the heat 15 minutes.",
+    "Season the salmon with salt, pepper and 1 Tbsp of the soy sauce and bake 20 minutes.",
+    "While the salmon bakes, slice the sugar snaps on the diagonal, slice the cucumber and grate the carrots. They go in each container raw.",
+    "Mix the rice vinegar, sugar and 1 tsp salt and fold it through the cooked rice.",
+    "Flake the baked salmon and mix it with the cream cheese and half the spring onions.",
+    "Press the seasoned rice into a 9×9-inch baking dish in an even layer.",
+    "Shred the nori over the rice.",
+    "Spread the salmon and cream cheese mixture evenly on top.",
+    "Finish with sriracha, the rest of the soy sauce, sesame seeds and the remaining spring onions, and bake 15 minutes. Cool before cutting into six squares."
+   ],
+   "store": "Fridge 3 days — see the note. Scoop a square onto a sheet of nori and eat it like a hand roll, which is closer to the Philadelphia-roll experience than eating it with a fork.",
+   "tune": "439 kcal with 23 g protein is the lowest protein density here. Bake a second 225 g salmon fillet alongside and flake it in: about 530 kcal and 36 g protein a square, which is where this dish should be. Edamame or cucumber on the side costs almost nothing.",
+   "flag": "Two things. First, do not meal-prep raw fish — a Philadelphia roll made Sunday and eaten Wednesday is a genuine food-safety problem, and this baked version is the way to get that flavour into a container safely. Second, the source says leftovers keep \"up to a week\"; that's too long for cooked fish and rice. Three days, refrigerated promptly, and reheat until piping hot."
+  },
+  {
+   "id": "loaded-chicken-potato",
+   "af": "Par-cook the potatoes in the air fryer for 12 minutes before assembling and you get crisper edges than the oven alone manages.",
+   "cook": "Oven",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 0,
+    "how": "Into the dish with the chicken at step 5 — they roast in the same 20 minutes, under the cheese.",
+    "add": 180,
+    "ing": [
+     {
+      "q": "600 g",
+      "n": "broccoli florets",
+      "cat": "Produce"
+     },
+     {
+      "q": "2",
+      "n": "bell peppers, sliced",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 59,
+     "p": 4,
+     "c": 11.5,
+     "f": 0.7,
+     "fib": 4.4
+    }
+   },
+   "n": 5,
+   "name": "Loaded Chicken & Potato Bake",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "Macrostax",
+    "u": "https://www.macrostax.com/recipes/loaded-chicken-and-potato-bake/"
+   },
+   "servings": 5,
+   "grams": 242,
+   "gEst": false,
+   "time": "45 min",
+   "kit": "One 9×13\" dish, oven 425°F/220°C",
+   "kcal": 419,
+   "p": 35,
+   "c": 19.5,
+   "f": 22.5,
+   "fib": 2,
+   "ing": [
+    {
+     "q": "450 g",
+     "n": "boneless skinless chicken breast, cubed",
+     "cat": "Meat"
+    },
+    {
+     "q": "450 g",
+     "n": "baby potatoes, quartered",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 cups",
+     "n": "cheddar cheese, shredded",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "¼ cup",
+     "n": "bacon bits, or 4 rashers cooked and chopped",
+     "cat": "Meat"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "olive oil, divided",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "buffalo sauce (Frank's)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2",
+     "n": "spring onions, sliced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "garlic powder, divided",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "paprika, divided",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp",
+     "n": "salt, divided",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "black pepper",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 425°F / 220°C.",
+    "Put the quartered potatoes in a 9×13 dish with 1 Tbsp olive oil, ½ Tbsp garlic powder, ½ Tbsp paprika and ½ tsp salt.",
+    "Bake 15 minutes — the potatoes need the head start or the chicken overcooks waiting for them.",
+    "Meanwhile toss the cubed chicken with the hot sauce and the remaining oil, paprika, garlic powder, salt and pepper.",
+    "Pull the dish out, add the chicken, mix everything together, and bake 20 minutes.",
+    "Top with the cheddar and bake 5 minutes more, until melted.",
+    "Finish with the bacon and sliced spring onions."
+   ],
+   "store": "Fridge 4 days. Reheat covered in the microwave, or 10 minutes at 200°C if you want the cheese to crisp again.",
+   "tune": "419 kcal with only 19.5 g carbs — this one is protein and fat heavy. Serve it with 150 g extra potato or a bread roll to get to 580–620, or eat one-and-a-half portions.",
+   "flag": "2 cups of cheddar across 5 servings is 45 g each, and it's most of the 22.5 g of fat. Cut to 1 cup and you lose about 90 kcal a serving and very little of the point."
+  },
+  {
+   "id": "beef-potato-skillet",
+   "cook": "Oven + hob",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": true,
+    "have": 0,
+    "how": "On a tray in the same oven for the last 20 minutes of the bake: no attention needed. You eat two portions of this one, so pack about 180 g.",
+    "add": 89,
+    "ing": [
+     {
+      "q": "750 g",
+      "n": "green beans, trimmed",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 29,
+     "p": 1.7,
+     "c": 6.6,
+     "f": 0.2,
+     "fib": 2.5
+    },
+    "fz": {
+     "add": 89,
+     "ing": [
+      {
+       "q": "750 g",
+       "n": "frozen green beans",
+       "cat": "Freezer"
+      }
+     ],
+     "d": {
+      "kcal": 29,
+      "p": 1.7,
+      "c": 6.6,
+      "f": 0.2,
+      "fib": 2.5
+     },
+     "how": "Microwave-steam from frozen, 8 minutes a batch, while the skillet bakes. Pack about 180 g, since you eat two portions."
+    }
+   },
+   "n": 8,
+   "name": "Loaded Ground Beef & Potato Skillet",
+   "meal": "Main",
+   "protein": "Beef",
+   "src": {
+    "t": "Mason Fit",
+    "u": "https://masonfit.com/loaded-ground-beef-and-potatoes-skillet/"
+   },
+   "servings": 8,
+   "grams": 160,
+   "gEst": false,
+   "time": "1 hr",
+   "kit": "12\" oven-safe skillet, oven 400°F/200°C",
+   "kcal": 215,
+   "p": 22,
+   "c": 13,
+   "f": 8,
+   "fib": 1,
+   "ing": [
+    {
+     "q": "450 g",
+     "n": "ground beef, 96/4 lean",
+     "cat": "Meat"
+    },
+    {
+     "q": "500 g",
+     "n": "small potatoes, thinly sliced",
+     "cat": "Produce"
+    },
+    {
+     "q": "4 slices",
+     "n": "streaky bacon, cut into thin strips",
+     "cat": "Meat"
+    },
+    {
+     "q": "2 cups",
+     "n": "milk",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "1 cup",
+     "n": "cheddar cheese, shredded",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "¼ cup",
+     "n": "Worcestershire sauce",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "dry mustard powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "smoked paprika",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp",
+     "n": "kosher salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp",
+     "n": "black pepper",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 400°F / 200°C.",
+    "Cook the bacon strips in a 12-inch cast-iron skillet over medium-high, then lift out onto kitchen paper and crumble.",
+    "Drain the bacon fat, add the ground beef with the mustard powder, smoked paprika, salt, pepper, garlic powder and Worcestershire, and cook until no pink remains.",
+    "Push the beef to one side, lay sliced potatoes across the bare half of the skillet, cover them with beef, then repeat on the other side — you're building layers, not stirring.",
+    "Top with any remaining potato slices.",
+    "Pour the milk over and scatter the cheddar on top.",
+    "When the skillet has 20 minutes left, toss the green beans with a little oil and salt on a tray and put them in the same oven.",
+    "Bake 40–50 minutes, until very little liquid is left and the cheese is bubbling and browned.",
+    "Rest briefly, then scatter over the crumbled bacon and some chopped spring onion."
+   ],
+   "store": "Fridge 4 days. It sets firm when cold and cuts into neat squares, which makes it one of the easier things here to portion.",
+   "tune": "215 kcal for a 160 g portion — the source cuts it small. Two portions is 430 kcal / 44 g protein, and with a slice of buttered soda bread you're at 570. Treat a 'serving' here as two.",
+   "flag": "A skillet of thinly sliced potato baked in milk is a gratin, and this is where a mandoline or the slicing side of a box grater earns its keep — even slices cook evenly, uneven ones give you raw centres and mush."
+  },
+  {
+   "id": "chicken-potato-curry",
+   "cook": "Hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 140,
+    "how": "Green beans go in with the potatoes and simmer the same 10 minutes; spinach is stirred in with the coconut cream at the end.",
+    "add": 100,
+    "ing": [
+     {
+      "q": "250 g",
+      "n": "green beans, cut into 3 cm lengths",
+      "cat": "Produce"
+     },
+     {
+      "q": "150 g",
+      "n": "baby spinach",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 28,
+     "p": 2.2,
+     "c": 5.7,
+     "f": 0.3,
+     "fib": 2.5
+    },
+    "fz": {
+     "add": 100,
+     "ing": [
+      {
+       "q": "250 g",
+       "n": "frozen peas",
+       "cat": "Freezer"
+      },
+      {
+       "q": "150 g",
+       "n": "baby spinach",
+       "cat": "Produce"
+      }
+     ],
+     "d": {
+      "kcal": 57,
+      "p": 4.3,
+      "c": 9.8,
+      "f": 0.4,
+      "fib": 3.6
+     },
+     "how": "Frozen peas in with the potatoes; spinach stirred in with the coconut cream at the end."
+    }
+   },
+   "n": 4,
+   "name": "Chicken & Potato Curry",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "Skinny Spatula",
+    "u": "https://skinnyspatula.com/chicken-potato-curry/"
+   },
+   "servings": 4,
+   "grams": 425,
+   "gEst": true,
+   "time": "40 min",
+   "kit": "One large pan",
+   "kcal": 505,
+   "p": 42,
+   "c": 21,
+   "f": 30,
+   "fib": 3,
+   "ing": [
+    {
+     "q": "750 g",
+     "n": "boneless skinless chicken breast, cut into 1\" pieces",
+     "cat": "Meat"
+    },
+    {
+     "q": "225 g",
+     "n": "potatoes, cut into chunks",
+     "cat": "Produce"
+    },
+    {
+     "q": "400 g tin",
+     "n": "chopped tomatoes",
+     "cat": "Pantry"
+    },
+    {
+     "q": "400 ml can",
+     "n": "coconut milk — the thick top only",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 cup",
+     "n": "chicken stock",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 medium",
+     "n": "onion, finely diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "4 cloves",
+     "n": "garlic, finely chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "fresh ginger, finely chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "fresh red chilli, deseeded and finely chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "tomato paste",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "coconut oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ cup",
+     "n": "fresh coriander",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 tsp",
+     "n": "ground coriander",
+     "cat": "Spices"
+    },
+    {
+     "q": "2 tsp",
+     "n": "ground cumin",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "turmeric",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "cayenne pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "salt",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Heat the coconut oil in a large pan over medium and cook the onion 8–10 minutes, until properly softened. Don't rush this — it's the base of the whole sauce.",
+    "Add the garlic, ginger and chilli and cook 1 minute, until fragrant.",
+    "Stir in the ground coriander, cumin, turmeric and cayenne and cook 1 minute to bloom the spices in the oil.",
+    "Add the tomato paste and the chicken, toss to coat, and cook 3–4 minutes until the outside of the chicken is sealed.",
+    "Add the potatoes, tinned tomatoes, stock and salt. Cover and simmer 10 minutes, until the potatoes are tender.",
+    "Stir in the coconut cream and simmer 1 minute. Taste for salt, throw in the coriander, and serve."
+   ],
+   "store": "Fridge 3 days, freezer 3 months — it's one of the best freezers here. Thaw overnight before reheating.",
+   "tune": "505 kcal and 42 g protein already. Over 150 g of basmati it's 700 kcal / 45 g protein, which is the top of your window and the way this is meant to be eaten.",
+   "flag": "30 g of fat, 22 g of it saturated, almost entirely from the coconut cream — this is the richest thing on the page by some distance. Using the whole tin of coconut milk rather than just the thick top thins the sauce but cuts the fat by roughly a third."
+  },
+  {
+   "id": "sausage-potato-tray",
+   "af": "Halve the batch and it fits: 190°C for 20 minutes, adding the sausage for the last 8.",
+   "cook": "Oven",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 84,
+    "how": "Onto the tray with the sausage: same 25–35 minutes.",
+    "add": 98,
+    "ing": [
+     {
+      "q": "2",
+      "n": "courgettes, halved and thickly sliced",
+      "cat": "Produce"
+     },
+     {
+      "q": "1 tsp",
+      "n": "olive oil, for the veg",
+      "cat": "Pantry"
+     }
+    ],
+    "d": {
+     "kcal": 31,
+     "p": 1.5,
+     "c": 3.9,
+     "f": 1.5,
+     "fib": 1.2
+    }
+   },
+   "n": 4,
+   "name": "One-Pan Potatoes, Sausage & Peppers",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "Skinnytaste",
+    "u": "https://www.skinnytaste.com/roasted-potatoes-chicken-sausage-and/"
+   },
+   "servings": 4,
+   "grams": 300,
+   "gEst": true,
+   "time": "55 min",
+   "kit": "One sheet pan, oven 375°F/190°C",
+   "kcal": 325,
+   "p": 22.5,
+   "c": 33,
+   "f": 11.5,
+   "fib": 4,
+   "ing": [
+    {
+     "q": "450 g",
+     "n": "Italian chicken sausage, each link sliced into 6–7 pieces",
+     "cat": "Meat"
+    },
+    {
+     "q": "680 g",
+     "n": "potatoes, cut into 1\" × ½\" pieces",
+     "cat": "Produce"
+    },
+    {
+     "q": "2",
+     "n": "red bell peppers, deseeded and cut into 1\" pieces",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 medium",
+     "n": "onion, quartered and layers separated",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 tsp",
+     "n": "extra-virgin olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 tsp",
+     "n": "rosemary, chopped",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "to taste",
+     "n": "kosher salt and cracked black pepper",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Cut the potatoes small — 1 inch by half an inch — so they finish at the same time as everything else.",
+    "Heat the oven to 375°F / 190°C and spray a baking sheet with oil.",
+    "Toss the potatoes, onion, peppers, olive oil, salt, pepper, rosemary and garlic powder together in a bowl.",
+    "Spread on the sheet and bake 15 minutes.",
+    "Turn everything over with a spoon so nothing sticks.",
+    "Add the sliced sausage and the courgettes (tossed in 1 tsp oil) and bake another 25–35 minutes, tossing once or twice, until the potatoes are cooked through and browned."
+   ],
+   "store": "Fridge 4 days. This is the lowest-effort thing on the page — one bowl, one tray, one spoon.",
+   "tune": "325 kcal a portion. Eat it with two fried eggs (+180 kcal, +12 g protein) for 505, or one-and-a-half portions plus an egg to clear 600.",
+   "flag": "The sausage goes in 15 minutes late on purpose: it's already cooked and only needs browning, and putting it in at the start renders it dry while the potatoes are still hard."
+  },
+  {
+   "id": "greek-meatballs",
+   "af": "The meatballs cook at 190°C for 10–12 minutes, turning once. Run the potatoes in the oven and both are ready together.",
+   "cook": "Oven",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 25,
+    "how": "Second tray on the rack below, in with the meatballs: done together.",
+    "add": 156,
+    "ing": [
+     {
+      "q": "1",
+      "n": "courgette, chunked",
+      "cat": "Produce"
+     },
+     {
+      "q": "2",
+      "n": "bell peppers, chunked",
+      "cat": "Produce"
+     },
+     {
+      "q": "250 g",
+      "n": "cherry tomatoes",
+      "cat": "Produce"
+     },
+     {
+      "q": "2 tsp",
+      "n": "olive oil, for the veg",
+      "cat": "Pantry"
+     }
+    ],
+    "d": {
+     "kcal": 65,
+     "p": 2.1,
+     "c": 8.9,
+     "f": 2.8,
+     "fib": 3
+    }
+   },
+   "n": 4,
+   "name": "Sheet-Pan Greek Chicken Meatballs & Potatoes",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "Mason Fit",
+    "u": "https://masonfit.com/sheet-pan-greek-chicken-meatballs-and-potatoes/"
+   },
+   "servings": 4,
+   "grams": 340,
+   "gEst": true,
+   "time": "1 hr",
+   "kit": "One sheet pan, oven 450°F/230°C",
+   "kcal": 370,
+   "p": 36,
+   "c": 39,
+   "f": 11,
+   "fib": 4,
+   "ing": [
+    {
+     "s": "Potatoes"
+    },
+    {
+     "q": "680 g",
+     "n": "baby gold potatoes, quartered",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 tsp",
+     "n": "Greek seasoning",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp",
+     "n": "dried oregano",
+     "cat": "Spices"
+    },
+    {
+     "s": "Meatballs"
+    },
+    {
+     "q": "450 g",
+     "n": "ground chicken (97/3)",
+     "cat": "Meat"
+    },
+    {
+     "q": "½",
+     "n": "red onion, finely diced (100 g)",
+     "cat": "Produce"
+    },
+    {
+     "q": "55 g",
+     "n": "feta, crumbled",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "30 g",
+     "n": "breadcrumbs",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1",
+     "n": "large egg",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "1",
+     "n": "lemon — zest and 1 Tbsp of the juice",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "parsley, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "mint, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 tsp",
+     "n": "Greek seasoning",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 450°F / 230°C. Toss the quartered potatoes with the olive oil, Greek seasoning and oregano straight on a rimmed sheet pan and bake 15–20 minutes while you make the meatballs.",
+    "Mix the herbs, feta, breadcrumbs, lemon zest and juice together first, then work in the ground chicken and the egg. Doing it in that order stops you over-working the meat.",
+    "Form 16 meatballs of about 50 g each on a sheet of parchment.",
+    "Pull the pan out, flip the potatoes and push them to one side. Put the meatballs on the empty half. Toss the courgette, peppers and tomatoes with 2 tsp oil and salt on a second tray and slide it onto the rack below.",
+    "Bake 10 minutes at 450°F / 230°C, then grill 5–10 minutes until the meatballs hit 165°F / 74°C and are golden on top.",
+    "Squeeze fresh lemon over before serving."
+   ],
+   "store": "Fridge 4 days. Reheats well — ground chicken meatballs stay moist because of the feta and breadcrumb.",
+   "tune": "370 kcal. Two extra meatballs (+120 kcal, +12 g protein) and a dollop of tzatziki puts you around 540; add 150 g more potato for 700.",
+   "flag": "The whole thing runs in the oven on one pan, so your hob is completely free — this is the one to pair with a stovetop dish when you're cooking two things at once."
+  },
+  {
+   "id": "shawarma-tray",
+   "af": "Works in the air fryer at 200°C for 15–18 minutes, but only in two batches — a full sheet-pan load will not fit in one basket.",
+   "cook": "Oven",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 75,
+    "how": "Tossed in the bowl with the chicken and spices: cauliflower is the classic shawarma vegetable. Spread across two trays so nothing steams.",
+    "add": 78,
+    "ing": [
+     {
+      "q": "400 g",
+      "n": "cauliflower florets",
+      "cat": "Produce"
+     },
+     {
+      "q": "1 tsp",
+      "n": "olive oil, for the veg",
+      "cat": "Pantry"
+     }
+    ],
+    "d": {
+     "kcal": 35,
+     "p": 1.9,
+     "c": 5,
+     "f": 1.4,
+     "fib": 2
+    }
+   },
+   "n": 4,
+   "name": "Chicken Shawarma Sheet-Pan Dinner",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "Skinnytaste",
+    "u": "https://www.skinnytaste.com/chicken-shawarma-sheet-pan-dinner/"
+   },
+   "servings": 4,
+   "grams": 350,
+   "gEst": true,
+   "time": "45 min",
+   "kit": "One sheet pan, oven 425°F/220°C",
+   "kcal": 371,
+   "p": 40,
+   "c": 23.5,
+   "f": 13,
+   "fib": 7.5,
+   "ing": [
+    {
+     "q": "680 g",
+     "n": "boneless skinless chicken thighs, cut into 1\" pieces",
+     "cat": "Meat"
+    },
+    {
+     "q": "400 g tin",
+     "n": "chickpeas, rinsed and drained",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 small",
+     "n": "red onion, cut into 1\" pieces",
+     "cat": "Produce"
+    },
+    {
+     "q": "1",
+     "n": "red bell pepper, cut into 1\" pieces",
+     "cat": "Produce"
+    },
+    {
+     "q": "2",
+     "n": "carrots, peeled and cut into ¼\" pieces",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "extra-virgin olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1½ tsp",
+     "n": "smoked paprika",
+     "cat": "Spices"
+    },
+    {
+     "q": "1½ tsp",
+     "n": "cumin",
+     "cat": "Spices"
+    },
+    {
+     "q": "¾ tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "¾ tsp",
+     "n": "onion powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "¾ tsp",
+     "n": "dried oregano",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "ground cinnamon",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "red pepper flakes, optional",
+     "cat": "Spices"
+    },
+    {
+     "q": "1½ tsp",
+     "n": "kosher salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "to taste",
+     "n": "tzatziki, to serve",
+     "cat": "Dairy & eggs"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 425°F / 220°C.",
+    "Put the chicken, vegetables, cauliflower and chickpeas in a large bowl. Drizzle with the olive oil plus 1 tsp more, add all the spices and the salt, and mix until everything is evenly coated.",
+    "Spread it over two rimmed baking sheets in single even layers. Crowded pans steam instead of roasting.",
+    "Roast 30–35 minutes, until the chicken is cooked through and the vegetables are tender.",
+    "Grill for the last 2 minutes if you want more char.",
+    "Serve with tzatziki or a garlic yoghurt sauce."
+   ],
+   "store": "Fridge 4 days, freezer 3 months. Thaw overnight then microwave, or reheat 10 minutes at 200°C.",
+   "tune": "371 kcal with 40 g protein and 7.5 g fibre — a strong profile, just small. Serve over 150 g basmati (+195 kcal) for 565, or add a flatbread.",
+   "flag": "The cinnamon is what makes this taste like shawarma rather than generic roast chicken — half a teaspoon, and you'd never place it. Oven-only, hob free."
+  },
+  {
+   "id": "buffalo-pasta-bake",
+   "cook": "Oven + hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 0,
+    "how": "Florets into the pasta water for the last 3 minutes; diced pepper stirred into the sauce raw — it softens in the bake.",
+    "add": 150,
+    "ing": [
+     {
+      "q": "750 g",
+      "n": "broccoli florets",
+      "cat": "Produce"
+     },
+     {
+      "q": "1",
+      "n": "red bell pepper, diced",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 50,
+     "p": 3.8,
+     "c": 9.8,
+     "f": 0.6,
+     "fib": 3.8
+    },
+    "fz": {
+     "add": 150,
+     "ing": [
+      {
+       "q": "750 g",
+       "n": "frozen broccoli florets",
+       "cat": "Freezer"
+      },
+      {
+       "q": "1",
+       "n": "red bell pepper, diced",
+       "cat": "Produce"
+      }
+     ],
+     "d": {
+      "kcal": 50,
+      "p": 3.8,
+      "c": 9.8,
+      "f": 0.6,
+      "fib": 3.8
+     },
+     "how": "Frozen florets into the pasta water for the last 4 minutes; diced fresh pepper into the sauce."
+    }
+   },
+   "n": 6,
+   "name": "Buffalo Chicken Pasta Bake",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "Cheat Day Design",
+    "u": "https://cheatdaydesign.com/buffalo-chicken-pasta-bake/"
+   },
+   "servings": 6,
+   "grams": 280,
+   "gEst": true,
+   "time": "35 min",
+   "kit": "Pasta pot + oven 375°F/190°C",
+   "kcal": 375,
+   "p": 34,
+   "c": 27,
+   "f": 14.5,
+   "fib": 3,
+   "ing": [
+    {
+     "q": "450 g",
+     "n": "chicken breast, cooked and shredded",
+     "cat": "Meat"
+    },
+    {
+     "q": "225 g",
+     "n": "dry penne",
+     "cat": "Pantry"
+    },
+    {
+     "q": "225 g",
+     "n": "reduced-fat cream cheese",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "½ cup",
+     "n": "plain non-fat Greek yoghurt",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "½ cup",
+     "n": "buffalo sauce (Frank's)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "55 g",
+     "n": "reduced-fat mozzarella, shredded",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "30 g",
+     "n": "cheddar cheese, shredded",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "ranch seasoning",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Cook and shred the chicken, or use leftover roast chicken — this is a good home for the tail end of a roast.",
+    "Boil the penne to al dente, 7–9 minutes, and heat the oven to 375°F / 190°C.",
+    "Stir the cream cheese, Greek yoghurt, buffalo sauce, ranch seasoning, the cheddar and half the mozzarella together into a sauce.",
+    "Fold the drained pasta through the sauce, then stir in the shredded chicken.",
+    "Tip into a greased baking dish and scatter the rest of the mozzarella over.",
+    "Bake 15 minutes, until bubbling. Cool a few minutes before portioning."
+   ],
+   "store": "Fridge 4 days. Reheat with a splash of milk stirred through — cream-cheese sauces tighten up cold.",
+   "tune": "375 kcal a portion. Eat one and a half (560 kcal / 51 g protein), or serve a portion with a big green salad and garlic bread.",
+   "flag": "Greek yoghurt plus reduced-fat cream cheese is doing the job double cream normally does, which is where the 34 g of protein for 375 kcal comes from. Only the pasta pot touches the hob, and only for eight minutes."
+  },
+  {
+   "id": "enchilada-bake",
+   "cook": "Oven + hob",
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 107,
+    "how": "Courgette into the pan with the onion and peppers; spinach stirred through at the end until it wilts.",
+    "add": 75,
+    "ing": [
+     {
+      "q": "1",
+      "n": "courgette, diced",
+      "cat": "Produce"
+     },
+     {
+      "q": "150 g",
+      "n": "baby spinach",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 14,
+     "p": 1.3,
+     "c": 2.5,
+     "f": 0.2,
+     "fib": 1
+    }
+   },
+   "n": 6,
+   "name": "Chicken Enchilada Casserole",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "Thyme & Joy",
+    "u": "https://thymeandjoy.com/high-protein-chicken-enchilada-casserole/"
+   },
+   "servings": 6,
+   "grams": 400,
+   "gEst": true,
+   "time": "40 min",
+   "kit": "Skillet + oven 350°F/175°C",
+   "kcal": 454,
+   "p": 43,
+   "c": 47,
+   "f": 11,
+   "fib": 9,
+   "ing": [
+    {
+     "q": "450 g",
+     "n": "chicken breast, cooked and shredded",
+     "cat": "Meat"
+    },
+    {
+     "q": "14",
+     "n": "corn tortillas, cut into strips",
+     "cat": "Pantry"
+    },
+    {
+     "q": "285 g",
+     "n": "red enchilada sauce",
+     "cat": "Pantry"
+    },
+    {
+     "q": "400 g tin",
+     "n": "black beans, drained and rinsed",
+     "cat": "Pantry"
+    },
+    {
+     "q": "115 g",
+     "n": "tinned green chillies",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 large",
+     "n": "white onion, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "2",
+     "n": "bell peppers, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "170 g",
+     "n": "reduced-fat Mexican or cheddar cheese, shredded",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "1 cup",
+     "n": "low-fat cottage cheese",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "½ cup",
+     "n": "Greek yoghurt",
+     "cat": "Dairy & eggs"
+    }
+   ],
+   "steps": [
+    "Cook the chicken breast in a skillet, 4–5 minutes a side until it hits 165°F / 74°C, then shred it.",
+    "In the same pan, soften the diced onion and peppers, 4–5 minutes.",
+    "Return the chicken and add the green chillies, black beans, enchilada sauce, cottage cheese and Greek yoghurt. Stir, then fold through the cut tortillas.",
+    "Tip into a greased 9×13 dish and level it off.",
+    "Scatter the shredded cheese over and bake at 350°F / 175°C for 15–20 minutes, until melted and bubbling.",
+    "Rest 5 minutes before cutting — it holds together far better."
+   ],
+   "store": "Fridge 5 days, and it freezes unbaked for 3 months, which makes it a good thing to build twice and bank one.",
+   "tune": "454 kcal with 43 g protein and 9 g fibre — one of the better-balanced dishes here. A quarter of an avocado and a spoon of salsa takes it to about 540.",
+   "flag": "Cottage cheese and Greek yoghurt replace the sour cream and most of the cheese, which is how it holds 43 g of protein at 11 g of fat. There's also a slow-cooker version on the source page if you'd rather not use the hob at all."
+  },
+  {
+   "id": "baked-pork-chops",
+   "cook": "Oven",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": true,
+    "have": 0,
+    "how": "Second tray in with the potatoes: 30 minutes, and it comes out when you switch to the grill.",
+    "add": 136,
+    "ing": [
+     {
+      "q": "300 g",
+      "n": "carrots, cut into batons",
+      "cat": "Produce"
+     },
+     {
+      "q": "400 g",
+      "n": "green beans",
+      "cat": "Produce"
+     },
+     {
+      "q": "1 tsp",
+      "n": "olive oil, for the veg",
+      "cat": "Pantry"
+     }
+    ],
+    "d": {
+     "kcal": 72,
+     "p": 2.5,
+     "c": 14.2,
+     "f": 1.5,
+     "fib": 4.8
+    }
+   },
+   "n": 4,
+   "name": "Oven-Baked Pork Chops with Potatoes",
+   "meal": "Main",
+   "protein": "Pork",
+   "src": {
+    "t": "RecipeTin Eats",
+    "u": "https://www.recipetineats.com/oven-baked-pork-chops-with-potatoes/"
+   },
+   "servings": 4,
+   "grams": 390,
+   "gEst": true,
+   "time": "40 min",
+   "kit": "One tray, oven 220°C/430°F",
+   "kcal": 555,
+   "p": 27.2,
+   "c": 36.6,
+   "f": 33.3,
+   "fib": 4.6,
+   "ing": [
+    {
+     "q": "4",
+     "n": "pork chops or cutlets, 200–250 g each",
+     "cat": "Meat"
+    },
+    {
+     "q": "800 g",
+     "n": "baby potatoes, larger ones halved",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "s": "Rub"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "ketchup",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "brown sugar",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "soy sauce",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 tsp",
+     "n": "apple cider vinegar",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 tsp",
+     "n": "Worcestershire sauce",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 clove",
+     "n": "garlic, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "to taste",
+     "n": "salt and pepper",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 220°C / 430°F (200°C fan).",
+    "Toss the potatoes in oil with salt and pepper and scatter on a baking tray. Toss the carrots and green beans with 1 tsp oil and salt on a second tray. Roast both 15 minutes.",
+    "Mix the rub ingredients together in a small bowl.",
+    "Slather the pork on both sides with the rub, keeping some back for basting.",
+    "Pull the tray out, push the potatoes to the edges, and lay the pork in the middle. Bake 15 minutes.",
+    "Take the veg tray out before you switch to the grill; it's done.",
+    "Switch to the grill on high, with the shelf about 20 cm from the element.",
+    "Flip the pork, spoon the reserved rub over, and grill 7–10 minutes until caramelised.",
+    "Brush the golden pan juices back onto the pork and grill 2 minutes more. Serve with the juices poured over."
+   ],
+   "store": "Fridge 3 days. Pork chops go dry on reheat faster than most things here — warm them gently, covered, with a spoon of the pan juices.",
+   "tune": "555 kcal and already in your window, but only 27 g protein for 33 g fat — the weakest protein-to-fat ratio on the page. Trimming the chops and skipping the basting oil pulls the fat down meaningfully.",
+   "flag": "One tray, oven only, 40 minutes start to finish. The ketchup-and-brown-sugar rub is doing a lot of work for six store-cupboard ingredients."
+  },
+  {
+   "id": "af-steak-potatoes",
+   "cook": "Air fryer",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": true,
+    "have": 0,
+    "how": "Microwave-steamed during the potatoes' head start, so it's ready with the steak.",
+    "add": 142,
+    "ing": [
+     {
+      "q": "600 g",
+      "n": "broccoli florets",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 51,
+     "p": 4.2,
+     "c": 9.9,
+     "f": 0.6,
+     "fib": 3.9
+    },
+    "fz": {
+     "add": 142,
+     "ing": [
+      {
+       "q": "600 g",
+       "n": "frozen broccoli florets",
+       "cat": "Freezer"
+      }
+     ],
+     "d": {
+      "kcal": 51,
+      "p": 4.2,
+      "c": 9.9,
+      "f": 0.6,
+      "fib": 3.9
+     },
+     "how": "Microwave-steam from frozen, 6–7 minutes, while the basket runs."
+    }
+   },
+   "n": 4,
+   "name": "Air Fryer Steak Bites & Potatoes",
+   "meal": "Main",
+   "protein": "Beef",
+   "src": {
+    "t": "Tastythin",
+    "u": "https://tastythin.com/air-fryer-steak-potatoes-easy-recipe/"
+   },
+   "servings": 4,
+   "grams": 175,
+   "gEst": true,
+   "time": "25 min",
+   "kit": "Air fryer at 400°F/200°C",
+   "kcal": 374,
+   "p": 26,
+   "c": 20,
+   "f": 21,
+   "fib": 3,
+   "ing": [
+    {
+     "q": "450 g",
+     "n": "steak, cut into bite-sized pieces",
+     "cat": "Meat"
+    },
+    {
+     "q": "450 g",
+     "n": "baby yellow potatoes, halved",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "olive oil, divided",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 tsp",
+     "n": "sea salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "black pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "parsley, minced (optional)",
+     "cat": "Produce"
+    }
+   ],
+   "steps": [
+    "Mix the salt, pepper and garlic powder in a small bowl.",
+    "Halve the baby potatoes and toss them with half the olive oil.",
+    "Spread the potatoes in the air fryer basket and cook at 400°F / 200°C for 10 minutes. They need the head start — steak added now would be leather by the time they're done.",
+    "While the potatoes cook, put the broccoli in a covered bowl with 2 Tbsp water and microwave 4–5 minutes.",
+    "Meanwhile toss the steak with the remaining oil and the seasoning mix.",
+    "Add the steak to the basket with the potatoes and cook a further 4–6 minutes at 400°F / 200°C.",
+    "Scatter parsley over and serve."
+   ],
+   "store": "The source says 1–2 days, which is unusually short — that's about the steak going tough rather than going off. Treat it as a cook-tonight dish, or portion the steak slightly underdone and finish it on reheat: 1–2 minutes back in the air fryer.",
+   "tune": "374 kcal for a fairly small 175 g portion. This one wants a starch beside it — 200 g basmati (+260 kcal) or a second helping of potatoes puts you at 630.",
+   "flag": "The only recipe here that uses neither the hob nor the oven, which makes it the natural third burner. Everything else about your Sunday can keep running while this cooks."
+  },
+  {
+   "id": "af-fajitas",
+   "cook": "Air fryer",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": false,
+    "have": 80,
+    "how": "Both raw, made while the basket runs, and both keep 4 days.",
+    "add": 92,
+    "ing": [
+     {
+      "q": "300 g",
+      "n": "red cabbage, finely shredded",
+      "cat": "Produce"
+     },
+     {
+      "q": "250 g",
+      "n": "cherry tomatoes, halved",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 23,
+     "p": 1.1,
+     "c": 5.3,
+     "f": 0.2,
+     "fib": 1.6
+    }
+   },
+   "n": 6,
+   "name": "Air Fryer Chicken Fajitas",
+   "meal": "Main",
+   "protein": "Chicken",
+   "src": {
+    "t": "The Skinnyish Dish",
+    "u": "https://theskinnyishdish.com/air-fryer-chicken-fajitas/"
+   },
+   "servings": 6,
+   "grams": 115,
+   "gEst": false,
+   "time": "20 min",
+   "kit": "Air fryer at 400°F/200°C",
+   "kcal": 140,
+   "p": 25,
+   "c": 8,
+   "f": 3,
+   "fib": 2,
+   "ing": [
+    {
+     "q": "450 g",
+     "n": "chicken breast or tenderloins, thinly sliced",
+     "cat": "Meat"
+    },
+    {
+     "q": "3",
+     "n": "bell peppers, thinly sliced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1",
+     "n": "red onion, thinly sliced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "cornflour",
+     "cat": "Pantry"
+    },
+    {
+     "q": "3 tsp",
+     "n": "cooking oil, divided",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1",
+     "n": "lime, juiced (optional)",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "fresh coriander (optional)",
+     "cat": "Produce"
+    },
+    {
+     "q": "1½ tsp",
+     "n": "chilli powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp ea",
+     "n": "kosher salt, garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp ea",
+     "n": "cumin, smoked paprika, oregano",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "black pepper",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Slice the chicken, onion and peppers thinly and about the same size, so they finish together.",
+    "Toss the chicken with the fajita seasoning, the cornflour and 2 tsp of the oil until evenly coated. The cornflour is the trick here — it gives the chicken an edge that crisps instead of steaming.",
+    "Add the peppers and onion with the last teaspoon of oil, plus salt and pepper, and stir it all together.",
+    "Preheat the air fryer to 400°F / 200°C and spray the basket.",
+    "Cook 10–12 minutes, shaking the basket halfway through.",
+    "While it cooks, shred the cabbage and dress it with lime and salt, and halve the tomatoes with a little onion and coriander for a quick pico.",
+    "Squeeze lime over and scatter coriander before serving."
+   ],
+   "store": "Fridge 4 days. Reheat 3–4 minutes in the air fryer rather than the microwave, or you lose everything the cornflour bought you.",
+   "tune": "140 kcal is a filling, not a meal — but 25 g protein for 140 kcal is the leanest ratio on this page. Over 200 g basmati with 30 g cheese and soured cream you're at about 590 kcal with 34 g protein. Two tortillas instead of rice lands similar.",
+   "flag": "Cooks in a single 12-minute basket load with no hob and no oven, so this is the one to run alongside a tray bake when you're prepping two things at once."
+  },
+  {
+   "id": "af-salmon-bites",
+   "cook": "Air fryer",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": false,
+    "have": 0,
+    "how": "All raw and crunchy against the hot salmon, prepped while it marinates.",
+    "add": 188,
+    "ing": [
+     {
+      "q": "300 g",
+      "n": "sugar snap peas",
+      "cat": "Produce"
+     },
+     {
+      "q": "1",
+      "n": "cucumber, sliced",
+      "cat": "Produce"
+     },
+     {
+      "q": "150 g",
+      "n": "carrots, grated",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 58,
+     "p": 3,
+     "c": 12,
+     "f": 0.3,
+     "fib": 3.4
+    },
+    "fz": {
+     "add": 184,
+     "ing": [
+      {
+       "q": "300 g",
+       "n": "frozen edamame, shelled",
+       "cat": "Freezer"
+      },
+      {
+       "q": "1",
+       "n": "cucumber, sliced",
+       "cat": "Produce"
+      },
+      {
+       "q": "150 g",
+       "n": "carrots, grated",
+       "cat": "Produce"
+      }
+     ],
+     "d": {
+      "kcal": 117,
+      "p": 9.8,
+      "c": 13,
+      "f": 4,
+      "fib": 5.3
+     },
+     "how": "Edamame from frozen in the microwave; cucumber and carrot raw. Adds about 7 g more protein a box."
+    }
+   },
+   "n": 4,
+   "name": "Air Fryer Salmon Bites",
+   "meal": "Main",
+   "protein": "Fish",
+   "src": {
+    "t": "The Real Food Dietitians",
+    "u": "https://therealfooddietitians.com/air-fryer-salmon-bites/"
+   },
+   "servings": 4,
+   "grams": 115,
+   "gEst": false,
+   "time": "25 min + marinade",
+   "kit": "Air fryer at 400°F/200°C",
+   "kcal": 177,
+   "p": 24,
+   "c": 6,
+   "f": 6,
+   "fib": 0,
+   "ing": [
+    {
+     "q": "565 g",
+     "n": "salmon fillets, skin on or off",
+     "cat": "Fish"
+    },
+    {
+     "q": "¼ cup",
+     "n": "coconut aminos or soy sauce",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "rice vinegar",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "honey",
+     "cat": "Pantry"
+    },
+    {
+     "q": "3 cloves",
+     "n": "garlic, finely minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 tsp",
+     "n": "fresh ginger, grated",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 tsp",
+     "n": "toasted sesame oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ tsp",
+     "n": "sriracha",
+     "cat": "Pantry"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "fine salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "⅛ tsp",
+     "n": "black pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "—",
+     "n": "oil spray for the basket",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Cut the salmon into 1-inch cubes, all roughly the same size.",
+    "Whisk the coconut aminos, rice vinegar, honey, garlic, sesame oil, ginger, sriracha, salt and pepper together.",
+    "Add the salmon and marinate 15 minutes, or up to 4 hours in the fridge.",
+    "While it marinates, slice the sugar snaps and cucumber and grate the carrots. They go in the boxes raw.",
+    "Preheat the air fryer to 400°F / 200°C for about 5 minutes and mist the basket.",
+    "Lay the cubes in skin-side down so they aren't touching — you'll almost certainly need two batches.",
+    "Air fry 5–7 minutes, until the salmon flakes easily."
+   ],
+   "store": "Fridge 3 days — cooked fish, so stick to that. Reheat gently in a pan with a splash of water, or 2 minutes in the air fryer.",
+   "tune": "177 kcal is the salmon alone. Over 200 g rice with cucumber, edamame and a spoon of sriracha mayo it's about 600 kcal with 32 g protein — that's the bowl this is designed for.",
+   "flag": "Salmon cubes overcook in about 90 seconds flat, so start checking at 5 minutes. Unlike the sushi bake, these are eaten hot rather than packed cold, which is why the marinade carries honey — it caramelises in the basket."
+  },
+  {
+   "id": "af-pork-meatballs",
+   "cook": "Air fryer",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": true,
+    "have": 0,
+    "how": "Microwave-steamed while the meatballs cook: done at the same time.",
+    "add": 142,
+    "ing": [
+     {
+      "q": "300 g",
+      "n": "carrots, sliced",
+      "cat": "Produce"
+     },
+     {
+      "q": "300 g",
+      "n": "green beans, trimmed",
+      "cat": "Produce"
+     },
+     {
+      "q": "300 g",
+      "n": "broccoli florets",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 53,
+     "p": 2.8,
+     "c": 11.6,
+     "f": 0.4,
+     "fib": 4
+    },
+    "fz": {
+     "add": 142,
+     "ing": [
+      {
+       "q": "900 g",
+       "n": "frozen mixed vegetables",
+       "cat": "Freezer"
+      }
+     ],
+     "d": {
+      "kcal": 108,
+      "p": 5,
+      "c": 20.2,
+      "f": 0.8,
+      "fib": 6
+     },
+     "how": "Microwave-steam from frozen in two batches — or pack it frozen in the box and let the reheat cook it."
+    }
+   },
+   "n": 6,
+   "name": "Air Fryer Pork Meatballs",
+   "meal": "Main",
+   "protein": "Pork",
+   "src": {
+    "t": "Thyme & Joy",
+    "u": "https://thymeandjoy.com/air-fryer-pork-meatballs/"
+   },
+   "servings": 6,
+   "grams": 75,
+   "gEst": true,
+   "time": "25 min",
+   "kit": "Air fryer at 375°F/190°C",
+   "kcal": 251,
+   "p": 14,
+   "c": 9,
+   "f": 17,
+   "fib": 1,
+   "ing": [
+    {
+     "q": "450 g",
+     "n": "ground pork",
+     "cat": "Meat"
+    },
+    {
+     "q": "⅔ cup",
+     "n": "breadcrumbs, panko or seasoned",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1",
+     "n": "large egg",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "avocado or olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ tsp",
+     "n": "salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "black pepper",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Set the air fryer to 375°F / 190°C and let it preheat 3–5 minutes while you make the meatballs.",
+    "Beat the egg, then combine it with the pork, breadcrumbs, oil and seasonings. Mix until just combined — over-mixing is what makes meatballs bouncy.",
+    "Roll into balls of about 1–1½ tablespoons each and arrange in a single layer in the basket.",
+    "While they cook, steam the veg in a covered bowl with 3 Tbsp water: carrots 2 minutes, then add the broccoli and green beans for 4 minutes more.",
+    "Cook 15 minutes at 375°F / 190°C, flipping at the 7–8 minute mark.",
+    "Give them another 2–3 minutes if you want them crisper."
+   ],
+   "store": "Fridge 3–4 days, reheat 4–5 minutes at 350°F / 175°C. They freeze for 3 months raw or cooked — freeze them spread on a tray first, then bag, and they can go straight from frozen into a sauce.",
+   "tune": "251 kcal for 14 g protein is the weakest ratio on the page, because ground pork is fatty. Swap to ground chicken or turkey and it's roughly 175 kcal with 22 g protein. Over pasta with the vodka sauce, or in the penne bake, it's a full meal.",
+   "flag": "The real value here is the freezer. A double batch gives you 24 meatballs banked, and frozen meatballs dropped into a jar of sauce is a genuine ten-minute dinner on a night when nothing else is going to happen."
+  },
+  {
+   "id": "egg-roll-bowl",
+   "name": "Egg Roll in a Bowl",
+   "meal": "Main",
+   "protein": "Pork",
+   "cook": "Hob",
+   "kit": "Large non-stick skillet + rice pot",
+   "time": "30 min",
+   "servings": 4,
+   "grams": 0,
+   "gEst": true,
+   "src": {
+    "t": "Once Upon a Chef",
+    "u": "https://www.onceuponachef.com/recipes/egg-roll-in-a-bowl.html"
+   },
+   "kcal": 685,
+   "p": 34,
+   "c": 80,
+   "f": 25,
+   "fib": 4,
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 115,
+    "how": "The cabbage and carrot are the dish: about 115 g of veg a portion, cooked in the same pan. Nothing to add.",
+    "add": 0,
+    "ing": [],
+    "d": {
+     "kcal": 0,
+     "p": 0,
+     "c": 0,
+     "f": 0,
+     "fib": 0
+    }
+   },
+   "ing": [
+    {
+     "q": "260 g",
+     "n": "basmati rice, uncooked (65 g a portion)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "vegetable oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 bunch",
+     "n": "spring onions, sliced, light and dark green parts kept apart",
+     "cat": "Produce"
+    },
+    {
+     "q": "1½ Tbsp",
+     "n": "fresh ginger, finely chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "3",
+     "n": "cloves garlic, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "450 g",
+     "n": "pork mince (about 20% fat)",
+     "cat": "Meat"
+    },
+    {
+     "q": "450 g",
+     "n": "shredded cabbage or coleslaw mix (cabbage and carrot)",
+     "cat": "Produce"
+    },
+    {
+     "q": "60 ml",
+     "n": "soy sauce",
+     "cat": "Pantry"
+    },
+    {
+     "q": "3 Tbsp",
+     "n": "sweet and sour sauce, plus more to serve",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ tsp",
+     "n": "sesame oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "45 g",
+     "n": "salted cashews, chopped",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Rinse the rice and get it on: 1 part rice to 1½ water, boil, cover, 12 minutes on low, 10 minutes off the heat.",
+    "Heat the oil in a large non-stick skillet over medium-high. Cook the light spring onion and the ginger 2 minutes, stirring, then the garlic 20 seconds more without browning.",
+    "Add the pork, break it up, and cook until browned, 3–5 minutes.",
+    "Add the cabbage mix and soy sauce and cook, stirring now and then, until wilted, 5–7 minutes.",
+    "Stir in the sweet and sour sauce, sesame oil, cashews and the dark green spring onion. Taste and adjust, then divide over the rice."
+   ],
+   "store": "Fridge 3 days (the source's figure), or freeze up to 3 months.",
+   "tune": "685 kcal with the rice. For more protein, use 5%-fat pork mince or swap half for chicken mince. Without rice it's 454 kcal, the source's number.",
+   "flag": "Source macros (454 kcal, 29 g protein a portion) are the dish alone; the rice is my addition, calculated from standard values. About 1,250 mg sodium a portion, mostly the soy sauce: reduced-salt soy roughly halves it."
+  },
+  {
+   "id": "thai-red-curry",
+   "name": "Thai Coconut Chicken Red Curry",
+   "meal": "Main",
+   "protein": "Chicken",
+   "cook": "Hob",
+   "kit": "Large pot + rice pot",
+   "time": "50 min",
+   "servings": 6,
+   "grams": 0,
+   "gEst": true,
+   "src": {
+    "t": "The Meal Prep Manual",
+    "u": "https://mealprepmanual.com/thai-coconut-chicken-red-curry/"
+   },
+   "kcal": 601,
+   "p": 38,
+   "c": 57,
+   "f": 24,
+   "fib": 4.5,
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 75,
+    "how": "Green beans go into the curry for the last 5 minutes of the simmer: same pot.",
+    "add": 50,
+    "ing": [
+     {
+      "q": "300 g",
+      "n": "green beans, cut in thirds",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 16,
+     "p": 0.9,
+     "c": 3.5,
+     "f": 0.1,
+     "fib": 1.4
+    }
+   },
+   "ing": [
+    {
+     "q": "1135 g",
+     "n": "boneless skinless chicken thighs",
+     "cat": "Meat"
+    },
+    {
+     "q": "1",
+     "n": "green bell pepper, large dice",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 bunch",
+     "n": "spring onions, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "200 g",
+     "n": "carrots, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "400 g",
+     "n": "potatoes, large dice",
+     "cat": "Produce"
+    },
+    {
+     "q": "60 g",
+     "n": "red Thai curry paste",
+     "cat": "Pantry"
+    },
+    {
+     "q": "400 g",
+     "n": "tin light coconut milk",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "ground cumin",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "fresh ginger, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "garlic, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "brown sugar",
+     "cat": "Pantry"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "peanut butter",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1½ Tbsp",
+     "n": "lime juice",
+     "cat": "Produce"
+    },
+    {
+     "q": "360 ml",
+     "n": "chicken stock",
+     "cat": "Pantry"
+    },
+    {
+     "q": "25 g",
+     "n": "dry roasted peanuts, crushed",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1½ Tbsp",
+     "n": "oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "250 g",
+     "n": "basmati rice, uncooked (makes about 675 g cooked)",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Get the rice on first (1 part rice to 1½ water, 12 minutes low, 10 off the heat) so it's done with the curry.",
+    "In a large pot over medium-high, sauté the carrots, pepper, spring onion and ginger in a little oil a couple of minutes, until they colour.",
+    "Clear the middle, add more oil and bloom the cumin and garlic, then stir in the curry paste and brown sugar.",
+    "Season the chicken lightly and brown it a couple of minutes a side, without burning the veg.",
+    "Add the coconut milk, stock and potatoes. Bring to a light boil, cover, and simmer on medium-low 12–15 minutes until the potatoes soften. Add the green beans for the last 5 minutes.",
+    "Lift out the chicken, stir the peanut butter and lime juice into the pot, cut the chicken into bites and return it. (To thicken: 1 Tbsp cornflour in 1 Tbsp cold water, stirred in slowly.)",
+    "Each container: about 110 g cooked rice and a sixth of the curry, topped with crushed peanuts."
+   ],
+   "store": "Fridge 4 days. To freeze, undercook the veg slightly so it doesn't go soft on reheating.",
+   "tune": "About 615 kcal with the beans: inside your window as written.",
+   "flag": "Source gives 601 kcal, 38 g protein, 57 g carbs, 24 g fat a portion and no fibre; the fibre and the green beans are my additions, calculated from standard values."
+  },
+  {
+   "id": "teriyaki-tray",
+   "name": "Sheet-Pan Teriyaki Chicken & Veg",
+   "meal": "Main",
+   "protein": "Chicken",
+   "cook": "Oven + hob",
+   "kit": "One sheet pan (200°C) + rice pot",
+   "time": "30 min",
+   "servings": 4,
+   "grams": 0,
+   "gEst": true,
+   "src": {
+    "t": "Averie Cooks",
+    "u": "https://www.averiecooks.com/sheet-pan-teriyaki-chicken-and-vegetables/"
+   },
+   "kcal": 623,
+   "p": 43.5,
+   "c": 77,
+   "f": 14.5,
+   "fib": 4,
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 125,
+    "how": "Roasted on the same tray as the chicken: about 125 g a portion already. Nothing to add.",
+    "add": 0,
+    "ing": [],
+    "d": {
+     "kcal": 0,
+     "p": 0,
+     "c": 0,
+     "f": 0,
+     "fib": 0
+    }
+   },
+   "ing": [
+    {
+     "q": "300 g",
+     "n": "basmati rice, uncooked (75 g a portion)",
+     "cat": "Pantry"
+    },
+    {
+     "q": "1",
+     "n": "red bell pepper, in 2–3 cm pieces",
+     "cat": "Produce"
+    },
+    {
+     "q": "1",
+     "n": "onion, in chunky wedges",
+     "cat": "Produce"
+    },
+    {
+     "q": "140 g",
+     "n": "broccoli florets",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "¾ tsp",
+     "n": "salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "black pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "ground ginger",
+     "cat": "Spices"
+    },
+    {
+     "q": "680 g",
+     "n": "boneless skinless chicken thighs, diced",
+     "cat": "Meat"
+    },
+    {
+     "q": "180 ml",
+     "n": "thick teriyaki sauce, divided",
+     "cat": "Pantry"
+    },
+    {
+     "q": "100 g",
+     "n": "sugar snap peas or mangetout",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 tsp",
+     "n": "sesame seeds, to finish",
+     "cat": "Pantry"
+    }
+   ],
+   "steps": [
+    "Heat the oven to 200°C and line a sheet pan. Get the rice on (1 part rice to 1½ water, 12 minutes low, 10 off the heat).",
+    "On one side of the pan, toss the pepper, onion and broccoli with the oil, salt, pepper, garlic powder and ginger.",
+    "Toss the chicken with 60 ml of the teriyaki and spread it on the other side. Bake 18–20 minutes.",
+    "Add the sugar snaps, drizzle everything with the remaining teriyaki, toss and bake 5–8 minutes more until glossy and browned.",
+    "Sesame seeds over, then divide over the rice."
+   ],
+   "store": "Fridge 4 days.",
+   "tune": "623 kcal with the rice. Inside your window as written.",
+   "flag": "Source macros (356 kcal, 38 g protein a portion) are without rice; the rice is my addition. The source lists about 2,670 mg sodium a portion: use a reduced-salt teriyaki and skip the added salt to cut that a lot."
+  },
+  {
+   "id": "af-chicken-veg",
+   "name": "Air Fryer Chicken & Veg",
+   "meal": "Main",
+   "protein": "Chicken",
+   "cook": "Air fryer",
+   "kit": "Air fryer at 200°C (+ rice, pot or microwave)",
+   "time": "25 min",
+   "servings": 4,
+   "grams": 0,
+   "gEst": true,
+   "src": {
+    "t": "Gimme Delicious",
+    "u": "https://gimmedelicious.com/air-fryer-chicken-and-veggies/"
+   },
+   "kcal": 565,
+   "p": 44,
+   "c": 67,
+   "f": 12,
+   "fib": 4,
+   "veg": {
+    "mode": "in",
+    "fruit": false,
+    "freeze": true,
+    "have": 110,
+    "how": "Cooked in the basket with the chicken: about 110 g a portion. Nothing to add.",
+    "add": 0,
+    "ing": [],
+    "d": {
+     "kcal": 0,
+     "p": 0,
+     "c": 0,
+     "f": 0,
+     "fib": 0
+    }
+   },
+   "ing": [
+    {
+     "q": "300 g",
+     "n": "basmati rice, uncooked, or 2 microwave rice pouches per 2 portions",
+     "cat": "Pantry"
+    },
+    {
+     "q": "680 g",
+     "n": "chicken breast, bite-size pieces",
+     "cat": "Meat"
+    },
+    {
+     "q": "90 g",
+     "n": "broccoli florets",
+     "cat": "Produce"
+    },
+    {
+     "q": "1",
+     "n": "courgette, chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "1",
+     "n": "bell pepper, chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "½",
+     "n": "onion, chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "2",
+     "n": "cloves garlic, minced",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ tsp each",
+     "n": "garlic powder, chilli powder, salt, pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "Italian seasoning",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Get the rice on (or use pouches). Preheat the air fryer to 200°C.",
+    "Cut the chicken and veg into small, even bite-size pieces and toss them in a big bowl with the oil and all the seasoning.",
+    "Air fry 10 minutes, shaking halfway, until the chicken is cooked through and the edges are charred. Do it in two batches unless your basket is big: crowding steams instead of browning.",
+    "Divide over the rice."
+   ],
+   "store": "Fridge 4 days.",
+   "tune": "565 kcal with the rice and the extra chicken. Add 15 g of grated Parmesan or a spoon of pesto for about +60 kcal.",
+   "flag": "Source: 230 kcal, 26 g protein a portion for 450 g chicken and no rice. I've raised the chicken to 680 g and added the rice to reach your window; those changes are my calculation from standard values."
+  },
+  {
+   "id": "af-chicken-thighs",
+   "cook": "Air fryer",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": true,
+    "have": 0,
+    "how": "Air fry at 200°C for 8 minutes after the chicken comes out — they pick up the chicken fat in the basket. Or microwave-steam 4–5 minutes.",
+    "add": 95,
+    "ing": [
+     {
+      "q": "600 g",
+      "n": "green beans, trimmed",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 31,
+     "p": 1.8,
+     "c": 7,
+     "f": 0.2,
+     "fib": 2.7
+    },
+    "fz": {
+     "add": 95,
+     "ing": [
+      {
+       "q": "600 g",
+       "n": "frozen green beans",
+       "cat": "Freezer"
+      }
+     ],
+     "d": {
+      "kcal": 31,
+      "p": 1.8,
+      "c": 7,
+      "f": 0.2,
+      "fib": 2.7
+     },
+     "how": "Microwave-steam from frozen, 7–8 minutes."
+    }
+   },
+   "n": 6,
+   "name": "Air Fryer Crispy Chicken Thighs",
+   "meal": "Base",
+   "protein": "Chicken",
+   "src": {
+    "t": "Skinnytaste",
+    "u": "https://www.skinnytaste.com/air-fryer-chicken-thighs/"
+   },
+   "servings": 6,
+   "grams": 110,
+   "gEst": true,
+   "time": "30 min",
+   "kit": "Air fryer at 400°F/200°C",
+   "kcal": 213,
+   "p": 16,
+   "c": 1.5,
+   "f": 15.5,
+   "fib": 0,
+   "ing": [
+    {
+     "q": "6",
+     "n": "chicken thighs, bone-in and skin-on",
+     "cat": "Meat"
+    },
+    {
+     "q": "1",
+     "n": "lemon",
+     "cat": "Produce"
+    },
+    {
+     "q": "1 tsp",
+     "n": "kosher salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp",
+     "n": "onion powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "sweet paprika",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "dried oregano or herbes de Provence",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "black pepper",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Season the chicken with the juice of half the lemon, then rub the salt, garlic powder, onion powder, paprika, herbs and pepper over both sides.",
+    "Put the thighs in the air fryer skin side down.",
+    "Air fry at 400°F / 200°C for 12 minutes a side, until golden, crisp and cooked through.",
+    "Squeeze the other lemon half over before serving."
+   ],
+   "store": "Fridge 4 days. Three minutes back in the air fryer brings the skin back — the one thing a microwave genuinely cannot do.",
+   "tune": "213 kcal per thigh with the skin on; the source notes it's meaningfully lower with the skin removed, though removing it rather defeats the point. Two thighs over 200 g potatoes is about 700 kcal with 38 g protein.",
+   "flag": "Listed as a base rather than a meal, because that's how it earns its place: a tray of these plus whatever starch you have is dinner. 24 minutes, no hob, no oven, and the skin comes out better than it does in an oven."
+  },
+  {
+   "id": "pulled-pork",
+   "cook": "Slow cooker",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": false,
+    "have": 20,
+    "how": "Toss with a spoon of the cooking juices and a splash of vinegar — a slaw that keeps 4 days and cuts through the pork.",
+    "add": 100,
+    "ing": [
+     {
+      "q": "400 g",
+      "n": "white cabbage, finely shredded",
+      "cat": "Produce"
+     },
+     {
+      "q": "200 g",
+      "n": "red cabbage, finely shredded",
+      "cat": "Produce"
+     },
+     {
+      "q": "200 g",
+      "n": "carrots, grated",
+      "cat": "Produce"
+     }
+    ],
+    "d": {
+     "kcal": 30,
+     "p": 1.2,
+     "c": 7.2,
+     "f": 0.2,
+     "fib": 2.5
+    }
+   },
+   "n": 8,
+   "name": "Slow-Cooker Pulled Pork",
+   "meal": "Base",
+   "protein": "Pork",
+   "src": {
+    "t": "Downshiftology",
+    "u": "https://downshiftology.com/recipes/slow-cooker-pulled-pork/"
+   },
+   "servings": 8,
+   "grams": 165,
+   "gEst": true,
+   "time": "8 hrs (5 min hands-on)",
+   "kit": "Slow cooker",
+   "kcal": 251,
+   "p": 31,
+   "c": 4,
+   "f": 11,
+   "fib": 1,
+   "ing": [
+    {
+     "q": "2 kg",
+     "n": "pork shoulder",
+     "cat": "Meat"
+    },
+    {
+     "q": "1",
+     "n": "yellow onion, diced",
+     "cat": "Produce"
+    },
+    {
+     "q": "4 cloves",
+     "n": "garlic, chopped",
+     "cat": "Produce"
+    },
+    {
+     "q": "1",
+     "n": "orange, juiced",
+     "cat": "Produce"
+    },
+    {
+     "q": "2 Tbsp",
+     "n": "paprika",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 tsp ea",
+     "n": "oregano, salt, pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "cumin",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Mix the paprika, oregano, cumin, salt and pepper and rub it generously all over the pork shoulder.",
+    "Put the shoulder in the slow cooker and add the diced onion, garlic and orange juice on top.",
+    "Cover and cook on low for 8 hours — start it before a morning of lectures and it's done when you get back.",
+    "Shred with two forks and return the meat to the juices so it stays tender."
+   ],
+   "store": "Fridge 4–5 days, freezer 3 months. Freeze in 150 g portions with a spoonful of the juices.",
+   "tune": "251 kcal is deliberately a component. 165 g pulled pork over 200 g basmati with a spoon of salsa is 570 kcal / 36 g protein. With rice, beans and slaw you're at 700.",
+   "flag": "Five minutes of work for eight portions of protein is the best effort-to-output ratio on this page. Make this the week you have no time."
+  },
+  {
+   "id": "burrito-base",
+   "cook": "Hob",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": true,
+    "have": 50,
+    "how": "Roast at 220°C for 20 minutes while the rice and beans have the hob — fajita peppers without a third pan.",
+    "add": 78,
+    "ing": [
+     {
+      "q": "3",
+      "n": "bell peppers, sliced",
+      "cat": "Produce"
+     },
+     {
+      "q": "1",
+      "n": "red onion, sliced",
+      "cat": "Produce"
+     },
+     {
+      "q": "1 tsp",
+      "n": "olive oil, for the veg",
+      "cat": "Pantry"
+     }
+    ],
+    "d": {
+     "kcal": 40,
+     "p": 1,
+     "c": 6.8,
+     "f": 1,
+     "fib": 2
+    }
+   },
+   "n": 6,
+   "name": "Rice, Beans & Salsa Base Bowls",
+   "meal": "Base",
+   "protein": "None",
+   "src": {
+    "t": "Budget Bytes",
+    "u": "https://www.budgetbytes.com/poor-mans-burrito-bowls/"
+   },
+   "servings": 6,
+   "grams": 400,
+   "gEst": true,
+   "time": "25 min",
+   "kit": "Two pots",
+   "kcal": 522,
+   "p": 20,
+   "c": 85,
+   "f": 10,
+   "fib": 15,
+   "ing": [
+    {
+     "q": "2 cups",
+     "n": "uncooked long-grain white rice",
+     "cat": "Pantry"
+    },
+    {
+     "q": "3 cups",
+     "n": "water",
+     "cat": "Pantry"
+    },
+    {
+     "q": "½ tsp",
+     "n": "salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "2 × 400 g tins",
+     "n": "cans black beans, undrained",
+     "cat": "Pantry"
+    },
+    {
+     "q": "450 g jar",
+     "n": "salsa",
+     "cat": "Pantry"
+    },
+    {
+     "q": "170 g",
+     "n": "shredded cheese",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "½ tsp",
+     "n": "ground cumin",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "8",
+     "n": "spring onions",
+     "cat": "Produce"
+    },
+    {
+     "q": "1",
+     "n": "jalapeño, optional",
+     "cat": "Produce"
+    }
+   ],
+   "steps": [
+    "Combine the rice, salt and 3 cups water in a lidded pot. Bring to a full boil on high, drop to low and simmer 15 minutes. Turn the heat off and leave it covered 5 more minutes, then fluff.",
+    "While the rice cooks, tip both cans of black beans in — liquid and all — into a small pot with the cumin and garlic powder. Heat over medium, stirring often, until hot through.",
+    "Slice the spring onions and the jalapeño if using.",
+    "Build each bowl with 1 cup rice, ½ cup beans, ⅓ cup salsa and 30 g cheese. Top with spring onion and jalapeño."
+   ],
+   "store": "Fridge 4 days. Make the rice fresh mid-week if you're stretching this over five days.",
+   "tune": "20 g protein is too low on its own — that's why it's listed as a base. Drop the cheese to 20 g and add 150 g cooked chicken breast or shredded pulled pork: about 700 kcal with 58–60 g protein and the 15 g of fibre intact.",
+   "flag": "15 g fibre per bowl for about a euro. If your fibre is the thing slipping during term, this is the cheapest fix on the page."
+  },
+  {
+   "id": "smashed-potatoes",
+   "af": "Reheat at 190°C for 5 minutes. The source recommends it and it's the only way to get the crust back.",
+   "cook": "Oven + hob",
+   "veg": {
+    "mode": "side",
+    "fruit": false,
+    "freeze": true,
+    "have": 0,
+    "how": "Onto the smashed-potato tray for the last 15 minutes — same 230°C.",
+    "add": 98,
+    "ing": [
+     {
+      "q": "500 g",
+      "n": "broccoli florets",
+      "cat": "Produce"
+     },
+     {
+      "q": "1 tsp",
+      "n": "olive oil, for the veg",
+      "cat": "Pantry"
+     }
+    ],
+    "d": {
+     "kcal": 53,
+     "p": 3.5,
+     "c": 8.2,
+     "f": 1.6,
+     "fib": 3.2
+    }
+   },
+   "n": 4,
+   "name": "Garlic Parmesan Smashed Potatoes",
+   "meal": "Base",
+   "protein": "None",
+   "src": {
+    "t": "Downshiftology",
+    "u": "https://downshiftology.com/recipes/smashed-potatoes/"
+   },
+   "servings": 4,
+   "grams": 140,
+   "gEst": true,
+   "time": "1 hr",
+   "kit": "Pot + oven (450°F/230°C)",
+   "kcal": 203,
+   "p": 6,
+   "c": 30,
+   "f": 7,
+   "fib": 4,
+   "ing": [
+    {
+     "q": "680 g",
+     "n": "small white potatoes",
+     "cat": "Produce"
+    },
+    {
+     "q": "1½ Tbsp",
+     "n": "extra-virgin olive oil",
+     "cat": "Pantry"
+    },
+    {
+     "q": "¼ cup",
+     "n": "Parmesan, freshly grated",
+     "cat": "Dairy & eggs"
+    },
+    {
+     "q": "½ tsp",
+     "n": "garlic powder",
+     "cat": "Spices"
+    },
+    {
+     "q": "½ tsp",
+     "n": "kosher salt",
+     "cat": "Spices"
+    },
+    {
+     "q": "¼ tsp",
+     "n": "freshly ground black pepper",
+     "cat": "Spices"
+    },
+    {
+     "q": "1 Tbsp",
+     "n": "kosher salt, for the boiling water",
+     "cat": "Spices"
+    }
+   ],
+   "steps": [
+    "Cover the potatoes with an inch of water, salt the water heavily, and boil over medium-high until fork-tender, about 15 minutes.",
+    "Drain and leave them 10 minutes, until cool enough to handle. They must dry off — wet potatoes steam instead of crisping.",
+    "Heat the oven to 450°F / 230°C. Toss the potatoes in a bowl with the oil, garlic powder, salt and pepper until fully coated.",
+    "Spread them on a baking sheet and flatten each one to about ½ inch with the base of a glass. Bake 25–30 minutes until golden and crisp.",
+    "Scatter the Parmesan over and bake 5 minutes more."
+   ],
+   "store": "Fridge 4–5 days, freezer 3 months. Reheat 10 minutes at 400°F / 200°C — the oven is what brings the crisp back, a microwave will not.",
+   "tune": "203 kcal a portion is a component. 140 g of these next to 150 g of pulled pork or two chicken thighs is a 550–650 kcal dinner assembled in the time it takes the oven to heat.",
+   "flag": "This is the answer to a bag of ordinary white potatoes. Boiling first then smashing gives you a fluffy inside and far more crisp surface area than cubing and roasting — same potato, same oven, much better result."
+  }
+ ],
+ "topups": [
+  [
+   "Cooked white / basmati rice",
+   "150 g",
+   195,
+   "4 g",
+   "43 g",
+   "0 g",
+   "1 g",
+   "Any bowl that's short on carbs"
+  ],
+  [
+   "Roasted potato",
+   "150 g",
+   165,
+   "3 g",
+   "36 g",
+   "1 g",
+   "3 g",
+   "Sheet-pan pork, ranch chicken"
+  ],
+  [
+   "Cooked chicken breast",
+   "100 g",
+   165,
+   "31 g",
+   "0 g",
+   "4 g",
+   "0 g",
+   "Rice-and-bean bases"
+  ],
+  [
+   "Large egg, fried",
+   "1",
+   90,
+   "6 g",
+   "0 g",
+   "7 g",
+   "0 g",
+   "Korean beef bowls, any rice dish"
+  ],
+  [
+   "Avocado",
+   "½ (100 g)",
+   160,
+   "2 g",
+   "9 g",
+   "15 g",
+   "7 g",
+   "Salsa chicken, steak bowls"
+  ],
+  [
+   "Black beans",
+   "½ cup",
+   110,
+   "7 g",
+   "20 g",
+   "0 g",
+   "7 g",
+   "Anything low on fibre"
+  ],
+  [
+   "Greek yoghurt, 0%",
+   "170 g pot",
+   100,
+   "17 g",
+   "6 g",
+   "0 g",
+   "0 g",
+   "Breakfast burritos, oats"
+  ],
+  [
+   "Peanut butter",
+   "1 Tbsp",
+   95,
+   "4 g",
+   "3 g",
+   "8 g",
+   "1 g",
+   "Overnight oats"
+  ],
+  [
+   "Dry pasta, cooked",
+   "85 g dry",
+   315,
+   "11 g",
+   "64 g",
+   "1 g",
+   "3 g",
+   "Alfredo, vodka, bolognese"
+  ],
+  [
+   "Cottage cheese, 2%",
+   "100 g",
+   84,
+   "11 g",
+   "4 g",
+   "2 g",
+   "0 g",
+   "Stir into any pasta sauce"
+  ],
+  [
+   "Olive oil",
+   "1 Tbsp",
+   120,
+   "0 g",
+   "0 g",
+   "14 g",
+   "0 g",
+   "Cheapest calories, no volume"
+  ]
+ ]
+}
