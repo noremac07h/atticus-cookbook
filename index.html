@@ -459,6 +459,17 @@ try { var t = localStorage.getItem("atticus-theme"); if (t === "light" || t === 
     .tabs button { font-size: 14px; }
   }
 </style>
+<style>
+  .pgone .cookit { color: var(--ink); font-weight: 700; }
+  .ck-sub { color: var(--ink-3); font-weight: 500; margin-left: 4px; }
+  .ck-g { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+  .ck-g input { width: 96px; }
+  .ps-qty button:disabled { opacity: .35; cursor: default; }
+  .restock .rs-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line-2); }
+  .restock .rs-row > div { flex: 1; min-width: 0; }
+  .restock .rs-row .tags { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .toast .toast-undo { border: 0; background: none; color: inherit; font-weight: 750; text-decoration: underline; margin-left: 8px; padding: 0; cursor: pointer; }
+</style>
 </head>
 <body>
   <header class="top"><div class="bar">
@@ -741,7 +752,9 @@ function sameAsCandidates(name, items, st, exceptId) {
 }
 function pantryGone(id, how) {
   savePantry(doc => { const it = (doc.items || []).find(x => x.id === id); doc.items = (doc.items || []).filter(x => x.id !== id);
-    if (it) doc.gone = (doc.gone || []).concat({ name: it.name, how, d: today() }).slice(-60); return doc; });
+    if (it) doc.gone = (doc.gone || []).concat({ name: it.name, how, d: today() }).slice(-60);
+    if (it && how === "finished") doc.used = (doc.used || []).concat(useEntry(it, qtyOf(it), "finished")).slice(-200);
+    return doc; });
 }
 let foodLogs = local.get("foodlogs", {});   // "YYYY-MM" → { days: {} } (food/log/YYYY-MM, shared with Plate)
 const monthKey = d => d.slice(0, 7);
@@ -883,6 +896,197 @@ function ateOne(batchId) {
   });
 }
 function batchGone(batchId) { saveDoc("cook/batches", "batches", doc => { (doc.items || []).forEach(b => { if (b.id === batchId) b.gone = true; }); return doc; }); }
+/* ---------- Cooking from the pantry (no recipe) ----------
+   Raw food you cook leaves the pantry and becomes a cooked batch in the
+   fridge (cook/batches, "plain": true), the same kind a recipe makes: Plate
+   and Atticus count its portions down as you eat them. Finished = used up
+   without cooking; Tossed = thrown out. Every use is remembered
+   (cook/pantry "used"), which is how the restock list knows your pace.
+   Nutrition is per 100 g cooked (USDA SR Legacy, rounded), with a usual
+   portion; a label's own values are used when the food isn't in this table.
+   Atticus keeps the same table (ToolExecutor+Pantry.swift, cookedFood). */
+const COOKED = [
+  [/\b(steak|sirloin|ribeye|rib eye|striploin|rump)\b/, "Steak", 200, [244, 27, 0, 14.5, 0]],
+  [/\b(beef mince|mince|ground beef|minced beef)\b/, "Beef mince", 150, [250, 26, 0, 15.5, 0]],
+  [/\bturkey\b/, "Turkey", 150, [189, 29, 0, 7.4, 0]],
+  [/\bbeef\b/, "Beef", 180, [250, 27, 0, 15, 0]],
+  [/\bchicken breasts?\b/, "Chicken breast", 170, [165, 31, 0, 3.6, 0]],
+  [/\bchicken thighs?\b/, "Chicken thighs", 150, [179, 24.8, 0, 8.2, 0]],
+  [/\bchicken\b/, "Chicken", 160, [190, 28.9, 0, 7.4, 0]],
+  [/\bsausages?\b/, "Sausages", 120, [301, 19.4, 1.4, 24.4, 0]],
+  [/\b(bacon|rashers?)\b/, "Bacon", 40, [541, 37, 1.4, 41.8, 0]],
+  [/\b(pork chops?|pork loin)\b/, "Pork chops", 160, [231, 25.7, 0, 13.4, 0]],
+  [/\bpork\b/, "Pork", 160, [242, 27.3, 0, 13.9, 0]],
+  [/\blamb\b/, "Lamb", 160, [282, 25.5, 0, 19.3, 0]],
+  [/\bsalmon\b/, "Salmon", 150, [206, 22.1, 0, 12.4, 0]],
+  [/\b(cod|haddock|hake|pollock|white fish|whitefish)\b/, "White fish", 150, [105, 22.8, 0, 0.9, 0]],
+  [/\btuna\b/, "Tuna", 150, [184, 29.9, 0, 6.3, 0]],
+  [/\b(prawns?|shrimps?)\b/, "Prawns", 120, [99, 24, 0.2, 0.3, 0]],
+  [/\beggs?\b/, "Eggs", 100, [155, 12.6, 1.1, 10.6, 0]],
+  [/\bbrown rice\b/, "Brown rice", 200, [123, 2.7, 25.6, 1, 1.6]],
+  [/\brice\b/, "Rice", 200, [130, 2.7, 28.2, 0.3, 0.4]],
+  [/\b(pasta|spaghetti|penne|fusilli|rigatoni|macaroni|tagliatelle|linguine|noodles?)\b/, "Pasta", 220, [158, 5.8, 30.9, 0.9, 1.8]],
+  [/\bsweet potato(es)?\b/, "Sweet potato", 250, [90, 2, 20.7, 0.2, 3.3]],
+  [/\b(potato(es)?|spuds?|baby potatoes)\b/, "Potatoes", 250, [87, 1.9, 20.1, 0.1, 1.8]],
+  [/\bquinoa\b/, "Quinoa", 185, [120, 4.4, 21.3, 1.9, 2.8]],
+  [/\b(oats|porridge)\b/, "Porridge", 250, [71, 2.5, 12, 1.5, 1.7]],
+  [/\b(lentils?|chickpeas?|beans)\b/, "Lentils & beans", 150, [116, 9, 20.1, 0.4, 7.9]],
+  [/\bbroccoli\b/, "Broccoli", 100, [35, 2.4, 7.2, 0.4, 3.3]],
+  [/\b(carrots?|peas|green beans|courgettes?|peppers?|spinach|mushrooms?|cabbage|cauliflower|veg|vegetables)\b/, "Veg", 100, [35, 2, 7, 0.3, 3]]
+];
+const NUTK = ["kcal", "p", "c", "f", "fib"];
+function cookedFood(name, nut) {
+  const n = String(name).toLowerCase(), hit = COOKED.find(c => c[0].test(n));
+  if (hit) return { label: hit[1], g: hit[2], per100: Object.fromEntries(NUTK.map((k, i) => [k, hit[3][i]])) };
+  if (nut && nut.kcal != null) return { label: null, g: 150, per100: Object.fromEntries(NUTK.map(k => [k, +nut[k] || 0])), label_nut: true };
+  return null;
+}
+const perPortion = (per100, g) => per100 ? Object.fromEntries(NUTK.map(k => [k, k === "kcal" ? Math.round(per100[k] * g / 100) : Math.round(per100[k] * g / 10) / 10])) : null;
+// One use of a pantry item (cooked, finished, or part of a pack), for the restock pace.
+const useEntry = (it, n, how) => ({ label: it.label || it.name, name: it.name, cat: it.cat || null, n, how, d: today() });
+/* The cook sheet: from a pantry item (id), or free text ("I cooked some rice")
+   for food that was never on the list. */
+let csheet = null;
+function openCook(itemId) {
+  const it = itemId ? (pantry.items || []).find(x => x.id === itemId) : null;
+  const name = it ? it.name : "", q = it ? qtyOf(it) : 1;
+  const food = cookedFood(name, it && it.nut);
+  const counted = it && q > 1;
+  csheet = { id: it ? it.id : null, name, have: q, n: counted ? q : 1, all: true, portions: counted ? q : 2, g: food ? food.g : 150, food };
+  renderCook(); setTimeout(() => { const i = document.getElementById("ck-name"); if (i && !i.value) i.focus(); }, 60);
+}
+function closeCook() { csheet = null; const el = document.getElementById("csheet"); if (el) el.remove(); }
+function renderCook() {
+  let el = document.getElementById("csheet");
+  if (!csheet) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement("div"); el.id = "csheet"; el.className = "psheet-bg"; document.body.appendChild(el); wireCook(el); }
+  const s = csheet, per = s.food ? perPortion(s.food.per100, s.g) : null, from = !!s.id;
+  const step = (k, v, min, max) => `<div class="ps-qty"><button type="button" data-ck="${k}" data-d="-1" aria-label="Fewer"${v <= min ? " disabled" : ""}>−</button><b>${v}</b><button type="button" data-ck="${k}" data-d="1" aria-label="More"${max != null && v >= max ? " disabled" : ""}>+</button></div>`;
+  el.innerHTML = `<div class="psheet" role="dialog" aria-modal="true" aria-labelledby="ck-title">
+    <h2 id="ck-title">Cooked ${from ? esc(s.name) : "something"}</h2>
+    <p class="ps-why">${from ? "It comes off the pantry and goes in the fridge as cooked food. Eating it in Plate, here, or by telling Atticus counts it down." : "For cooked food that wasn't on the pantry list. It goes in the fridge, ready to log as you eat it."}</p>
+    ${from ? "" : `<label class="ps-f">What did you cook?<input id="ck-name" data-ckf="name" value="${esc(s.name)}" placeholder="e.g. Rice, Steak, Potatoes" autocomplete="off"></label>`}
+    ${from && s.have > 1 ? `<div class="ps-f">How many did you cook? <span class="ck-sub">of ${s.have}</span>${step("n", s.n, 1, s.have)}</div>`
+      : from ? `<div class="ps-f">The pack<div class="ps-cats"><button type="button" data-ckall="1" aria-pressed="${s.all}">Used it all</button><button type="button" data-ckall="0" aria-pressed="${!s.all}">Some left</button></div></div>` : ""}
+    <div class="ps-f">Portions it made${step("portions", s.portions, 1, 20)}</div>
+    <div class="ps-row"><label class="ps-f">About how much is one portion?<span class="ck-g"><input type="number" inputmode="numeric" min="10" step="10" data-ckf="g" value="${s.g}"> g cooked</span></label></div>
+    <div class="ps-nut">${per ? `<span><b>${per.kcal} kcal</b> a portion, protein ${per.p} g, carbs ${per.c} g, fat ${per.f} g${s.food.label_nut ? " (from its label)" : s.food.label ? ` (as cooked ${esc(s.food.label.toLowerCase())})` : ""}</span>`
+      : `<span>No nutrition for this one yet: Plate will ask what it is the first time you log a portion.</span>`}</div>
+    <div class="btn-row tight"><button class="btn small" data-cksave="1">Put it in the fridge</button><button class="btn small plain" data-ckclose="1">Cancel</button></div></div>`;
+}
+function wireCook(el) {
+  el.addEventListener("input", e => {
+    const k = e.target.dataset.ckf; if (!k || !csheet) return;
+    if (k === "g") { csheet.g = Math.max(10, Math.round(+e.target.value || 0)); const n = el.querySelector(".ps-nut"); const per = csheet.food && perPortion(csheet.food.per100, csheet.g); if (n && per) n.querySelector("b").textContent = per.kcal + " kcal"; return; }
+    csheet.name = e.target.value; const f = cookedFood(csheet.name); const had = !!csheet.food;
+    csheet.food = f; if (f && (!had || csheet.gAuto !== false)) csheet.g = f.g;
+    if (!!f !== had || f) { const pos = e.target.selectionStart; renderCook(); const i = document.getElementById("ck-name"); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }
+  });
+  el.addEventListener("keydown", e => { if (e.key === "Escape") closeCook(); if (e.key === "Enter" && e.target.dataset.ckf) { e.preventDefault(); saveCook(); } });
+  el.addEventListener("click", e => {
+    if (e.target === el || e.target.closest("[data-ckclose]")) { closeCook(); return; }
+    const st = e.target.closest("[data-ck]"); if (st) { const k = st.dataset.ck, max = k === "n" ? csheet.have : 20; const was = csheet[k]; csheet[k] = Math.max(1, Math.min(max, csheet[k] + +st.dataset.d));
+      if (k === "n" && csheet.portions === was) csheet.portions = csheet[k];   // cooking 2 steaks makes 2 portions unless you've said otherwise
+      renderCook(); return; }
+    const a = e.target.closest("[data-ckall]"); if (a) { csheet.all = a.dataset.ckall === "1"; renderCook(); return; }
+    if (e.target.closest("[data-cksave]")) saveCook();
+  });
+}
+function saveCook() {
+  const s = csheet; if (!s) return;
+  const it = s.id ? (pantry.items || []).find(x => x.id === s.id) : null;
+  const name = String(it ? (cookedFood(it.name) || {}).label || it.label || it.name : s.name).trim();
+  if (!name) { const i = document.getElementById("ck-name"); if (i) i.focus(); return; }
+  const id = "b-" + Date.now().toString(36);
+  const batch = { id, plain: true, name: name.charAt(0).toUpperCase() + name.slice(1), cooked: today(), portions: s.portions, g: s.g, per: s.food ? perPortion(s.food.per100, s.g) : null };
+  if (it) batch.from = it.label || it.name;
+  saveDoc("cook/batches", "batches", doc => { doc.items = (doc.items || []).filter(b => b.id !== id).concat(batch).slice(-60); return doc; });
+  if (it) {
+    const n = it && qtyOf(it) > 1 ? s.n : (s.all ? 1 : 0), left = qtyOf(it) - n;
+    savePantry(doc => {
+      const x = (doc.items || []).find(y => y.id === it.id); if (!x) return doc;
+      doc.used = (doc.used || []).concat(useEntry(x, Math.max(1, n), "cooked")).slice(-200);
+      if (qtyOf(x) > 1 ? left <= 0 : s.all) { doc.items = doc.items.filter(y => y.id !== x.id); doc.gone = (doc.gone || []).concat({ name: x.name, how: "cooked", d: today() }).slice(-60); }
+      else if (qtyOf(x) > 1) { if (left > 1) x.qty = left; else delete x.qty; }
+      else x.level = "low";
+      return doc;
+    });
+  }
+  closeCook();
+  toast(`${batch.name}: ${batch.portions} portion${batch.portions === 1 ? "" : "s"} in the fridge`);
+}
+/* Cooking a recipe takes its fresh food out of the pantry: meat and fish one
+   pack each (or the last of it), veg and dairy one of several, else down to
+   "low", and off the list if it was already low. Cupboard things and spices
+   aren't touched: a recipe rarely finishes the oil. Undo puts them back. */
+let lastTake = null;
+function takeForRecipe(r) {
+  const fresh = ["Meat", "Fish", "Produce", "Dairy & eggs"], seen = new Set(), took = [];
+  r.ing.concat(vegIng(r)).forEach(i => {
+    if (i.s || !i.n) return;
+    const c = canonicalise(i.n); if (!c || !fresh.includes(c.cat || i.cat)) return;
+    const it = inPantry(c.label); if (!it || seen.has(it.id) || areaOf(it) === "freezer") return;
+    seen.add(it.id); took.push(it.id);
+  });
+  if (!took.length) return;
+  const before = JSON.parse(JSON.stringify((pantry.items || []).filter(x => took.includes(x.id)))), tag = "r-" + r.id + "-" + Date.now().toString(36);
+  const words = [];
+  savePantry(doc => {
+    doc.items = (doc.items || []).filter(x => {
+      if (!took.includes(x.id)) return true;
+      const meat = /^(Meat|Fish)$/.test(x.cat), q = qtyOf(x);
+      doc.used = (doc.used || []).concat(Object.assign(useEntry(x, 1, "recipe"), { tag })).slice(-200);
+      if (q > 1) { if (q - 1 > 1) x.qty = q - 1; else delete x.qty; return true; }
+      if (meat || x.level === "low") { doc.gone = (doc.gone || []).concat({ name: x.name, how: "cooked", d: today(), tag }).slice(-60); return false; }
+      x.level = "low"; return true;
+    });
+    return doc;
+  });
+  before.forEach(x => words.push(x.name + (qtyOf(x) > 1 ? " (−1)" : /^(Meat|Fish)$/.test(x.cat) || x.level === "low" ? " (finished)" : " (now low)")));
+  lastTake = { tag, before };
+  toastUndo("Took from the pantry: " + words.join(", "), undoTake);
+}
+function undoTake() {
+  const t = lastTake; if (!t) return; lastTake = null;
+  savePantry(doc => {
+    const ids = new Set(t.before.map(x => x.id));
+    doc.items = (doc.items || []).filter(x => !ids.has(x.id)).concat(t.before);
+    doc.used = (doc.used || []).filter(u => u.tag !== t.tag); doc.gone = (doc.gone || []).filter(g => g.tag !== t.tag);
+    return doc;
+  });
+  toast("Put back in the pantry");
+}
+function toastUndo(text, fn) {
+  let el = document.querySelector(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; document.body.appendChild(el); }
+  el.innerHTML = `<span>${esc(text)}</span> <button type="button" class="toast-undo">Undo</button>`; el.hidden = false;
+  el.querySelector(".toast-undo").onclick = () => { el.hidden = true; fn(); };
+  clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 7000);
+}
+/* Restock: what you get through regularly and are out of, or down to the last
+   of. "Regularly" is 2+ uses (cooked, finished, part of a pack) in 6 weeks;
+   tossed food is waste, not demand, so it never counts. */
+function restockList() {
+  const since = (() => { const d = new Date(); d.setDate(d.getDate() - 42); return iso(d); })();
+  const uses = {};
+  const add = (label, n, d, cat) => { if (!label || d < since) return; const k = label.toLowerCase(); const u = uses[k] || (uses[k] = { label, n: 0, last: d, cat }); u.n += n || 1; if (d > u.last) u.last = d; if (cat) u.cat = cat; };
+  (pantry.used || []).forEach(u => add(u.label, u.n, u.d, u.cat));
+  // older finishes (before uses were kept) still count, once each, if no use was logged that day
+  (pantry.gone || []).filter(g => g.how === "finished" && !(pantry.used || []).some(u => u.d === g.d && u.name === g.name)).forEach(g => add(pantryLabel(g.name).label, 1, g.d, pantryLabel(g.name).cat));
+  const out = [];
+  Object.values(uses).filter(u => u.n >= 2).forEach(u => {
+    const it = inPantry(u.label);
+    const weeks = Math.max(1, Math.min(6, daysAgo(since) / 7)), pace = u.n / weeks;
+    if (!it) out.push(Object.assign({ why: "out", pace }, u));
+    else if (qtyOf(it) === 1 && (it.level === "low" || /^(Meat|Fish)$/.test(it.cat) || pace >= 1)) out.push(Object.assign({ why: it.level === "low" ? "low" : "last", pace }, u));
+  });
+  return out.sort((a, b) => b.pace - a.pace);
+}
+function restockHTML() {
+  const list = restockList(); if (!list.length) return "";
+  const pace = p => p >= 1.5 ? `about ${Math.round(p)} a week` : p >= 0.75 ? "about once a week" : "every week or two";
+  return `<section class="aisle restock"><header><h3>Restock</h3><span class="sub">you use these and you're ${list.some(x => x.why === "out") ? "out or" : ""} low</span></header>` +
+    list.map(x => `<div class="rs-row"><div><b>${esc(x.label)}</b><div class="tags">${x.why === "out" ? "out" : x.why === "low" ? "running low" : "down to the last one"} · ${pace(x.pace)}, last used ${esc(dayLabel(x.last))}</div></div><button class="btn small plain" data-restock="${esc(x.label)}">Bought</button></div>`).join("") + `</section>`;
+}
 const vegIn = r => { const v = V(r); return v && (v.mode === "in" || v.mode === "none"); };
 
 /* ---------- saving ---------- */
@@ -951,6 +1155,7 @@ function markBought(ids) {
 function markCooked(id, on) {
   const d = today();
   const r = byId(id);
+  if (r && on && !st(id).cooked) takeForRecipe(r);
   if (r && on) saveDoc("cook/batches", "batches", doc => { doc.items = (doc.items || []).filter(b => !(b.recipe === id && b.cooked === d)).concat(makeBatch(r)).slice(-60); return doc; });
   if (r && !on) saveDoc("cook/batches", "batches", doc => { doc.items = (doc.items || []).filter(b => !(b.recipe === id && b.cooked === d && !eatenFrom(b))); return doc; });
   savePlan(p => {
@@ -1163,13 +1368,13 @@ function weekView() {
   }
   const inFridge = fridge();
   if (inFridge.length) {
-    h += `<div class="sect"><h2>In the fridge</h2><span class="sub">cooked food keeps 4 days; freeze it before then</span></div><div class="fridge">` + inFridge.map(b => {
+    h += `<div class="sect"><h2>In the fridge</h2><span class="sub">cooked food keeps 4 days; freeze it before then</span><button class="act" data-cook-new="1">Cooked something</button></div><div class="fridge">` + inFridge.map(b => {
       const age = ageOf(b), left = leftIn(b);
       const by = new Date(new Date(b.cooked + "T12:00:00").getTime() + 4 * 864e5);
       const warn = age >= 4 ? `<span class="warn">Past 4 days: freezer or bin</span>` : age >= 3 ? `<span class="warn">Eat or freeze by ${esc(by.toLocaleDateString(undefined, { weekday: "short" }))}</span>` : `<span>Good until ${esc(by.toLocaleDateString(undefined, { weekday: "short" }))}</span>`;
-      return `<div class="fr"><div class="fr-main"><b data-open="${esc(b.recipe)}">${esc(b.name)}</b><div class="fr-meta"><span class="left">${left} of ${b.portions} left</span><span>cooked ${esc(dayLabel(b.cooked))}</span>${warn}</div>
+      return `<div class="fr"><div class="fr-main"><b${b.recipe ? ` data-open="${esc(b.recipe)}"` : ""}>${esc(b.name)}</b><div class="fr-meta"><span class="left">${left} of ${b.portions} left</span><span>cooked ${esc(dayLabel(b.cooked))}</span>${b.per ? `<span>${b.per.kcal} kcal a portion</span>` : ""}${warn}</div>
         <div class="dots">${Array.from({ length: b.portions }, (_, i) => `<i class="${i < left ? "on" : ""}"></i>`).join("")}</div></div>
-        <div class="fr-act"><button class="btn small" data-ate="${b.id}">Ate one</button><button class="btn small plain" data-gone="${b.id}" title="Finished, frozen or binned">Done</button></div></div>`;
+        <div class="fr-act">${b.per ? `<button class="btn small" data-ate="${b.id}">Ate one</button>` : `<button class="btn small" data-plate-batch="${b.id}" title="Plate asks what it is once, then counts the calories">Log in Plate</button>`}<button class="btn small plain" data-gone="${b.id}" title="Finished, frozen or binned">Done</button></div></div>`;
     }).join("") + `</div>`;
   }
   if (chosen.length) {
@@ -1276,8 +1481,11 @@ function recipeView(r0) {
 /* ---------- Shopping ---------- */
 function shopView() {
   const chosen = plan.picked.map(byId).filter(r => r && !st(r.id).bought);
+  const restock = restockHTML();
   if (!chosen.length) {
     const any = plan.picked.length;
+    if (restock) return `<div class="sect"><h2>Shopping</h2><span class="sub">no recipes waiting</span></div><div class="aisles">${restock}</div>
+      <div class="btn-row"><button class="btn plain" data-go="${any ? "week" : "recipes"}">${any ? "Back to this week" : "Choose recipes"}</button></div>`;
     return `<div class="sect"><h2>Shopping</h2></div><div class="card"><div class="empty">${any ? "Everything this week is bought." : "Add recipes to this week and the list builds itself."}</div></div>
       <div class="btn-row"><button class="btn plain" data-go="${any ? "week" : "recipes"}">${any ? "Back to this week" : "Choose recipes"}</button></div>`;
   }
@@ -1292,7 +1500,7 @@ function shopView() {
   // low or past its days is "double-check"; everything else is to buy.
   const status = e => { const it = inPantry(e.label); return !it ? "buy" : (it.level === "low" || staleItem(it)) ? "check" : "have"; };
   const haveList = [];
-  h += `<div class="aisles">`;
+  h += `<div class="aisles">${restock}`;
   list.cats.forEach(c => {
     const rows = c.items.filter(e => status(e) !== "have");
     c.items.filter(e => status(e) === "have").forEach(e => haveList.push(e));
@@ -1326,7 +1534,7 @@ function pantryView() {
   const suggestions = pantrySuggestions();
   const st = recount();
   const stale = all.filter(staleItem).length;
-  let h = `<div class="sect"><h2>Pantry</h2><span class="sub">${all.length} item${all.length === 1 ? "" : "s"}${stale ? `, ${stale} to check` : ""}</span><button class="act" id="scan-toggle">Scan or add</button></div>`;
+  let h = `<div class="sect"><h2>Pantry</h2><span class="sub">${all.length} item${all.length === 1 ? "" : "s"}${stale ? `, ${stale} to check` : ""}</span><button class="act" data-cook-new="1">Cooked something</button><button class="act" id="scan-toggle">Scan or add</button></div>`;
   if (st) {
     const inScope = all.filter(it => inArea(it, st.area)), seen = inScope.filter(it => st.seen.includes(it.id)).length, missing = inScope.length - seen;
     h += `<div class="recount"><div><b>Recounting ${esc(AREAS[st.area][0].toLowerCase())}</b>: ${seen} of ${inScope.length} found${missing ? `, ${missing} still to find` : ""}.</div>
@@ -1353,9 +1561,9 @@ function pantryView() {
       const kept = pfilter === "all" && !(AREAS[where][1] || []).includes(it.cat || "Other") ? ` · ${esc(AREAS[where][0].toLowerCase())}` : "";
       return `<div class="pitem${rc ? (ok ? " ok" : " pending") : ""}"><div class="main"><button class="name" data-pedit="${it.id}" title="Details: name, amount, where it's kept, use-by">${qtyOf(it) > 1 ? `<span class="qty">${qtyOf(it)}×</span>` : ""}${esc(it.name)}</button><div class="tags">${it.size ? `${esc(it.size)} · ` : ""}${it.useBy ? (stale ? `<span class="first">past use-by (${esc(shortDate(it.useBy))})</span>` : `use by ${esc(shortDate(it.useBy))}`) : stale ? `<span class="first">check: ${ageDays(it.added)} days old</span>` : where === "freezer" ? `frozen ${esc(dayLabel(it.added))}` : life ? `bought ${esc(dayLabel(it.added))}` : `since ${esc(dayLabel(it.added))}`}${kept}</div></div>
         <div class="lvl">${["plenty", "low"].map(l => `<button data-level="${it.id}" data-l="${l}" aria-pressed="${(it.level === "low" ? "low" : "plenty") === l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join("")}</div>
-        <div class="pgone"><button data-gone-item="${it.id}" data-how="finished" title="Used it up">Finished</button><button data-gone-item="${it.id}" data-how="tossed" title="Threw it out">Tossed</button></div>${rc ? `<button class="still" data-still="${it.id}" aria-pressed="${ok}">${ok ? "✓ Here" : "Still here"}</button>` : ""}</div>`;
+        <div class="pgone">${/^(Spices|Snacks)$/.test(it.cat || "") ? "" : `<button class="cookit" data-cook-item="${it.id}" title="Cooked it: it goes in the fridge as cooked food">Cooked</button>`}<button data-gone-item="${it.id}" data-how="finished" title="Used it up without cooking it">Finished</button><button data-gone-item="${it.id}" data-how="tossed" title="Threw it out">Tossed</button></div>${rc ? `<button class="still" data-still="${it.id}" aria-pressed="${ok}">${ok ? "✓ Here" : "Still here"}</button>` : ""}</div>`;
     }).join("") + `</section>`).join("") + `</div>`;
-  return h + `<p class="note">Fish keeps about 2 days, meat 3, salad veg 4, other veg a week, dairy 10: past that it says “check”, unless you gave it a use-by date. The freezer keeps. Tap a name for its details: how many, where it's kept, use-by, nutrition. Tell Atticus “we're out of rice” or “binned the spinach” and it updates this.</p>`;
+  return h + `<p class="note">Fish keeps about 2 days, meat 3, salad veg 4, other veg a week, dairy 10: past that it says “check”, unless you gave it a use-by date. The freezer keeps. Tap a name for its details: how many, where it's kept, use-by, nutrition. Cooked something? Tap <b>Cooked</b>: it leaves the pantry and goes in the fridge as cooked food, counted down as you eat it. <b>Finished</b> is used up without cooking; <b>Tossed</b> is thrown out. Tell Atticus “I cooked two of the steaks”, “we're out of rice” or “binned the spinach” and it updates this.</p>`;
 }
 /* Barcode lookup. A barcode holds only a number; the product's name comes
    from what was typed or read the last time that code was scanned
@@ -2443,6 +2651,10 @@ mainEl.addEventListener("click", e => {
   }
   const lv = t.closest("[data-level]"); if (lv) { const id = lv.dataset.level, l = lv.dataset.l; savePantry(doc => { (doc.items || []).forEach(x => { if (x.id === id) x.level = l; }); return doc; }); return; }
   const gi = t.closest("[data-gone-item]"); if (gi) { pantryGone(gi.dataset.goneItem, gi.dataset.how); return; }
+  const ck = t.closest("[data-cook-item]"); if (ck) { openCook(ck.dataset.cookItem); return; }
+  if (t.closest("[data-cook-new]")) { openCook(null); return; }
+  const rs = t.closest("[data-restock]"); if (rs) { addToPantry([rs.dataset.restock]); toast(rs.dataset.restock + " is back in the pantry"); return; }
+  const pl = t.closest("[data-plate-batch]"); if (pl) { location.href = "../atticus-plate/?batch=" + encodeURIComponent(pl.dataset.plateBatch); return; }
   if (t.closest("#clear-cooked")) { clearCooked(); return; }
 });
 mainEl.addEventListener("keydown", e => {

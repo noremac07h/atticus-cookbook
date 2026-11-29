@@ -27,3 +27,12 @@ agree with the macros. Claude (`read-label`) reads a pack only when that
 fails, as `cook/pantry` `settings.labelAI` allows: `ask` (default, a button),
 `auto`, or `never`. The iPhone app follows the same setting.
 
+
+Cooking: a pantry item's **Cooked** button (or "Cooked something") moves raw
+food into the fridge as a cooked batch (`cook/batches`, `plain: true`) with
+per-portion nutrition from a small cooked-food table (`COOKED`, kept in step
+with Atticus's `ToolExecutor+Cooking.swift`). Finished = used up without
+cooking; Tossed = thrown out. Marking a recipe cooked takes its fresh
+ingredients from the pantry (Undo in the toast). Every use is logged in
+`cook/pantry` `used`; Shopping's **Restock** lists what you use 2+ times in
+6 weeks and are out of or down to the last of (tossed food never counts).
