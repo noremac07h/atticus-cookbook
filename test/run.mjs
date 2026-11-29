@@ -82,5 +82,19 @@ t("a use-by date wins over the aisle's usual life; the freezer keeps", () => {
   assert.equal(f.staleItem({ cat: "Freezer", added: old }), false);
 });
 
+const cp = pick(page, ["steadyStep"]);
+t("auto photo: waits for a move, then 0.9 s of stillness", () => {
+  const c = { moved: false, steady: 0, stepAt: Date.now() };
+  for (let i = 0; i < 10; i++) assert.equal(cp.steadyStep(c, 1, 150), false);   // still, but hasn't moved off the last side yet
+  assert.equal(cp.steadyStep(c, 40, 150), false);                                // turning the pack
+  let fired = false; for (let i = 0; i < 6 && !fired; i++) fired = cp.steadyStep(c, 2, 150);
+  assert.ok(fired);
+  const d = { moved: true, steady: 600, stepAt: Date.now() };
+  assert.equal(cp.steadyStep(d, 8, 150), false); assert.equal(d.steady, 0);        // a wobble starts the count again
+  const e = { moved: false, steady: 0, stepAt: Date.now() - 3000 };
+  for (let i = 0; i < 6; i++) cp.steadyStep(e, 2, 150);
+  assert.ok(e.steady >= 900);                                                     // already pointed at it: goes after 2.5 s
+});
+
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);

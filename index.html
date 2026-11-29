@@ -164,6 +164,16 @@
   .scanlog .sl button { border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 2px 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
   .scanlog .sl i { font-size: 12.5px; color: var(--ink-3); }
   .scanmode { margin-bottom: 8px; }
+  .video.flash::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: .7; animation: flash .22s ease-out forwards; }
+  @keyframes flash { to { opacity: 0; } }
+  .cap { position: absolute; inset: auto 0 0 0; padding: 12px; display: flex; flex-direction: column; gap: 8px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.75) 30%); }
+  .cap-top { font-size: 15px; font-weight: 650; }
+  .cap-top b { font-weight: 750; opacity: .75; margin-right: 4px; }
+  .cap-top span { display: block; font-size: 12.5px; font-weight: 500; opacity: .8; }
+  .cap-bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.25); overflow: hidden; }
+  .cap-bar i { display: block; height: 100%; width: 0; background: #fff; transition: width .15s linear; }
+  .cap-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cap-acts button { border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.35); color: #fff; border-radius: 9px; padding: 5px 10px; font-size: 13px; font-weight: 650; }
   .pitem button.name { border: 0; background: none; padding: 0; text-align: left; text-decoration: underline dotted var(--ink-3); text-underline-offset: 3px; }
   .psheet-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
   @media (min-width: 700px) { .psheet-bg { align-items: center; } }
@@ -472,9 +482,9 @@ const Cloud = (function () {
   }
   /* A photo of a packet's label → name, size, use-by and per-100 g values, by
      Claude through the "read-label" function (same sign-in; the key stays there). */
-  async function readLabel(image, day) {
+  async function readLabel(images, day) {   // [{role: barcode|front|nutrition, image}]
     if (!sb || !uid) throw new Error("Sign in to read labels from a photo.");
-    const r = await sb.functions.invoke("read-label", { body: { image, today: day } });
+    const r = await sb.functions.invoke("read-label", { body: { images, today: day } });
     if (r.error) throw new Error("Couldn't read the label just now. Try again.");
     return r.data;
   }
@@ -1170,7 +1180,7 @@ function pantryView() {
       <span class="rc-acts">${Object.entries(AREAS).map(([k, [l]]) => `<button class="btn small plain" data-recount="${k}">Recount ${esc(l.toLowerCase())}</button>`).join("")}</span></div>`;
   }
   h += `
-${scanning ? `<div class="scanbox"><div class="video"><video id="pcam" playsinline muted></video><div class="aim"></div></div>
+${scanning ? `<div class="scanbox"><div class="video"><video id="pcam" playsinline muted></video>${capture ? captureOverlay() : `<div class="aim"></div>`}</div>
       <div><div class="lvl scanmode">${[["add", "Adding"], ["use", "Using up"]].map(([k, l]) => `<button data-scanmode="${k}" aria-pressed="${scanMode === k}">${l}</button>`).join("")}</div><div class="scanlog">${scanLogHTML()}</div></div></div>` : ""}
     <div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg>
       <input id="pantry-add" list="pantry-sugg" placeholder="Add items: type a few, separated by commas, then Enter" autocomplete="off"><datalist id="pantry-sugg">${suggestions.map(x => `<option value="${esc(x)}">`).join("")}</datalist></div>`;
@@ -1296,6 +1306,8 @@ function itemForCode(code, items) {
 function scanLogHTML() {
   return `<b>${scanMode === "use" ? "Using up: each scan marks it finished." : "Scanning: each barcode goes straight in."}</b>` + (scanned.length
     ? scanned.slice(-6).reverse().map((x, i) => { const n = scanned.length - 1 - i;
+        if (x.pending) return `<div class="sl"><span>${esc(x.text)}</span><i>reading…</i></div>`;
+        if (x.failed) return `<div class="sl"><span>${esc(x.text)}</span><button data-scanname="${n}">Name it</button></div>`;
         return `<div class="sl"><span>${esc(x.text)}</span>${x.undone ? `<i>undone</i>` : `${x.id ? `<button data-scandetail="${n}">Details</button>` : ""}<button data-scanundo="${n}">Undo</button>`}</div>`; }).join("")
     : `<div class="note" style="margin:6px 0 0">Hold a barcode in the box.</div>`);
 }
@@ -1318,7 +1330,7 @@ function undoScan(n) {
 }
 let lastCode = "", lastAt = 0;
 async function onScan(text) {
-  if (psheet) return;
+  if (psheet || capture) return;
   const now = Date.now();
   if (text === lastCode && now - lastAt < 4000) return;   // the same item still in view
   lastCode = text; lastAt = now;
@@ -1329,7 +1341,7 @@ async function onScan(text) {
     logScan({ text: "Used up: " + it.name, used: snap }); return;
   }
   const hit = await lookupBarcode(text);
-  if (psheet) return;
+  if (psheet || capture) return;
   if (hit.name) {
     beep();
     if (!hit.known) rememberCode(hit.key, hit);
@@ -1340,7 +1352,88 @@ async function onScan(text) {
     return;
   }
   beep(false);
+  if (Cloud.online && !hit.offline && !capture) { startCapture(hit); return; }
   openPSheet({ mode: "new", code: hit.code, key: hit.key, store: hit.store, offline: hit.offline, name: "", cat: hit.store ? "Meat" : "", size: hit.size || "", useBy: hit.useBy || "", nut: null });
+}
+/* Photo capture for an unknown barcode, so nothing needs typing: the frame
+   that read the barcode is the first photo (on shop-packed meat that label
+   has the weight and use-by), then the front with the name, then the
+   nutrition panel. Each later photo takes itself once the phone has moved to
+   the new side and then held still. The photos are read in the background
+   (read-label) while scanning carries on; the item goes in when they're read. */
+let capture = null;
+const CAP_STEPS = { front: ["2 of 3", "Now the front, with its name", "Skip"], nutrition: ["3 of 3", "Now the nutrition panel", "No panel"] };
+function snapFrame() {
+  const v = document.getElementById("pcam"); if (!v || !v.videoWidth) return null;
+  const k = Math.min(1, 1024 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");   // ~1,000 tokens a photo
+  c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+  c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  const box = document.querySelector(".video"); if (box) { box.classList.add("flash"); setTimeout(() => box.classList.remove("flash"), 220); }
+  return c.toDataURL("image/jpeg", .75).split(",")[1];
+}
+// how much the picture changed since the last look (0-255 per pixel)
+const sampler = document.createElement("canvas"); sampler.width = 48; sampler.height = 36;
+function frameChange(prev) {
+  const v = document.getElementById("pcam"); if (!v || !v.videoWidth) return { diff: 999, px: prev };
+  const g = sampler.getContext("2d", { willReadFrequently: true }); g.drawImage(v, 0, 0, 48, 36);
+  const d = g.getImageData(0, 0, 48, 36).data, px = new Uint8Array(48 * 36);
+  let sum = 0;
+  for (let i = 0; i < px.length; i++) { px[i] = (d[i * 4] * 3 + d[i * 4 + 1] * 6 + d[i * 4 + 2]) / 10; if (prev) sum += Math.abs(px[i] - prev[i]); }
+  return { diff: prev ? sum / px.length : 999, px };
+}
+// moved (a big change) then still (little change) for 0.9 s; 2.5 s counts as moved, in case it's already there
+function steadyStep(c, diff, dt) {
+  if (diff > 14) { c.moved = true; c.steady = 0; return false; }
+  if (!c.moved && Date.now() - c.stepAt > 2500) c.moved = true;
+  c.steady = c.moved && diff < 4 ? c.steady + dt : 0;
+  return c.steady >= 900;
+}
+function startCapture(hit) {
+  const first = snapFrame();
+  capture = { hit, shots: first ? [{ role: "barcode", image: first }] : [], step: "front", moved: false, steady: 0, stepAt: Date.now(), px: null };
+  render();
+  capture.timer = setInterval(() => {
+    if (!capture) return;
+    const r = frameChange(capture.px); capture.px = r.px;
+    if (steadyStep(capture, r.diff, 150)) { takeShot(); return; }
+    const bar = document.getElementById("cap-prog"); if (bar) bar.style.width = Math.min(100, capture.steady / 9) + "%";
+  }, 150);
+}
+function takeShot(skip) {
+  const c = capture; if (!c) return;
+  if (!skip) { const img = snapFrame(); if (img) { c.shots.push({ role: c.step, image: img }); beep(); } }
+  if (c.step === "front") { Object.assign(c, { step: "nutrition", moved: false, steady: 0, stepAt: Date.now() }); render(); return; }
+  endCapture(); readShots(c);
+}
+function endCapture() { if (capture) clearInterval(capture.timer); capture = null; lastAt = Date.now(); render(); }
+function captureOverlay() {
+  const [n, say, skip] = CAP_STEPS[capture.step];
+  return `<div class="cap"><div class="cap-top"><b>${n}</b> ${esc(say)}<span>Hold it in view; it takes the photo when you're still.</span></div>
+    <div class="cap-bar"><i id="cap-prog"></i></div>
+    <div class="cap-acts"><button data-capnow="1">Take it now</button><button data-capskip="1">${skip}</button><button data-captype="1">Type it instead</button></div></div>`;
+}
+async function readShots(c) {
+  const hit = c.hit, entry = { text: "Reading photos…", pending: true };
+  logScan(entry);
+  try {
+    const r = await Cloud.readLabel(c.shots, today());
+    if (!r || !r.found || !String(r.name || "").trim()) throw new Error("no name");
+    const name = r.name.trim(), p = r.per100 || {};
+    let nut = null;
+    if (p.kcal != null) { nut = { kcal: Math.round(p.kcal), src: "label photo", match: [r.brand, r.name].filter(Boolean).join(" ") };
+      ["p", "c", "f", "fib", "sug", "sat"].forEach(k => { if (p[k] != null) nut[k] = Math.round(p[k] * 10) / 10; });
+      if (r.serving_g > 0) nut.serving_g = r.serving_g; if (hit.code) nut.code = hit.code; }
+    const size = hit.size || String(r.size || "").trim() || null, useBy = hit.useBy || (/^\d{4}-\d{2}-\d{2}$/.test(r.useBy || "") ? r.useBy : null);
+    const cat = PCATS.includes(r.aisle) ? r.aisle : null;
+    if (hit.key) rememberCode(hit.key, { name, nut, size, cat });
+    const extra = { barcode: hit.code }; if (nut) extra.nut = nut; if (size) extra.size = size; if (useBy) extra.useBy = useBy; if (cat) extra.forceCat = cat;
+    Object.assign(entry, addScanned(name, extra), { pending: false });
+    beep();
+  } catch (e) {
+    Object.assign(entry, { pending: false, failed: true, hit, text: "Couldn't read the photos" });
+    beep(false);
+  }
+  refreshScanLog();
 }
 function startPantryScan() {
   const begin = () => {
@@ -1426,11 +1519,12 @@ function shrinkPhoto(file) {
 async function readLabelPhoto(file) {
   const s = psheet; s.busy = true; s.err = ""; renderPSheet();
   try {
-    const r = await Cloud.readLabel(await shrinkPhoto(file), today());
+    const r = await Cloud.readLabel([{ role: "nutrition", image: await shrinkPhoto(file) }], today());
     if (psheet !== s) return;
     if (!r || !r.found) throw new Error("No label found in that photo. Try the nutrition panel, close up.");
     if (!s.name && r.name) s.name = r.name;
     if (!s.size && r.size) s.size = r.size;
+    if (!s.cat && PCATS.includes(r.aisle)) s.cat = r.aisle;
     if (!s.useBy && /^\d{4}-\d{2}-\d{2}$/.test(r.useBy || "")) s.useBy = r.useBy;
     const p = r.per100 || {};
     if (p.kcal != null) { s.nut = { kcal: Math.round(p.kcal), src: "label photo", match: [r.brand, r.name].filter(Boolean).join(" ") || s.name };
@@ -1441,7 +1535,7 @@ async function readLabelPhoto(file) {
   if (psheet === s) { s.busy = false; renderPSheet(); }
 }
 function editItem(it) { openPSheet({ mode: "edit", id: it.id, name: it.name, cat: it.cat || "", size: it.size || "", useBy: it.useBy || "", nut: it.nut || null }); }
-function stopPantryScan() { scanning = false; if (scanReader) { try { scanReader.reset(); } catch (e) {} scanReader = null; } }
+function stopPantryScan() { if (capture) { clearInterval(capture.timer); capture = null; } scanning = false; if (scanReader) { try { scanReader.reset(); } catch (e) {} scanReader = null; } }
 
 /* ---------- Cook day ---------- */
 function cookView() {
@@ -1800,6 +1894,10 @@ mainEl.addEventListener("click", e => {
   if (t.closest("#scan-toggle")) { if (scanning) { stopPantryScan(); render(); } else {
     try { beeper = beeper || new (window.AudioContext || window.webkitAudioContext)(); beeper.resume(); } catch (e) {}   // sound needs a tap to start on iPhone
     scanned = []; scanning = true; render(); startPantryScan(); } return; }
+  if (t.closest("[data-capnow]")) { takeShot(); return; }
+  if (t.closest("[data-capskip]")) { takeShot(true); return; }
+  if (t.closest("[data-captype]")) { const h = capture.hit; endCapture(); openPSheet({ mode: "new", code: h.code, key: h.key, store: h.store, name: "", cat: h.store ? "Meat" : "", size: h.size || "", useBy: h.useBy || "", nut: null }); return; }
+  const sn = t.closest("[data-scanname]"); if (sn) { const x = scanned[+sn.dataset.scanname], h = x && x.hit; if (h) { x.undone = true; x.failed = false; x.text = "Named by hand below"; openPSheet({ mode: "new", code: h.code, key: h.key, store: h.store, name: "", cat: h.store ? "Meat" : "", size: h.size || "", useBy: h.useBy || "", nut: null }); refreshScanLog(); } return; }
   const sm = t.closest("[data-scanmode]"); if (sm) { scanMode = sm.dataset.scanmode; render(); return; }
   const su = t.closest("[data-scanundo]"); if (su) { undoScan(+su.dataset.scanundo); return; }
   const sd = t.closest("[data-scandetail]"); if (sd) { const x = scanned[+sd.dataset.scandetail], it = x && (pantry.items || []).find(i => i.id === x.id); if (it) editItem(it); return; }
