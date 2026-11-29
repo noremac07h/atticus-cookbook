@@ -38,5 +38,24 @@ t("two rings at most at any moment", () => {
   for (let m = 0; m < 300; m += 5) assert.ok(jobs.filter(j => j.start <= m && m < j.end).reduce((s, j) => s + (j.n.ring || 0), 0) <= 2, "at " + m);
 });
 
+const b = pick(page, ["barcodeKey", "offName", "offNut"]);
+t("shop-packed meat: same product, different weight, same key", () => {
+  const a = b.barcodeKey("2123456004991"), c = b.barcodeKey("2123456012347");
+  assert.equal(a.key, "2123456"); assert.ok(a.store); assert.equal(a.key, c.key);
+  assert.equal(b.barcodeKey("5000159407236").key, "5000159407236");
+  assert.equal(b.barcodeKey("012345678905").key, "0012345678905");
+});
+t("product name falls back past an empty product_name", () => {
+  assert.equal(b.offName({ product_name: "", product_name_en: "Chicken Thighs" }), "Chicken Thighs");
+  assert.equal(b.offName({ generic_name: "Greek yoghurt" }), "Greek yoghurt");
+  assert.equal(b.offName({ brands: "Tesco", categories_tags: ["en:meats", "en:chicken-breasts"] }), "Tesco chicken breasts");
+  assert.equal(b.offName({}), null);
+});
+t("nutrition comes in the pantry's nut shape", () => {
+  const n = b.offNut({ product_name: "Oats", nutriments: { "energy-kcal_100g": 375.4, proteins_100g: 12.04, fat_100g: 8 }, serving_quantity: "40" }, "123");
+  assert.equal(n.kcal, 375); assert.equal(n.p, 12); assert.equal(n.f, 8); assert.equal(n.serving_g, 40); assert.equal(n.match, "Oats");
+  assert.equal(b.offNut({ nutriments: {} }, "1"), null);
+});
+
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);
