@@ -52,3 +52,16 @@ cooking; Tossed = thrown out. Marking a recipe cooked takes its fresh
 ingredients from the pantry (Undo in the toast). Every use is logged in
 `cook/pantry` `used`; Shopping's **Restock** lists what you use 2+ times in
 6 weeks and are out of or down to the last of (tossed food never counts).
+
+Names: an item is the product on the pack. Open Food Facts names keep the
+brand and full name; UPCitemdb titles keep everything but bracketed notes.
+An item is the same as another only by barcode or by exact full name; only
+a plain typed or shopping-list name ("sugar") finds an item by its recipe
+label, so brown sugar is never granulated sugar and cornflakes never
+sweetcorn. Once (`settings.realNames`), every product barcode already
+scanned is looked up again and the item renamed to its real name.
+
+Pantry page: search your items, Scan or add beside it (typing items is in
+the scanner), and "Not sure it's right?" opens the recount options. The
+"packs the phone can't read" setting is in the scanner.
+

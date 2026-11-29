@@ -57,6 +57,23 @@ t("nutrition comes in the pantry's nut shape", () => {
   assert.equal(b.offNut({ nutriments: {} }, "1"), null);
 });
 
+t("products keep their own identity: barcode, else full name, never a shared short label", () => {
+  const f = pick(page, ["CANON", "canonicalise", "pantryLabel", "barcodeKey", "findPantryItem"]);
+  const items = [{ id: "s", name: "Tesco Sweetcorn In Water 3 Pack", label: "Sweetcorn", barcode: "5000000000011" },
+                 { id: "g", name: "Tesco Granulated Sugar 1Kg", label: "Sugar", barcode: "5000000000028" }];
+  assert.equal(f.findPantryItem(items, "Kellogg's Corn Flakes", "5000000000035"), undefined);
+  assert.equal(f.findPantryItem(items, "Tesco Light Brown Soft Sugar", "5000000000042"), undefined);
+  assert.equal(f.findPantryItem(items, "anything", "5000000000028").id, "g");          // same barcode: same item
+  assert.equal(f.findPantryItem(items, "tesco granulated sugar 1kg").id, "g");          // same full name
+  assert.equal(f.findPantryItem(items, "sugar").id, "g");                                // a plain typed name finds its label
+  assert.equal(f.findPantryItem(items, "Caster sugar"), undefined);
+  assert.equal(f.pantryLabel("Kellogg's Corn Flakes").label, "Cornflakes");
+  assert.equal(f.pantryLabel("Tesco Light Brown Soft Sugar").label, "Brown sugar");
+});
+t("the name on the pack, brand and all", () => {
+  assert.equal(b.offName({ product_name: "Corn Flakes", brands: "Kellogg's" }), "Kellogg's Corn Flakes");
+  assert.equal(b.offName({ product_name: "Tesco Granulated Sugar", brands: "Tesco" }), "Tesco Granulated Sugar");
+});
 const g = pick(page, ["parseGS1", "offCat", "sizeOfGrams"]);
 t("GS1 DataMatrix on a meat pack: product, use-by and weight", () => {
   const r = g.parseGS1("]d2" + "0105012345678900" + "17261205" + "3103000450");
@@ -128,7 +145,7 @@ t("the recount review offers the new scan a missing item probably is", () => {
   assert.deepEqual([...sc.scannedMatches(items[0], items, { area: "fridge", seen: [] })], []);   // nothing new scanned: nothing offered
 });
 
-const rd = pick(page, ["NOT_TITLE", "pickTitle", "sizeIn", "NUT_ROWS", "parseNutrition", "nutritionOk", "shortTitle", "upcCat", "NUT_KEYS", "panelFrom", "linesFromWords", "roundNut", "SND_RATE", "synthSound", "wavBytes", "boxMoved", "qtyOf", "cardStatus"]);
+const rd = pick(page, ["NOT_TITLE", "pickTitle", "sizeIn", "NUT_ROWS", "parseNutrition", "nutritionOk", "cleanTitle", "upcCat", "NUT_KEYS", "panelFrom", "linesFromWords", "roundNut", "SND_RATE", "synthSound", "wavBytes", "boxMoved", "qtyOf", "cardStatus"]);
 // words as the reader gives them: text and a box
 const word = (text, x0, y0, w = 60, h = 20) => ({ text, bbox: { x0, y0, x1: x0 + w, y1: y0 + h } });
 const panelWords = [word("Nutrition", 40, 10), word("Per", 300, 10, 30), word("100g", 340, 10, 40),
@@ -202,8 +219,9 @@ t("the title is the biggest print on the front, two lines if the type matches", 
   assert.equal(rd.pickTitle([{ text: "Nutrition per 100g", h: 50, y: 0, conf: 90 }]), null);
   assert.equal(rd.sizeIn("Tesco Chicken 500g pack"), "500 g");
 });
-t("UPCitemdb titles are cut to a short name and given an aisle", () => {
-  assert.equal(rd.shortTitle("LIFEWTR Premium Purified Bottled Water pH Balanced with Electrolytes For Taste 1 Liter Bottle (Packaging May Vary)"), "LIFEWTR Premium Purified Bottled Water pH Balanced");
+t("UPCitemdb titles keep the whole product name, and get an aisle", () => {
+  assert.equal(rd.cleanTitle("LIFEWTR Premium Purified Bottled Water pH Balanced with Electrolytes For Taste 1 Liter Bottle (Packaging May Vary)"), "LIFEWTR Premium Purified Bottled Water pH Balanced with Electrolytes For Taste 1 Liter Bottle");
+  assert.equal(rd.cleanTitle("Corn Flakes Cereal", "Kellogg's"), "Kellogg's Corn Flakes Cereal");
   assert.equal(rd.upcCat("Food, Beverages & Tobacco > Food Items > Dairy Products > Cheese"), "Dairy & eggs");
   assert.equal(rd.upcCat("Food > Frozen Vegetables"), "Freezer");
 });
