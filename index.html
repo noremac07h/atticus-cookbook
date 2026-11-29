@@ -159,7 +159,28 @@
   .video video { width: 100%; height: 100%; object-fit: cover; }
   .video .aim { position: absolute; left: 12%; right: 12%; top: 36%; bottom: 36%; border: 2px solid rgba(255,255,255,.85); border-radius: 12px; }
   .scanlog { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
-  .scanlog div { padding: 4px 0; border-top: 1px solid var(--line-2); }
+  .scanlog .sl { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line-2); }
+  .scanlog .sl span { flex: 1; min-width: 0; }
+  .scanlog .sl button { border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 2px 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .scanlog .sl i { font-size: 12.5px; color: var(--ink-3); }
+  .scanmode { margin-bottom: 8px; }
+  .pitem button.name { border: 0; background: none; padding: 0; text-align: left; text-decoration: underline dotted var(--ink-3); text-underline-offset: 3px; }
+  .psheet-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+  @media (min-width: 700px) { .psheet-bg { align-items: center; } }
+  .psheet { width: 100%; max-width: 460px; max-height: calc(100dvh - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
+  .psheet h2 { margin: 0; font: 750 22px/1.15 var(--display); }
+  .ps-why { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .ps-f { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 650; color: var(--ink-2); flex: 1 1 0; min-width: 0; }
+  .ps-f input { border: 1px solid var(--line); background: var(--raised); border-radius: 10px; padding: 10px 11px; font-size: 16px; font-weight: 500; color: var(--ink); min-width: 0; }
+  .ps-row { display: flex; gap: 10px; }
+  .ps-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ps-cats button { border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 5px 11px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+  .ps-cats button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+  .ps-nut { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-2); background: var(--fill); border-radius: 12px; padding: 9px 11px; }
+  .ps-photo { cursor: pointer; }
+  .ps-photo.busy { opacity: .6; pointer-events: none; }
+  .ps-err { margin: 0; font-size: 13.5px; color: var(--warn); font-weight: 600; }
+  .ps-off { margin: 0; font-size: 13px; color: var(--ink-2); }
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70; background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; }
   .groupby { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--ink-2); font-weight: 600; }
   .jump { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px 4px; }
@@ -449,7 +470,15 @@ const Cloud = (function () {
         if (path && (path.startsWith("cook/") || path.startsWith("food/"))) cb(path, p.eventType === "DELETE" ? null : p.new.data);
       }).subscribe();
   }
-  return { connect, read, change, watch, get online() { return !!uid; } };
+  /* A photo of a packet's label → name, size, use-by and per-100 g values, by
+     Claude through the "read-label" function (same sign-in; the key stays there). */
+  async function readLabel(image, day) {
+    if (!sb || !uid) throw new Error("Sign in to read labels from a photo.");
+    const r = await sb.functions.invoke("read-label", { body: { image, today: day } });
+    if (r.error) throw new Error("Couldn't read the label just now. Try again.");
+    return r.data;
+  }
+  return { connect, read, change, watch, readLabel, get online() { return !!uid; } };
 })();
 
 const local = {
@@ -472,7 +501,8 @@ const LIFE = { "Fish": 2, "Meat": 3, "Produce": 7, "Dairy & eggs": 10 };
 function pantryLabel(name) { const c = canonicalise(name); return c ? c : { label: name.charAt(0).toUpperCase() + name.slice(1), cat: null }; }
 function lifeOf(item) { if (SHORT_LIFE.includes(item.label)) return 4; return LIFE[item.cat] || null; }
 const ageDays = d => Math.round((new Date(today() + "T12:00:00") - new Date(d + "T12:00:00")) / 864e5);
-const staleItem = it => { const l = lifeOf(it); return l != null && ageDays(it.added) > l; };
+const staleItem = it => { if (it.useBy) return it.useBy < today(); if (it.cat === "Freezer") return false; const l = lifeOf(it); return l != null && ageDays(it.added) > l; };
+const shortDate = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
 function inPantry(label, exact) {
   const l = label.toLowerCase();
   // a whole-word match ("Chicken thighs" ↔ "chicken thighs, boneless"), never "garlic" ↔ "garlic powder"
@@ -511,23 +541,33 @@ function finishRecount(removeMissing) {
     return doc;
   });
 }
+// the item a name or barcode refers to: same barcode product, same label, or same name
+function findPantryItem(items, name, barcode) {
+  const n = String(name).trim(), c = pantryLabel(n), key = barcode ? barcodeKey(barcode).key : null;
+  return items.find(it => (key && it.barcode && barcodeKey(it.barcode).key === key) || it.label.toLowerCase() === c.label.toLowerCase() || it.name.toLowerCase() === n.toLowerCase());
+}
 function addToPantry(names, extra = {}) {
   const d = today();
+  const { forceCat, ...rest } = extra;
   savePantry(doc => {
     names.forEach(raw => {
       const name = String(raw).trim(); if (!name) return;
       const c = pantryLabel(name);
-      const ex = (doc.items || []).find(it => (extra.barcode && it.barcode === extra.barcode) || it.label.toLowerCase() === c.label.toLowerCase() || it.name.toLowerCase() === name.toLowerCase());
+      const ex = findPantryItem(doc.items || [], name, rest.barcode);
       let id;
       if (ex) {
-        // in a recount, confirming keeps its level and date; otherwise it's a fresh buy
-        if (!doc.stocktake) Object.assign(ex, { level: "plenty", added: d });
-        if (extra.barcode) ex.barcode = extra.barcode;
-        if (extra.nut && !ex.nut) ex.nut = extra.nut;
+        // in a recount, confirming keeps its level and date; otherwise it's a fresh buy (a new pack: its own use-by)
+        if (!doc.stocktake) { Object.assign(ex, { level: "plenty", added: d }); if (rest.useBy) ex.useBy = rest.useBy; else delete ex.useBy; }
+        else if (rest.useBy) ex.useBy = rest.useBy;
+        if (rest.barcode) ex.barcode = rest.barcode;
+        if (rest.nut && !ex.nut) ex.nut = rest.nut;
+        if (rest.size) ex.size = rest.size;
+        if (forceCat) ex.cat = forceCat;
         id = ex.id;
       } else {
         id = "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-        (doc.items = doc.items || []).push(Object.assign({ id, name: name.charAt(0).toUpperCase() + name.slice(1), label: c.label, cat: c.cat || extra.cat || (TREAT.test(name) ? "Snacks" : "Other"), level: "plenty", added: d }, extra));
+        (doc.items = doc.items || []).push(Object.assign({ id, name: name.charAt(0).toUpperCase() + name.slice(1), label: c.label, level: "plenty", added: d }, rest,
+          { cat: forceCat || c.cat || rest.cat || (TREAT.test(name) ? "Snacks" : "Other") }));
       }
       if (doc.stocktake && !doc.stocktake.seen.includes(id)) doc.stocktake.seen.push(id);
     });
@@ -1115,9 +1155,10 @@ function shopView() {
 let toastT; function toast(t) { let el = document.querySelector(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; document.body.appendChild(el); } el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2400); }
 /* ---------- Pantry ---------- */
 let scanReader = null, scanning = false, scanned = [];
+const pantrySuggestions = () => [...new Set(CANON.filter(c => c[1]).map(c => c[1]).concat(R.flatMap(r => r.ing.filter(i => i.n).map(i => pantryLabel(i.n).label))))].sort();
 function pantryView() {
   const items = pantry.items || [];
-  const suggestions = [...new Set(CANON.filter(c => c[1]).map(c => c[1]).concat(R.flatMap(r => r.ing.filter(i => i.n).map(i => pantryLabel(i.n).label))))].sort();
+  const suggestions = pantrySuggestions();
   const st = recount();
   let h = `<div class="sect"><h2>Pantry</h2><span class="sub">${items.length} item${items.length === 1 ? "" : "s"}${items.filter(staleItem).length ? `, ${items.filter(staleItem).length} to check` : ""}</span><button class="act" id="scan-toggle">${scanning ? "Stop scanning" : "Scan items"}</button></div>`;
   if (st) {
@@ -1130,7 +1171,7 @@ function pantryView() {
   }
   h += `
 ${scanning ? `<div class="scanbox"><div class="video"><video id="pcam" playsinline muted></video><div class="aim"></div></div>
-      <div class="scanlog"><b>Scanning: each barcode goes straight in.</b>${scanned.length ? scanned.slice(-6).reverse().map(x => `<div>${esc(x)}</div>`).join("") : `<div class="note" style="margin:6px 0 0">Hold a barcode in the box.</div>`}</div></div>` : ""}
+      <div><div class="lvl scanmode">${[["add", "Adding"], ["use", "Using up"]].map(([k, l]) => `<button data-scanmode="${k}" aria-pressed="${scanMode === k}">${l}</button>`).join("")}</div><div class="scanlog">${scanLogHTML()}</div></div></div>` : ""}
     <div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg>
       <input id="pantry-add" list="pantry-sugg" placeholder="Add items: type a few, separated by commas, then Enter" autocomplete="off"><datalist id="pantry-sugg">${suggestions.map(x => `<option value="${esc(x)}">`).join("")}</datalist></div>`;
   if (!items.length) return h + `<div class="card" style="margin-top:14px"><div class="empty">Nothing in the pantry yet. Scan your cupboards, type what you have, or tell Atticus. When you tap “I bought these” on the shopping list, those go in too.</div></div>`;
@@ -1141,23 +1182,50 @@ ${scanning ? `<div class="scanbox"><div class="video"><video id="pcam" playsinli
     groups[c].sort((a, b) => a.name.localeCompare(b.name)).map(it => {
       const stale = staleItem(it), life = lifeOf(it);
       const rc = st && inArea(it, st.area), ok = rc && st.seen.includes(it.id);
-      return `<div class="pitem${rc ? (ok ? " ok" : " pending") : ""}">${rc ? `<button class="still" data-still="${it.id}" aria-pressed="${ok}">${ok ? "✓ Here" : "Still here"}</button>` : ""}<div class="main"><div class="name">${esc(it.name)}</div><div class="tags">${stale ? `<span class="first">check: ${ageDays(it.added)} days old</span>` : life ? `bought ${esc(dayLabel(it.added))}` : `since ${esc(dayLabel(it.added))}`}</div></div>
+      return `<div class="pitem${rc ? (ok ? " ok" : " pending") : ""}">${rc ? `<button class="still" data-still="${it.id}" aria-pressed="${ok}">${ok ? "✓ Here" : "Still here"}</button>` : ""}<div class="main"><button class="name" data-pedit="${it.id}" title="Change name, aisle, size or use-by">${esc(it.name)}</button><div class="tags">${it.size ? `${esc(it.size)} · ` : ""}${it.useBy ? (stale ? `<span class="first">past use-by (${esc(shortDate(it.useBy))})</span>` : `use by ${esc(shortDate(it.useBy))}`) : stale ? `<span class="first">check: ${ageDays(it.added)} days old</span>` : it.cat === "Freezer" ? `frozen ${esc(dayLabel(it.added))}` : life ? `bought ${esc(dayLabel(it.added))}` : `since ${esc(dayLabel(it.added))}`}</div></div>
         <div class="lvl">${["plenty", "low"].map(l => `<button data-level="${it.id}" data-l="${l}" aria-pressed="${(it.level === "low" ? "low" : "plenty") === l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join("")}</div>
         <div class="pgone"><button data-gone-item="${it.id}" data-how="finished" title="Used it up">Finished</button><button data-gone-item="${it.id}" data-how="tossed" title="Threw it out">Tossed</button></div></div>`;
     }).join("") + `</section>`).join("") + `</div>`;
-  return h + `<p class="note">Fish keeps about 2 days, meat 3, salad veg 4, other veg a week, dairy 10: past that it says “check”. Tell Atticus “we're out of rice” or “binned the spinach” and it updates this.</p>`;
+  return h + `<p class="note">Fish keeps about 2 days, meat 3, salad veg 4, other veg a week, dairy 10: past that it says “check”, unless you gave it a use-by date. The freezer keeps. Tap a name to change its aisle, size or use-by. Tell Atticus “we're out of rice” or “binned the spinach” and it updates this.</p>`;
 }
 /* Barcode lookup. A barcode holds only a number; the product's name comes
-   from Open Food Facts, or from what was typed the last time that code was
-   scanned (pantry.codes, so a finished item is still known next time).
+   from what was typed or read the last time that code was scanned
+   (pantry.codes, kept after the item is finished), else Open Food Facts.
    In-store codes (EAN-13 starting with 2: butcher, deli, loose veg) carry the
    price or weight in the last digits and are in no database, so they are
-   remembered by their first 7 digits, which name the product. */
+   remembered by their first 7 digits, which name the product. GS1 codes
+   (the square DataMatrix or long DataBar on some meat and fish packs) can also
+   carry the use-by date and net weight; those are read when present. */
 function barcodeKey(code) {
   const c = String(code).replace(/\D/g, "");
   if (c.length === 13 && c[0] === "2") return { key: c.slice(0, 7), store: true };
   if (c.length === 12) return { key: "0" + c, store: false };   // UPC-A as EAN-13, as Open Food Facts keeps it
   return { key: c, store: false };
+}
+function parseGS1(raw) {
+  let s = String(raw || "").trim();
+  if (/^\d{8,14}$/.test(s)) return null;                         // a plain EAN/UPC
+  if (/^\(\d{2,4}\)/.test(s)) s = s.replace(/\((\d{2,4})\)/g, "\x1d$1");
+  s = s.replace(/^\][A-Za-z]\d/, "").replace(/^\x1d+/, "");
+  const FIXED = { "00": 18, "01": 14, "02": 14, "11": 6, "12": 6, "13": 6, "15": 6, "16": 6, "17": 6, "20": 2 };
+  const VAR2 = ["10", "21", "22", "30", "37"];
+  const out = {}; let i = 0;
+  while (i < s.length) {
+    if (s[i] === "\x1d") { i++; continue; }
+    const a2 = s.slice(i, i + 2), a4 = s.slice(i, i + 4);
+    let ai, val;
+    if (FIXED[a2]) { ai = a2; val = s.slice(i + 2, i + 2 + FIXED[a2]); i += 2 + FIXED[a2]; }
+    else if (/^3[1-6]\d\d$/.test(a4)) { ai = a4; val = s.slice(i + 4, i + 10); i += 10; }
+    else if (VAR2.includes(a2) || /^39[23]\d$/.test(a4)) { ai = VAR2.includes(a2) ? a2 : a4; const end = s.indexOf("\x1d", i); val = s.slice(i + ai.length, end < 0 ? s.length : end); i = end < 0 ? s.length : end; }
+    else break;
+    out[ai] = val;
+  }
+  if (!out["01"] && !out["02"]) return null;
+  const date = v => { if (!/^\d{6}$/.test(v || "")) return null; let [y, m, d] = [2000 + +v.slice(0, 2), +v.slice(2, 4), +v.slice(4, 6)];
+    if (d === 0) d = new Date(y, m, 0).getDate(); return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`; };
+  const g = out["01"] || out["02"], kg = Object.keys(out).find(k => /^310\d$/.test(k));
+  return { gtin: g[0] === "0" ? g.slice(1) : g, useBy: date(out["17"]) || date(out["15"]) || date(out["16"]),
+           weightG: kg ? Math.round(+out[kg] / Math.pow(10, +kg[3]) * 1000) : null };
 }
 function offName(p) {
   if (!p) return null;
@@ -1175,54 +1243,204 @@ function offNut(p, code) {
   const g = Number(p.serving_quantity); if (g > 0) o.serving_g = g;
   return o;
 }
-const OFF_FIELDS = "product_name,product_name_en,abbreviated_product_name,generic_name,generic_name_en,brands,categories_tags,nutriments,serving_quantity";
-async function lookupBarcode(code) {
+// the aisle a product most likely belongs in, from its Open Food Facts categories
+function offCat(tags) {
+  const t = (tags || []).join(" ");
+  if (/en:frozen/.test(t)) return "Freezer";
+  if (/en:(meats|poultry|beef|pork|chicken|sausages|bacon|hams)/.test(t)) return "Meat";
+  if (/en:(fishes|seafood|fish)/.test(t)) return "Fish";
+  if (/en:(dairies|cheeses|yogurts|milks|eggs|butters)/.test(t)) return "Dairy & eggs";
+  if (/en:(fresh-vegetables|fresh-fruits|fresh-herbs|salads)/.test(t)) return "Produce";
+  if (/en:(snacks|sweet-snacks|chocolates|biscuits|crisps|confectioneries)/.test(t)) return "Snacks";
+  if (/en:(spices|condiments|herbs)/.test(t)) return "Spices";
+  return t ? "Pantry" : null;
+}
+const sizeOfGrams = g => g >= 1000 ? `${Math.round(g / 100) / 10} kg` : `${g} g`;
+const OFF_FIELDS = "product_name,product_name_en,abbreviated_product_name,generic_name,generic_name_en,brands,categories_tags,nutriments,serving_quantity,quantity";
+async function lookupBarcode(text) {
+  const gs1 = parseGS1(text), code = gs1 ? gs1.gtin : String(text).replace(/\D/g, "");
   const { key, store } = barcodeKey(code);
+  const extra = { code, useBy: gs1 && gs1.useBy, size: gs1 && gs1.weightG ? sizeOfGrams(gs1.weightG) : null };
   const known = (pantry.codes || {})[key];
-  if (known) return Object.assign({ key }, known);
-  if (store) return { key, store };
-  for (const c of [...new Set([key, String(code)])]) {
+  if (known) return Object.assign({ key }, known, extra, { size: extra.size || known.size, known: true });
+  if (store) return Object.assign({ key, store }, extra);
+  for (const c of [...new Set([key, code])]) {
     try {
       const d = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(c)}.json?fields=${OFF_FIELDS}`).then(r => r.json());
       const name = d && d.status === 1 ? offName(d.product) : null;
-      if (name) return { key, name, nut: offNut(d.product, c) };
-    } catch (e) { return { key, offline: true }; }
+      if (name) return Object.assign({ key, name, nut: offNut(d.product, c), cat: offCat(d.product.categories_tags) }, extra, { size: extra.size || String(d.product.quantity || "").trim() || null });
+    } catch (e) { return Object.assign({ key, offline: true }, extra); }
   }
-  return { key };
+  return Object.assign({ key }, extra);
 }
-function rememberCode(key, name, nut) {
-  savePantry(doc => { doc.codes = doc.codes || {}; doc.codes[key] = nut ? { name, nut } : { name }; return doc; });
+function rememberCode(key, o) {
+  const keep = { name: o.name }; ["nut", "size", "cat"].forEach(k => { if (o[k]) keep[k] = o[k]; });
+  savePantry(doc => { doc.codes = doc.codes || {}; doc.codes[key] = keep; return doc; });
 }
-let askingName = false;
+
+/* Scanning: known barcodes go straight in (a beep, and Undo / Details in the
+   list); an unknown one opens the add panel and scanning waits for it.
+   "Using up" mode marks a scanned item finished instead. */
+let scanMode = "add", beeper = null;
+function beep(ok = true) {
+  try { if (navigator.vibrate) navigator.vibrate(ok ? 35 : [30, 60, 30]); } catch (e) {}
+  if (!beeper) return;
+  const o = beeper.createOscillator(), g = beeper.createGain(), t = beeper.currentTime;
+  o.frequency.value = ok ? 1320 : 440; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .12);
+  o.connect(g).connect(beeper.destination); o.start(t); o.stop(t + .13);
+}
+function itemForCode(code, items) {
+  const { key } = barcodeKey(code), known = (pantry.codes || {})[key];
+  return items.find(it => it.barcode && barcodeKey(it.barcode).key === key) || (known && items.find(it => it.name.toLowerCase() === known.name.toLowerCase()));
+}
+function scanLogHTML() {
+  return `<b>${scanMode === "use" ? "Using up: each scan marks it finished." : "Scanning: each barcode goes straight in."}</b>` + (scanned.length
+    ? scanned.slice(-6).reverse().map((x, i) => { const n = scanned.length - 1 - i;
+        return `<div class="sl"><span>${esc(x.text)}</span>${x.undone ? `<i>undone</i>` : `${x.id ? `<button data-scandetail="${n}">Details</button>` : ""}<button data-scanundo="${n}">Undo</button>`}</div>`; }).join("")
+    : `<div class="note" style="margin:6px 0 0">Hold a barcode in the box.</div>`);
+}
+const refreshScanLog = () => { const log = document.querySelector(".scanlog"); if (log) log.innerHTML = scanLogHTML(); };
+function logScan(entry) { scanned.push(entry); refreshScanLog(); }
+function addScanned(name, extra) {
+  const before = findPantryItem(pantry.items || [], name, extra.barcode);
+  const snap = before ? JSON.parse(JSON.stringify(before)) : null;
+  addToPantry([name], extra);
+  const it = findPantryItem(pantry.items || [], name, extra.barcode);
+  return { text: name + (extra.size ? ` (${extra.size})` : ""), id: it && it.id, before: snap };
+}
+function undoScan(n) {
+  const x = scanned[n]; if (!x || x.undone) return;
+  x.undone = true;
+  if (x.used) savePantry(doc => { doc.items = (doc.items || []).concat(x.used); const i = (doc.gone || []).map(g => g.name).lastIndexOf(x.used.name); if (i >= 0) doc.gone.splice(i, 1); return doc; });
+  else if (x.id) savePantry(doc => { doc.items = x.before ? (doc.items || []).map(it => it.id === x.id ? x.before : it) : (doc.items || []).filter(it => it.id !== x.id);
+    if (doc.stocktake && !x.before) doc.stocktake.seen = doc.stocktake.seen.filter(s => s !== x.id); return doc; });
+  refreshScanLog();
+}
+let lastCode = "", lastAt = 0;
+async function onScan(text) {
+  if (psheet) return;
+  const now = Date.now();
+  if (text === lastCode && now - lastAt < 4000) return;   // the same item still in view
+  lastCode = text; lastAt = now;
+  if (scanMode === "use") {
+    const gs1 = parseGS1(text), it = itemForCode(gs1 ? gs1.gtin : text, pantry.items || []);
+    if (!it) { beep(false); toast("That isn't in the pantry"); return; }
+    beep(); const snap = JSON.parse(JSON.stringify(it)); pantryGone(it.id, "finished");
+    logScan({ text: "Used up: " + it.name, used: snap }); return;
+  }
+  const hit = await lookupBarcode(text);
+  if (psheet) return;
+  if (hit.name) {
+    beep();
+    if (!hit.known) rememberCode(hit.key, hit);
+    const extra = { barcode: hit.code };
+    if (hit.nut) extra.nut = hit.nut; if (hit.size) extra.size = hit.size; if (hit.useBy) extra.useBy = hit.useBy;
+    if (hit.known && hit.cat) extra.forceCat = hit.cat; else if (hit.cat) extra.cat = hit.cat;
+    logScan(addScanned(hit.name, extra));
+    return;
+  }
+  beep(false);
+  openPSheet({ mode: "new", code: hit.code, key: hit.key, store: hit.store, offline: hit.offline, name: "", cat: hit.store ? "Meat" : "", size: hit.size || "", useBy: hit.useBy || "", nut: null });
+}
 function startPantryScan() {
   const begin = () => {
     if (!window.ZXing) return setTimeout(begin, 200);
     const video = document.getElementById("pcam"); if (!video) return;
-    const hints = new Map(); hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.EAN_13, ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.UPC_A, ZXing.BarcodeFormat.UPC_E]);
+    const F = ZXing.BarcodeFormat, hints = new Map();
+    hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.DATA_MATRIX, F.RSS_14, F.RSS_EXPANDED]);
     scanReader = new ZXing.BrowserMultiFormatReader(hints);
-    let last = "", lastAt = 0;
-    scanReader.decodeFromConstraints({ video: { facingMode: "environment" } }, video, async res => {
-      if (!res || askingName) return;
-      const code = res.getText(), now = Date.now();
-      if (code === last && now - lastAt < 4000) return;   // the same item still in view
-      last = code; lastAt = now;
-      const hit = await lookupBarcode(code);
-      let name = hit.name;
-      if (!name) {
-        askingName = true;
-        const why = hit.store ? "Shop-packed item (meat, deli, loose veg): this code is the shop's own." : hit.offline ? "Couldn't reach the product database." : "Not in Open Food Facts.";
-        name = (prompt(`${why} What is it? It'll be known next time.`) || "").trim();
-        askingName = false; lastAt = Date.now();
-        if (!name) return;
-        if (!hit.offline) rememberCode(hit.key, name);   // offline: look it up properly next time
-      } else if (!(pantry.codes || {})[hit.key]) rememberCode(hit.key, name, hit.nut);
-      addToPantry([name], hit.nut ? { barcode: code, nut: hit.nut } : { barcode: code });
-      scanned.push(name);
-      const log = document.querySelector(".scanlog"); if (log) log.innerHTML = `<b>Scanning: each barcode goes straight in.</b>` + scanned.slice(-6).reverse().map(x => `<div>${esc(x)}</div>`).join("");
-    }).catch(() => { stopPantryScan(); alert("Camera not available: allow camera access, or type items instead."); });
+    scanReader.decodeFromConstraints({ video: { facingMode: "environment" } }, video, res => { if (res) onScan(res.getText()); })
+      .catch(() => { stopPantryScan(); alert("Camera not available: allow camera access, or type items instead."); });
   };
   begin();
 }
+
+/* The add panel: for a barcode nobody knows yet, or to change an item
+   (tap its name). Name, aisle (Freezer is one), pack size, an optional
+   use-by date, and a photo of the label for the nutrition. */
+let psheet = null;
+const PCATS = ["Meat", "Fish", "Produce", "Dairy & eggs", "Freezer", "Pantry", "Spices", "Snacks", "Other"];
+function openPSheet(s) { psheet = Object.assign({ busy: false, err: "" }, s); renderPSheet(); setTimeout(() => { const i = document.getElementById("ps-name"); if (i && !i.value) i.focus(); }, 60); }
+function closePSheet() { psheet = null; const el = document.getElementById("psheet"); if (el) el.remove(); lastAt = Date.now(); }
+function renderPSheet() {
+  let el = document.getElementById("psheet");
+  if (!psheet) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement("div"); el.id = "psheet"; el.className = "psheet-bg"; document.body.appendChild(el); wirePSheet(el); }
+  const s = psheet, edit = s.mode === "edit";
+  const why = edit ? "" : s.store ? "Shop-packed item (meat, deli, loose veg): this barcode is the shop's own, so no database has it. Name it once and every pack after is known." : s.offline ? "Couldn't reach the product database. Name it and it goes in." : "Not in Open Food Facts yet. Name it once and it's known next time.";
+  const guess = s.cat || pantryLabel(s.name || "").cat || "";
+  const n = s.nut;
+  el.innerHTML = `<div class="psheet" role="dialog" aria-modal="true" aria-labelledby="ps-title">
+    <h2 id="ps-title">${edit ? "Edit item" : "New item"}</h2>${why ? `<p class="ps-why">${esc(why)}</p>` : ""}
+    <label class="ps-f">What is it?<input id="ps-name" data-ps="name" list="ps-sugg" value="${esc(s.name)}" placeholder="e.g. Chicken thighs" autocomplete="off"></label>
+    <datalist id="ps-sugg">${pantrySuggestions().map(x => `<option value="${esc(x)}">`).join("")}</datalist>
+    <div class="ps-f">Where it goes<div class="ps-cats">${PCATS.map(c => `<button type="button" data-pscat="${esc(c)}" aria-pressed="${guess === c}">${esc(c)}</button>`).join("")}</div></div>
+    <div class="ps-row"><label class="ps-f">Pack size<input data-ps="size" value="${esc(s.size)}" placeholder="e.g. 500 g"></label>
+      <label class="ps-f">Use by, optional<input type="date" data-ps="useBy" value="${esc(s.useBy)}"></label></div>
+    <div class="ps-nut">${n ? `<span><b>${n.kcal != null ? n.kcal + " kcal" : "–"}</b> per 100 g${n.p != null ? `, protein ${n.p} g` : ""}${n.c != null ? `, carbs ${n.c} g` : ""}${n.f != null ? `, fat ${n.f} g` : ""}</span>` : `<span>No nutrition yet.</span>`}
+      <label class="btn small plain ps-photo${s.busy ? " busy" : ""}">${s.busy ? "Reading the label…" : n ? "Read again" : "Read the label (photo)"}<input type="file" accept="image/*" capture="environment" data-psphoto="1" hidden${s.busy ? " disabled" : ""}></label></div>
+    ${s.err ? `<p class="ps-err">${esc(s.err)}</p>` : ""}
+    ${!edit && s.code && !s.store ? `<p class="ps-off"><a href="https://world.openfoodfacts.org/cgi/product.pl?type=search_or_add&action=process&code=${encodeURIComponent(s.code)}" target="_blank" rel="noopener">Add it to Open Food Facts</a> so it's found for everyone (free account).</p>` : ""}
+    <div class="btn-row tight"><button class="btn small" data-pssave="1">${edit ? "Save" : "Add it"}</button><button class="btn small plain" data-psclose="1">${edit ? "Cancel" : "Skip"}</button></div></div>`;
+}
+function wirePSheet(el) {
+  el.addEventListener("input", e => { const k = e.target.dataset.ps; if (k && psheet) psheet[k] = e.target.value; });
+  el.addEventListener("change", e => { if (e.target.dataset.psphoto && e.target.files[0]) readLabelPhoto(e.target.files[0]); });
+  el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.ps) { e.preventDefault(); savePSheet(); } if (e.key === "Escape") closePSheet(); });
+  el.addEventListener("click", e => {
+    if (e.target === el || e.target.closest("[data-psclose]")) { closePSheet(); return; }
+    const c = e.target.closest("[data-pscat]"); if (c) { psheet.cat = c.dataset.pscat; renderPSheet(); return; }
+    if (e.target.closest("[data-pssave]")) savePSheet();
+  });
+}
+function savePSheet() {
+  const s = psheet; if (!s) return;
+  const name = String(s.name || "").trim();
+  if (!name) { s.err = "Give it a name first."; renderPSheet(); return; }
+  const cat = s.cat || pantryLabel(name).cat || "";
+  const size = String(s.size || "").trim(), useBy = s.useBy || "";
+  if (s.mode === "edit") {
+    savePantry(doc => { const it = (doc.items || []).find(x => x.id === s.id); if (it) {
+      it.name = name.charAt(0).toUpperCase() + name.slice(1); it.label = pantryLabel(name).label; if (cat) it.cat = cat;
+      if (size) it.size = size; else delete it.size; if (useBy) it.useBy = useBy; else delete it.useBy; if (s.nut) it.nut = s.nut;
+      if (it.barcode) { const k = barcodeKey(it.barcode).key; doc.codes = doc.codes || {}; doc.codes[k] = Object.assign({}, doc.codes[k], { name: it.name }, cat ? { cat } : {}, size ? { size } : {}, s.nut ? { nut: s.nut } : {}); }
+    } return doc; });
+    closePSheet(); return;
+  }
+  if (!s.offline && s.key) rememberCode(s.key, { name, nut: s.nut, size, cat });   // offline: look it up properly next time
+  const extra = s.code ? { barcode: s.code } : {};
+  if (s.nut) extra.nut = s.nut; if (size) extra.size = size; if (useBy) extra.useBy = useBy; if (cat) extra.forceCat = cat;
+  closePSheet(); beep();
+  logScan(addScanned(name, extra));
+}
+function shrinkPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); resolve(c.toDataURL("image/jpeg", .82).split(",")[1]); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Couldn't open that photo.")); };
+    img.src = url;
+  });
+}
+async function readLabelPhoto(file) {
+  const s = psheet; s.busy = true; s.err = ""; renderPSheet();
+  try {
+    const r = await Cloud.readLabel(await shrinkPhoto(file), today());
+    if (psheet !== s) return;
+    if (!r || !r.found) throw new Error("No label found in that photo. Try the nutrition panel, close up.");
+    if (!s.name && r.name) s.name = r.name;
+    if (!s.size && r.size) s.size = r.size;
+    if (!s.useBy && /^\d{4}-\d{2}-\d{2}$/.test(r.useBy || "")) s.useBy = r.useBy;
+    const p = r.per100 || {};
+    if (p.kcal != null) { s.nut = { kcal: Math.round(p.kcal), src: "label photo", match: [r.brand, r.name].filter(Boolean).join(" ") || s.name };
+      ["p", "c", "f", "fib", "sug", "sat"].forEach(k => { if (p[k] != null) s.nut[k] = Math.round(p[k] * 10) / 10; });
+      if (r.serving_g > 0) s.nut.serving_g = r.serving_g; if (s.code) s.nut.code = s.code; }
+    else s.err = "Got the name, but no per 100 g values were readable.";
+  } catch (e) { if (psheet === s) s.err = (e && e.message) || "Couldn't read the label."; }
+  if (psheet === s) { s.busy = false; renderPSheet(); }
+}
+function editItem(it) { openPSheet({ mode: "edit", id: it.id, name: it.name, cat: it.cat || "", size: it.size || "", useBy: it.useBy || "", nut: it.nut || null }); }
 function stopPantryScan() { scanning = false; if (scanReader) { try { scanReader.reset(); } catch (e) {} scanReader = null; } }
 
 /* ---------- Cook day ---------- */
@@ -1579,7 +1797,13 @@ mainEl.addEventListener("click", e => {
     bought.forEach(e => addToPantry([e.label], { cat: e.cat }));
     markBought(plan.picked.filter(id => !st(id).bought)); go("week"); toast && toast(`${bought.length} item${bought.length === 1 ? "" : "s"} added to the pantry`); return;
   }
-  if (t.closest("#scan-toggle")) { if (scanning) { stopPantryScan(); render(); } else { scanned = []; scanning = true; render(); startPantryScan(); } return; }
+  if (t.closest("#scan-toggle")) { if (scanning) { stopPantryScan(); render(); } else {
+    try { beeper = beeper || new (window.AudioContext || window.webkitAudioContext)(); beeper.resume(); } catch (e) {}   // sound needs a tap to start on iPhone
+    scanned = []; scanning = true; render(); startPantryScan(); } return; }
+  const sm = t.closest("[data-scanmode]"); if (sm) { scanMode = sm.dataset.scanmode; render(); return; }
+  const su = t.closest("[data-scanundo]"); if (su) { undoScan(+su.dataset.scanundo); return; }
+  const sd = t.closest("[data-scandetail]"); if (sd) { const x = scanned[+sd.dataset.scandetail], it = x && (pantry.items || []).find(i => i.id === x.id); if (it) editItem(it); return; }
+  const pe = t.closest("[data-pedit]"); if (pe) { const it = (pantry.items || []).find(i => i.id === pe.dataset.pedit); if (it) editItem(it); return; }
   const rcb = t.closest("[data-recount]"); if (rcb) { startRecount(rcb.dataset.recount); return; }
   const sh = t.closest("[data-still]"); if (sh) { const id = sh.dataset.still; if (sh.getAttribute("aria-pressed") === "true") savePantry(doc => { if (doc.stocktake) doc.stocktake.seen = doc.stocktake.seen.filter(x => x !== id); return doc; }); else confirmItem(id); return; }
   const fin = t.closest("[data-finish]"); if (fin) {

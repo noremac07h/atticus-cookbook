@@ -57,5 +57,30 @@ t("nutrition comes in the pantry's nut shape", () => {
   assert.equal(b.offNut({ nutriments: {} }, "1"), null);
 });
 
+const g = pick(page, ["parseGS1", "offCat", "sizeOfGrams"]);
+t("GS1 DataMatrix on a meat pack: product, use-by and weight", () => {
+  const r = g.parseGS1("]d2" + "0105012345678900" + "17261205" + "3103000450");
+  assert.equal(r.gtin, "5012345678900"); assert.equal(r.useBy, "2026-12-05"); assert.equal(r.weightG, 450);
+  const v = g.parseGS1("01050123456789001012AB\x1d15270100");
+  assert.equal(v.useBy, "2027-01-31");   // day 00 = end of the month
+  assert.equal(g.parseGS1("(01)05012345678900(17)261205").useBy, "2026-12-05");
+  assert.equal(g.parseGS1("5012345678900"), null);   // a plain barcode isn't GS1
+  assert.equal(g.sizeOfGrams(1250), "1.3 kg"); assert.equal(g.sizeOfGrams(450), "450 g");
+});
+t("aisle guessed from Open Food Facts categories", () => {
+  assert.equal(g.offCat(["en:meats", "en:poultries", "en:chickens"]), "Meat");
+  assert.equal(g.offCat(["en:frozen-foods", "en:meats"]), "Freezer");
+  assert.equal(g.offCat(["en:dairies", "en:yogurts"]), "Dairy & eggs");
+  assert.equal(g.offCat([]), null);
+});
+const f = pick(page, ["today", "iso", "staleItem", "lifeOf", "ageDays", "SHORT_LIFE", "LIFE"]);
+t("a use-by date wins over the aisle's usual life; the freezer keeps", () => {
+  const old = "2020-01-01";
+  assert.equal(f.staleItem({ cat: "Meat", added: old }), true);
+  assert.equal(f.staleItem({ cat: "Meat", added: old, useBy: "2999-01-01" }), false);
+  assert.equal(f.staleItem({ cat: "Meat", added: f.today(), useBy: "2020-01-02" }), true);
+  assert.equal(f.staleItem({ cat: "Freezer", added: old }), false);
+});
+
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);
