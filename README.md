@@ -10,20 +10,36 @@ page: no AI calls.
 Pantry scanning runs in its own full-screen layer (`#scanner`), outside the
 page, so saves and syncs never restart the camera. A pack held in view counts
 once (the same code counts again only after 1.5 s out of view). Each scan
-beeps and shows a card at the bottom (what went in, − / + for how many, tap
-for details). Unknown barcodes are photographed: it outlines the text it
-finds, waits for the phone to hold still, then takes the photo with a shutter
-sound. Items can carry `qty` (how many) and `where` (fridge / freezer /
-cupboard, overriding the aisle); the list filters by where things are kept.
-A recount shows what's still to find, each with a + to tick it off, and a new
-scan offers "Same as …?" to match it to an item already on the list.
+beeps (WAV clips played by `<audio>`, unlocked on the tap that opens the
+scanner, so they follow the media volume; Web Audio as the fallback; a
+Sound on/off button in the scanner) and shows a card at the bottom: the
+item's full name and whether it's new or one you already had. The card goes
+after 4 s; tap it to open it (how many, undo, details, "Same as …?"), or tap
+a row in the scanned list to open that one again. Unknown barcodes are
+photographed: the front when you tap the shutter, the nutrition panel by
+itself once the phone reads a nutrition table in view (three or more of its
+row names, and calories that agree with the macros). Items can carry `qty`
+(how many) and `where` (fridge / freezer / cupboard, overriding the aisle);
+the list filters by where things are kept. A recount shows what's still to
+find, each with a + to tick it off. Finishing it opens a review: each item
+not found is kept or removed on its own, shows where it came from (`from:
+"shop"` for the shopping list) and when, and is offered any new scan from
+this recount (`stocktake.added`) that looks like it, to fold together. A
+recount counts from nothing: the first scan of an item makes it 1, each one
+after adds 1. A finished recount can be undone for two days
+(`lastRecount`): what it removed comes back and the recount reopens.
+
+Grocery orders don't go straight in. Atticus's `pantry_import_tesco` and
+the shopping list's "I bought these" put the items in `cook/pantry`
+`incoming`; Pantry (or the scanner) shows "Add from grocery order", a Yes
+or No for each, and the button goes once none are left.
 
 Unknown barcodes cost no tokens where possible: remembered codes, then Open
 Food Facts, then UPCitemdb (through the `lookup-code` Supabase function in
 atticus-plate, no AI). Photos of an unknown pack are read in the browser
 (Tesseract.js 5.1.1, loaded only when needed): the title is the biggest print
-on the front; the nutrition panel is parsed and accepted only when calories
-agree with the macros. Claude (`read-label`) reads a pack only when that
+on the front; the nutrition panel is read live off the camera (or from the
+photo) and accepted only when calories agree with the macros. Claude (`read-label`) reads a pack only when that
 fails, as `cook/pantry` `settings.labelAI` allows: `ask` (default, a button),
 `auto`, or `never`. The iPhone app follows the same setting.
 

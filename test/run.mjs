@@ -96,7 +96,7 @@ t("auto photo: waits for a move, then 0.9 s of stillness", () => {
   assert.ok(e.steady >= 900);                                                     // already pointed at it: goes after 2.5 s
 });
 
-const sc = pick(page, ["AREAS", "STORES", "areaOf", "inArea", "qtyOf", "NOISE", "sigWords", "sameAsCandidates", "seenCodes", "freshSighting", "textBoxFrom"]);
+const sc = pick(page, ["AREAS", "STORES", "areaOf", "inArea", "qtyOf", "NOISE", "sigWords", "sameAsCandidates", "scannedMatches", "seenCodes", "freshSighting"]);
 t("where it's kept: your choice wins, else from its aisle", () => {
   assert.equal(sc.areaOf({ cat: "Meat" }), "fridge");
   assert.equal(sc.areaOf({ cat: "Freezer" }), "freezer");
@@ -120,16 +120,57 @@ t("a new scan in a recount suggests the item it probably is", () => {
   assert.deepEqual([...got], ["a"]);
   assert.deepEqual([...sc.sameAsCandidates("Milk", items, null, "n")], []);
 });
-t("the text finder outlines a block of printing and ignores a plain surface", () => {
-  const W = 128, H = 96, flat = new Float32Array(W * H).fill(120);
-  assert.equal(sc.textBoxFrom(flat, W, H), null);
-  const txt = new Float32Array(W * H).fill(230);
-  for (let y = 40; y < 56; y++) for (let x = 24; x < 104; x++) if ((x >> 1) % 2 === 0 && y % 8 < 6) txt[y * W + x] = 20;
-  const b = sc.textBoxFrom(txt, W, H);
-  assert.ok(b && b.x <= 24 && b.x + b.w >= 100 && b.y <= 40 && b.y + b.h >= 55, JSON.stringify(b));
+t("the recount review offers the new scan a missing item probably is", () => {
+  const items = [{ id: "a", name: "Chicken thighs", label: "Chicken thighs", cat: "Meat" }, { id: "n", name: "Tesco British Chicken Thigh Fillets", label: "x", cat: "Meat" },
+                 { id: "m", name: "Semi skimmed milk", label: "Milk", cat: "Dairy & eggs" }];
+  const st = { area: "fridge", seen: ["n", "m"], added: ["n", "m"] };
+  assert.deepEqual([...sc.scannedMatches(items[0], items, st).map(x => x.id)], ["n"]);
+  assert.deepEqual([...sc.scannedMatches(items[0], items, { area: "fridge", seen: [] })], []);   // nothing new scanned: nothing offered
 });
 
-const rd = pick(page, ["NOT_TITLE", "pickTitle", "sizeIn", "NUT_ROWS", "parseNutrition", "nutritionOk", "shortTitle", "upcCat"]);
+const rd = pick(page, ["NOT_TITLE", "pickTitle", "sizeIn", "NUT_ROWS", "parseNutrition", "nutritionOk", "shortTitle", "upcCat", "NUT_KEYS", "panelFrom", "linesFromWords", "roundNut", "SND_RATE", "synthSound", "wavBytes", "boxMoved", "qtyOf", "cardStatus"]);
+// words as the reader gives them: text and a box
+const word = (text, x0, y0, w = 60, h = 20) => ({ text, bbox: { x0, y0, x1: x0 + w, y1: y0 + h } });
+const panelWords = [word("Nutrition", 40, 10), word("Per", 300, 10, 30), word("100g", 340, 10, 40),
+  word("Energy", 40, 40), word("1046kJ/250kcal", 300, 40, 120), word("Fat", 40, 70, 30), word("9.5g", 300, 71, 40),
+  word("of", 40, 100, 15), word("which", 60, 100, 40), word("saturates", 105, 100, 70), word("2.1g", 300, 101, 40),
+  word("Carbohydrate", 40, 130, 100), word("25.3g", 300, 131, 45), word("Protein", 40, 160), word("15.1g", 300, 159, 45),
+  word("Salt", 40, 190, 30), word("1.2g", 300, 190, 40)];
+t("a nutrition table is told apart from other print, and outlined", () => {
+  const p = rd.panelFrom(panelWords);
+  assert.ok(p.n >= 6, "rows found: " + p.n);
+  assert.ok(p.box.x <= 40 && p.box.x + p.box.w >= 345 && p.box.y <= 10 && p.box.y + p.box.h >= 210, JSON.stringify(p.box));
+  const front = [word("TESCO", 10, 10), word("British", 10, 60, 120, 48), word("Chicken", 140, 60, 140, 48), word("High", 10, 300), word("protein", 80, 300)];
+  assert.ok(rd.panelFrom(front).n < 3);
+  assert.equal(rd.panelFrom([]).n, 0);
+});
+t("the reader's loose words go back into rows that parse as a panel", () => {
+  const shuffled = panelWords.slice().reverse();
+  const text = rd.linesFromWords(shuffled);
+  assert.equal(text.split("\n")[4], "Carbohydrate 25.3g");
+  const n = rd.roundNut(rd.parseNutrition(text));
+  assert.equal(n.kcal, 250); assert.equal(n.c, 25.3); assert.equal(n.sat, 2.1); assert.equal(rd.nutritionOk(n), true);
+});
+t("the nutrition outline stays locked through small wobbles, and moves when the table does", () => {
+  const a = { x: .2, y: .3, w: .5, h: .4 };
+  assert.equal(rd.boxMoved(a, { x: .22, y: .31, w: .52, h: .41 }), false);
+  assert.equal(rd.boxMoved(a, { x: .4, y: .3, w: .5, h: .4 }), true);
+  assert.equal(rd.boxMoved(a, { x: .2, y: .3, w: .7, h: .4 }), true);
+});
+t("the scan card: a recount counts, adding says what you already had", () => {
+  assert.equal(rd.cardStatus({ kind: "found", rc: true }, { qty: 1 }), "Counted · 1 so far");
+  assert.equal(rd.cardStatus({ kind: "more", rc: true }, { qty: 2 }), "Counted · 2 so far");
+  assert.equal(rd.cardStatus({ kind: "new", rc: true }, {}), "New · counted 1");
+  assert.equal(rd.cardStatus({ kind: "more" }, { qty: 3 }), "Already had it · now 3");
+  assert.equal(rd.cardStatus({ kind: "added" }, {}), "New to the pantry");
+});
+t("scan sounds are real WAV clips", () => {
+  const s = rd.synthSound("ok"), b = new Uint8Array(rd.wavBytes(s));
+  assert.equal(String.fromCharCode(...b.slice(0, 4)), "RIFF"); assert.equal(String.fromCharCode(...b.slice(8, 12)), "WAVE");
+  assert.equal(b.length, 44 + s.length * 2);
+  assert.ok(s.some(v => Math.abs(v) > .2), "it makes a sound");
+  assert.ok(rd.synthSound("shutter").some(v => v !== 0) && rd.synthSound("bad").length > s.length);
+});
 t("a UK/Irish nutrition panel is read per 100 g, and checked", () => {
   const panel = `Nutrition Typical values Per 100g Per 1/2 pack %RI*
 Energy 1046kJ/250kcal 523kJ/125kcal 6%

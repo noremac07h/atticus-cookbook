@@ -178,7 +178,15 @@
   .sc-head h2 { margin: 0; font: 750 20px/1.1 var(--display); }
   .sc-head .sub { color: var(--ink-2); font-size: 14px; }
   .sc-done { margin-left: auto; border: 0; background: var(--ink); color: var(--surface); border-radius: 999px; padding: 8px 18px; font-size: 15px; font-weight: 700; }
-  .sc-cam { flex: 0 0 auto; margin: 0 16px; height: min(42dvh, 400px); }
+  .sc-cam { flex: 0 0 auto; margin: 0 12px; height: 52dvh; }
+  /* sideways: the camera fills the left half, top to bottom; the heading, list and card share the right */
+  @media (orientation: landscape) and (max-height: 600px) {
+    .scanner { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    .sc-cam { grid-column: 1; grid-row: 1 / 3; height: auto; margin: 8px 0 8px 8px; }
+    .sc-head { grid-column: 2; grid-row: 1; }
+    .sc-body { grid-column: 2; grid-row: 2; min-height: 0; padding-bottom: 110px; }
+    .sc-card { left: calc(50% + 8px); }
+  }
   #sc-hl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .sc-body { flex: 1 1 auto; overflow: auto; padding: 12px 16px 120px; -webkit-overflow-scrolling: touch; }
   .sc-ctrls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -213,8 +221,42 @@
   .sc-card[hidden] { display: none; }
   @keyframes cardin { from { transform: translateY(14px); opacity: 0; } }
   .sc-card .what { flex: 1; min-width: 0; border: 0; background: none; color: inherit; text-align: left; padding: 0; }
-  .sc-card .what b { display: block; font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-card .what b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 15.5px; font-weight: 700; overflow: hidden; overflow-wrap: anywhere; }
   .sc-card .what span { display: block; font-size: 12.5px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-card .what .tag { font-style: normal; font-weight: 750; }
+  .sc-card .what .plus { font-weight: 800; margin-right: 6px; opacity: .8; }
+  /* collapsed, it goes by itself: a thin bar runs down the time left */
+  .sc-card { overflow: hidden; }
+  .sc-timer { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--surface); opacity: .5; transform-origin: left; }
+  .sc-timer.run { animation: cardtime var(--t, 4s) linear forwards; }
+  @keyframes cardtime { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  .sc-card.open .sc-timer, .sc-card.stay .sc-timer { display: none; }
+  #sc-card-in { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .sc-card.open #sc-card-in { flex-direction: column; align-items: stretch; gap: 12px; }
+  .sc-card .row { display: flex; align-items: center; gap: 10px; }
+  .sc-card .row .what span { white-space: normal; }
+  .sc-card .row .lbl { flex: 1; font-size: 14px; opacity: .85; }
+  .sc-card .row .lbl b { font-weight: 750; }
+  .sc-card .row.acts { flex-wrap: wrap; }
+  .sc-card .x { flex: 0 0 36px; height: 36px; border-radius: 50%; border: 0; background: none; color: inherit; font-size: 22px; line-height: 1; opacity: .75; }
+  .sc-card .same { font-size: 13.5px; }
+  .sc-card .same button { margin: 6px 6px 0 0; }
+  .sc-snd + .sc-done { margin-left: 0; }
+  .sc-snd { margin-left: auto; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 7px 12px; font-size: 13.5px; font-weight: 650; }
+  /* recount review: each item not found is kept or removed on its own */
+  .rv-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line-2); }
+  .rv-row:first-of-type { border-top: 0; }
+  .rv-row .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .rv-row .main b { font-weight: 650; font-size: 15px; }
+  .rv-row .main span { font-size: 12.5px; color: var(--ink-2); }
+  .rv-row .main .maybe { font-size: 13px; color: var(--ink); margin-top: 4px; }
+  .rv-row .main .maybe button, .rv-pick button { margin: 4px 6px 0 0; }
+  .rv-row.drop .main b { color: var(--ink-3); text-decoration: line-through; }
+  .rv-pick { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: var(--fill); font-size: 13px; color: var(--ink-2); }
+  .rv-seen { font-size: 13.5px; color: var(--ink-2); }
+  .rv-seen summary { cursor: pointer; font-weight: 650; }
+  .rv-seen ul { margin: 6px 0 0; padding-left: 18px; }
+  .rv-seen li i { font-style: normal; font-weight: 700; color: var(--af); margin-left: 4px; font-size: 12px; }
   .sc-card .step { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
   .sc-card .step button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--surface) 35%, transparent); background: none; color: inherit; font-size: 20px; line-height: 1; }
   .sc-card .step button:disabled { opacity: .3; }
@@ -675,13 +717,29 @@ const inArea = (it, area) => !area || area === "all" || areaOf(it) === area;
 const qtyOf = it => Math.max(1, Math.round(+it.qty || 1));
 const newPantryId = () => "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const recount = () => pantry.stocktake || null;
-function startRecount(area) { savePantry(doc => { doc.stocktake = { area, started: today(), seen: [] }; return doc; }); }
+function startRecount(area) { savePantry(doc => { doc.stocktake = { area, started: today(), seen: [] }; delete doc.lastRecount; return doc; }); }
+// undo the last finished recount: what it removed comes back, and the recount is open again to finish differently
+function undoRecount() {
+  savePantry(doc => {
+    const lr = doc.lastRecount; if (!lr) return doc;
+    const ids = new Set((doc.items || []).map(i => i.id)), names = lr.removed.map(i => i.name);
+    doc.items = (doc.items || []).concat(lr.removed.filter(i => !ids.has(i.id)));
+    doc.gone = (doc.gone || []).filter(g => !(g.how === "not found in recount" && g.d === lr.d && names.includes(g.name)));
+    if (!doc.stocktake) doc.stocktake = lr.st;
+    delete doc.lastRecount;
+    return doc;
+  });
+}
 function confirmItem(id) { savePantry(doc => { if (doc.stocktake && !doc.stocktake.seen.includes(id)) doc.stocktake.seen.push(id); return doc; }); }
-function finishRecount(removeMissing) {
+/* Ends the recount. removeIds: the items not found that you chose to take
+   off (true means all of them, false or nothing keeps them all). */
+function finishRecount(removeIds) {
   savePantry(doc => {
     const st = doc.stocktake; if (!st) return doc;
-    if (removeMissing) {
-      const missing = (doc.items || []).filter(it => inArea(it, st.area) && !st.seen.includes(it.id));
+    const pick = Array.isArray(removeIds) ? it => removeIds.includes(it.id) : () => !!removeIds;
+    const missing = (doc.items || []).filter(it => inArea(it, st.area) && !st.seen.includes(it.id) && pick(it));
+    doc.lastRecount = { st, removed: missing, d: today() };   // for Undo: puts them back and reopens the recount
+    if (missing.length) {
       doc.gone = (doc.gone || []).concat(missing.map(it => ({ name: it.name, how: "not found in recount", d: today() }))).slice(-60);
       doc.items = (doc.items || []).filter(it => !missing.includes(it));
     }
@@ -720,6 +778,7 @@ function addToPantry(names, extra = {}) {
           { cat: forceCat || c.cat || rest.cat || (TREAT.test(name) ? "Snacks" : "Other") }));
       }
       if (doc.stocktake && !doc.stocktake.seen.includes(id)) doc.stocktake.seen.push(id);
+      if (doc.stocktake && !ex) (doc.stocktake.added = doc.stocktake.added || []).push(id);   // new in this recount: the review offers it as "one I scanned"
     });
     return doc;
   });
@@ -736,7 +795,8 @@ function mergeInto(newId, oldId) {
     if (nw.qty) old.qty = nw.qty;
     doc.items = items.filter(x => x.id !== newId);
     if (nw.barcode) { const k = barcodeKey(nw.barcode).key; doc.codes = doc.codes || {}; doc.codes[k] = Object.assign({}, doc.codes[k], { name: old.name }, old.cat ? { cat: old.cat } : {}); }
-    if (doc.stocktake) { doc.stocktake.seen = doc.stocktake.seen.filter(x => x !== newId); if (!doc.stocktake.seen.includes(oldId)) doc.stocktake.seen.push(oldId); }
+    if (doc.stocktake) { doc.stocktake.seen = doc.stocktake.seen.filter(x => x !== newId); if (!doc.stocktake.seen.includes(oldId)) doc.stocktake.seen.push(oldId);
+      if (doc.stocktake.added) doc.stocktake.added = doc.stocktake.added.filter(x => x !== newId); }
     return doc;
   });
 }
@@ -749,6 +809,14 @@ function sameAsCandidates(name, items, st, exceptId) {
   return items.filter(it => it.id !== exceptId && inArea(it, st.area) && !st.seen.includes(it.id))
     .map(it => ({ it, n: sigWords(it.name + " " + it.label).filter(x => w.includes(x)).length }))
     .filter(x => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 3).map(x => x.it);
+}
+// the other way round, for the review: things new in this recount that share a real word with one not found
+function scannedMatches(it, items, st) {
+  if (!st || !st.added || !st.added.length) return [];
+  const w = sigWords(it.name + " " + (it.label || ""));
+  return items.filter(x => x.id !== it.id && st.added.includes(x.id))
+    .map(x => ({ x, n: sigWords(x.name).filter(y => w.includes(y)).length }))
+    .filter(o => o.n > 0).sort((a, b) => b.n - a.n).slice(0, 2).map(o => o.x);
 }
 function pantryGone(id, how) {
   savePantry(doc => { const it = (doc.items || []).find(x => x.id === id); doc.items = (doc.items || []).filter(x => x.id !== id);
@@ -1264,7 +1332,7 @@ function suggestions(n = 3) {
    Views. The page reopens on whatever was open last.
    ================================================================ */
 function go(view, recipe) {
-  if (view !== "pantry") stopPantryScan();
+  if (view !== "pantry") { stopPantryScan(); closeReview(); closeIncoming(); }
   if (view === "recipe") { ui.from = ui.view === "recipe" ? ui.from : ui.view; ui.recipe = recipe; }
   ui.view = view;
   saveUI();
@@ -1288,6 +1356,8 @@ function render() {
   if (!["week", "recipes", "shop", "cook", "pantry"].includes(ui.view)) ui.view = "week";
   main.innerHTML = ({ week: weekView, recipes: recipesView, shop: shopView, cook: cookView, pantry: pantryView })[ui.view]();
   if (scanning) refreshScanner();
+  if (review) renderReview();
+  if (incSheet) renderIncoming();
 }
 
 /* ---------- pieces ---------- */
@@ -1527,6 +1597,8 @@ function shopView() {
 let toastT; function toast(t) { let el = document.querySelector(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; document.body.appendChild(el); } el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2400); }
 /* ---------- Pantry ---------- */
 let scanReader = null, scanning = false, scanned = [];
+let review = null;   // the recount review sheet, when open (see openReview)
+let incSheet = false;   // the grocery order sheet, when open (see openIncoming)
 let pfilter = local.get("pfilter", "all");
 const pantrySuggestions = () => [...new Set(CANON.filter(c => c[1]).map(c => c[1]).concat(R.flatMap(r => r.ing.filter(i => i.n).map(i => pantryLabel(i.n).label))))].sort();
 function pantryView() {
@@ -1535,18 +1607,21 @@ function pantryView() {
   const st = recount();
   const stale = all.filter(staleItem).length;
   let h = `<div class="sect"><h2>Pantry</h2><span class="sub">${all.length} item${all.length === 1 ? "" : "s"}${stale ? `, ${stale} to check` : ""}</span><button class="act" data-cook-new="1">Cooked something</button><button class="act" id="scan-toggle">Scan or add</button></div>`;
+  const inc = incoming();
+  if (inc.length) h += `<div class="recount"><div><b>${inc.length} item${inc.length === 1 ? "" : "s"}</b> from your grocery order to put away.</div><div class="rc-acts"><button class="btn small" data-incoming="1">Add from grocery order</button></div></div>`;
   if (st) {
     const inScope = all.filter(it => inArea(it, st.area)), seen = inScope.filter(it => st.seen.includes(it.id)).length, missing = inScope.length - seen;
     h += `<div class="recount"><div><b>Recounting ${esc(AREAS[st.area][0].toLowerCase())}</b>: ${seen} of ${inScope.length} found${missing ? `, ${missing} still to find` : ""}.</div>
-      <div class="rc-acts"><button class="btn small" id="scan-toggle2">Carry on</button><button class="btn small plain" data-finish="keep">Finish, keep the rest</button>${missing ? `<button class="btn small plain" data-finish="1">Finish: remove ${missing}</button>` : ""}<button class="btn small plain" data-finish="cancel">Cancel</button></div></div>`;
+      <div class="rc-acts"><button class="btn small" id="scan-toggle2">Carry on</button><button class="btn small plain" data-finish="review">${missing ? `Finish: check the ${missing} not found` : "Finish"}</button><button class="btn small plain" data-finish="cancel">Cancel</button></div></div>`;
   } else {
-    h += `<div class="recount idle"><span>Not sure it's right? Recount a place: scan or tick off what's there.</span>
+    const lr = pantry.lastRecount, undoable = lr && lr.removed && lr.removed.length && ageDays(lr.d) <= 2;
+    h += `<div class="recount idle"><span>Not sure it's right? Recount a place: scan or tick off what's there.${undoable ? ` <button class="link" data-undorecount="1">Undo the last recount (puts back ${lr.removed.length})</button>` : ""}</span>
       <span class="rc-acts">${["fridge", "freezer", "cupboard", "all"].map(k => `<button class="btn small plain" data-recount="${k}">Recount ${esc(AREAS[k][0].toLowerCase())}</button>`).join("")}</span></div>`;
   }
   h += `<div class="aiset"><span>Packs the phone can't read</span><div class="lvl">${[["ask", "Ask me"], ["auto", "Use Claude"], ["never", "Never"]].map(([k, l]) => `<button data-labelai="${k}" aria-pressed="${labelAI() === k}">${l}</button>`).join("")}</div></div>`;
   h += `<div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg>
       <input id="pantry-add" list="pantry-sugg" placeholder="Add items: type a few, separated by commas, then Enter" autocomplete="off"><datalist id="pantry-sugg">${suggestions.map(x => `<option value="${esc(x)}">`).join("")}</datalist></div>`;
-  if (!all.length) return h + `<div class="card" style="margin-top:14px"><div class="empty">Nothing in the pantry yet. Scan your cupboards, type what you have, or tell Atticus. When you tap “I bought these” on the shopping list, those go in too.</div></div>`;
+  if (!all.length) return h + `<div class="card" style="margin-top:14px"><div class="empty">Nothing in the pantry yet. Scan your cupboards, type what you have, or tell Atticus. When you tap “I bought these” on the shopping list, or Atticus reads a grocery order, those wait under “Add from grocery order” for a yes each.</div></div>`;
   const count = k => all.filter(it => inArea(it, k)).length;
   h += `<div class="pfilter">${["all", "fridge", "freezer", "cupboard"].map(k => `<button data-pfilter="${k}" aria-pressed="${pfilter === k}">${k === "all" ? "All" : esc(AREAS[k][0])}<span>${count(k)}</span></button>`).join("")}</div>`;
   const items = all.filter(it => inArea(it, pfilter));
@@ -1672,46 +1747,83 @@ function rememberCode(key, o) {
 
 /* Scanning, in a full-screen layer of its own (#scanner) that page redraws
    never touch, so the camera runs without restarting. A known barcode goes
-   straight in with a beep, and a card at the bottom says what went in: tap
-   it for the details, or change how many there. Holding a pack in view
-   counts once; take it away and scan it again for another. An unknown
-   barcode is photographed (it finds the text, waits for you to hold still,
-   then takes it with a shutter sound) and read in the background; it lands
-   in the same card. In a recount, the list shows what's still to find, each
-   with a + to tick it off by hand. "Using up" marks a scanned item finished. */
-let scanMode = "add", beeper = null, scanWhere = "auto", scFinishing = false;
-function beep(ok = true) {
-  try { if (navigator.vibrate) navigator.vibrate(ok ? 35 : [30, 60, 30]); } catch (e) {}
-  if (!beeper) return;
-  const t = beeper.currentTime;
-  (ok ? [[1760, 0, .09]] : [[520, 0, .1], [390, .13, .14]]).forEach(([f, at, len]) => {
-    const o = beeper.createOscillator(), g = beeper.createGain();
-    o.type = "square"; o.frequency.value = f;
-    g.gain.setValueAtTime(.0001, t + at); g.gain.exponentialRampToValueAtTime(.09, t + at + .005); g.gain.setValueAtTime(.09, t + at + len - .02); g.gain.exponentialRampToValueAtTime(.0001, t + at + len);
-    o.connect(g).connect(beeper.destination); o.start(t + at); o.stop(t + at + len + .01);
+   straight in with a beep, and a card at the bottom names what went in and
+   whether it's new or one you already had. The card goes by itself after
+   4 s; tap it to open it (how many, undo, details, "same as"), or tap a row
+   in the list to open that one again. Holding a pack in view counts once;
+   take it away and scan it again for another. An unknown barcode is
+   photographed: the front when you tap the shutter, the nutrition panel by
+   itself once a nutrition table is read in view. In a recount, the list
+   shows what's still to find, each with a + to tick it off by hand. "Using
+   up" marks a scanned item finished. */
+let scanMode = "add", beeper = null, scanWhere = "auto";
+/* Sound and feel. iPhone Safari has no vibrate, and Web Audio sounds can be
+   held back once the camera starts. So the sounds are short WAV clips played
+   by <audio> elements, unlocked on the tap that opens the scanner: those
+   play at the media volume (the volume buttons), silent switch or not. Web
+   Audio is the fallback. On an iPhone without vibrate, tapping a
+   switch-style checkbox gives a haptic tick (iOS 18 and later). */
+const SND_RATE = 22050;
+let sounds = null, soundOn = local.get("scansound", true), hapEl = null;
+function synthSound(kind) {
+  const len = { ok: .1, bad: .28, shutter: .16 }[kind] || .1, n = Math.round(SND_RATE * len), s = new Float32Array(n);
+  if (kind === "shutter") [[0, .8], [.075, .55]].forEach(([at, v]) => {   // two clicks of decaying noise
+    const a = Math.round(at * SND_RATE), m = Math.round(.05 * SND_RATE); let prev = 0;
+    for (let k = 0; k < m && a + k < n; k++) { const x = (Math.random() * 2 - 1) * Math.pow(1 - k / m, 3); s[a + k] += (x - prev) * v * .5; prev = x; }
   });
-}
-// a camera shutter: two short clicks of filtered noise
-function shutter() {
-  try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) {}
-  if (!beeper) return;
-  const t = beeper.currentTime;
-  [[0, 3800, .7], [.075, 2300, .5]].forEach(([at, f, v]) => {
-    const n = Math.round(beeper.sampleRate * .05), buf = beeper.createBuffer(1, n, beeper.sampleRate), ch = buf.getChannelData(0);
-    for (let k = 0; k < n; k++) ch[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / n, 3);
-    const src = beeper.createBufferSource(), bp = beeper.createBiquadFilter(), g = beeper.createGain();
-    src.buffer = buf; bp.type = "bandpass"; bp.frequency.value = f; bp.Q.value = .8; g.gain.value = v;
-    src.connect(bp).connect(g).connect(beeper.destination); src.start(t + at);
+  else (kind === "ok" ? [[1760, 0, .09]] : [[520, 0, .1], [390, .13, .14]]).forEach(([f, at, d]) => {   // square-wave beeps
+    const a = Math.round(at * SND_RATE), b = Math.min(n, Math.round((at + d) * SND_RATE));
+    for (let i = a; i < b; i++) { const t = (i - a) / SND_RATE, env = Math.max(0, Math.min(1, t / .005, (d - t) / .02)); s[i] += (Math.floor(2 * f * t) % 2 ? -1 : 1) * .3 * env; }
   });
+  return s;
 }
+// 16-bit mono PCM WAV
+function wavBytes(s, rate = SND_RATE) {
+  const b = new ArrayBuffer(44 + s.length * 2), v = new DataView(b), w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + s.length * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, s.length * 2, true);
+  for (let i = 0; i < s.length; i++) v.setInt16(44 + i * 2, Math.round(Math.max(-1, Math.min(1, s[i])) * 32767), true);
+  return b;
+}
+// on a tap: make the sounds and start each one, so they can play later without a tap
+function unlockSound() {
+  try {
+    if (!sounds) sounds = Object.fromEntries(["ok", "bad", "shutter"].map(k => { const a = new Audio(URL.createObjectURL(new Blob([wavBytes(synthSound(k))], { type: "audio/wav" }))); a.preload = "auto"; return [k, a]; }));
+    Object.values(sounds).forEach(a => { const p = a.play(); a.pause(); a.currentTime = 0; if (p) p.catch(() => {}); });
+  } catch (e) {}
+  try { beeper = beeper || new (window.AudioContext || window.webkitAudioContext)(); if (beeper.state !== "running") beeper.resume(); } catch (e) {}
+}
+function webSound(kind) {
+  if (!beeper) return;
+  try {
+    if (beeper.state !== "running") beeper.resume();
+    const s = synthSound(kind), buf = beeper.createBuffer(1, s.length, SND_RATE); buf.getChannelData(0).set(s);
+    const src = beeper.createBufferSource(); src.buffer = buf; src.connect(beeper.destination); src.start();
+  } catch (e) {}
+}
+function sound(kind) {
+  if (!soundOn) return;
+  const a = sounds && sounds[kind];
+  if (!a) return webSound(kind);
+  try { a.currentTime = 0; const p = a.play(); if (p) p.catch(() => webSound(kind)); } catch (e) { webSound(kind); }
+}
+function haptic(pattern) {
+  try { if (navigator.vibrate) { navigator.vibrate(pattern); return; } } catch (e) {}
+  try {
+    if (!hapEl) { hapEl = document.createElement("label"); hapEl.setAttribute("aria-hidden", "true"); hapEl.style.display = "none"; hapEl.innerHTML = `<input type="checkbox" switch tabindex="-1">`; document.body.appendChild(hapEl); }
+    hapEl.click();
+  } catch (e) {}
+}
+function beep(ok = true) { haptic(ok ? 35 : [30, 60, 30]); sound(ok ? "ok" : "bad"); }
+function shutter() { haptic(20); sound("shutter"); }
 function itemForCode(code, items) {
   const { key } = barcodeKey(code), known = (pantry.codes || {})[key];
   return items.find(it => it.barcode && barcodeKey(it.barcode).key === key) || (known && items.find(it => it.name.toLowerCase() === known.name.toLowerCase()));
 }
 const whereExtra = () => STORES.includes(scanWhere) ? { where: scanWhere } : {};
 /* Puts a scanned (or typed) thing in. Another of something already there
-   adds one to how many, except the first time you find it in a recount,
-   which only ticks it off. */
+   adds one to how many. A recount counts from nothing instead: the first
+   time you find something it's 1, and each one after adds 1. */
 function addScanned(name, extra) {
   const st = recount(), items = pantry.items || [];
   const before = findPantryItem(items, name, extra.barcode);
@@ -1719,53 +1831,75 @@ function addScanned(name, extra) {
   const firstFind = before && st && inArea(before, st.area) && !st.seen.includes(before.id);
   addToPantry([name], Object.assign({}, whereExtra(), extra));
   const it = findPantryItem(pantry.items || [], name, extra.barcode);
-  if (it && before && !firstFind) setQty(it.id, qtyOf(before) + 1);
+  // a recount counts from nothing: the first one found is 1, each one after adds 1
+  if (it && before) setQty(it.id, firstFind ? 1 : qtyOf(before) + 1);
   const kind = !before ? (st ? "new" : "added") : firstFind ? "found" : "more";
-  return { text: it ? it.name : name, id: it && it.id, before: snap, kind };
+  return { text: it ? it.name : name, id: it && it.id, before: snap, kind, n: 1, rc: !!st };
 }
 function undoScan(n) {
   const x = scanned[n]; if (!x || x.undone) return;
   x.undone = true;
   if (x.used) savePantry(doc => { doc.items = (doc.items || []).concat(x.used); const i = (doc.gone || []).map(g => g.name).lastIndexOf(x.used.name); if (i >= 0) doc.gone.splice(i, 1); return doc; });
   else if (x.id) savePantry(doc => { doc.items = x.before ? (doc.items || []).map(it => it.id === x.id ? x.before : it) : (doc.items || []).filter(it => it.id !== x.id);
-    if (doc.stocktake && (!x.before || x.kind === "found")) doc.stocktake.seen = doc.stocktake.seen.filter(s => s !== x.id); return doc; });
-  refreshScanner();
+    if (doc.stocktake && (!x.before || x.kind === "found")) doc.stocktake.seen = doc.stocktake.seen.filter(s => s !== x.id);
+    if (doc.stocktake && doc.stocktake.added && !x.before) doc.stocktake.added = doc.stocktake.added.filter(s => s !== x.id); return doc; });
+  if (x.inc) queueIncoming([x.inc]);   // from a grocery order: it goes back on the order's list
+  showCard(x);
 }
-function logScan(entry) { entry.at = Date.now(); scanned.push(entry); refreshScanner(); }
-const KIND = { found: "Found", new: "New", added: "Added", more: "+1", used: "Used up", used1: "−1" };
+function logScan(entry) { entry.at = Date.now(); scanned.push(entry); showCard(entry); }
+/* The card for one scan: the latest, or one tapped in the list. Shut, it
+   names the item and says whether it's new or one you already had, then
+   goes after 4 s (8 s if it couldn't be read). Tap it and it opens and
+   stays: how many, undo, details, "same as". */
+const CARD_MS = 4000;
+let cardX = null, cardOpen = false, cardT = 0, cardRun = 0;
+const cardMs = x => x && x.failed ? 8000 : CARD_MS;
+function showCard(x, open = false) {
+  cardX = x || null; cardOpen = !!(x && open); clearTimeout(cardT);
+  if (x && !open && !x.pending) cardT = setTimeout(() => { if (cardX === x && !cardOpen) { cardX = null; refreshScanner(); } }, cardMs(x));
+  cardRun++; refreshScanner();
+}
+const KIND = { found: "Found", new: "New", added: "New", more: "Had it", used: "Used up", used1: "Used 1" };
 function scanRow(x, n) {
   const it = x.id && (pantry.items || []).find(i => i.id === x.id);
   if (x.pending) return `<div class="sl"><span class="k">Reading</span><span>${esc(x.text)}</span></div>`;
   if (x.failed) return `<div class="sl"><span class="k">Unread</span><span>${esc(x.text)}</span>${x.shots && labelAI() !== "never" ? `<button class="btn small plain" data-claude="${n}">Use Claude</button>` : ""}<button class="btn small plain" data-scanname="${n}">Name it</button></div>`;
   const k = x.used ? "used" : x.kind;
-  return `<button class="sl ${esc(k || "")}${x.undone ? " undone" : ""}" ${it && !x.undone ? `data-scandetail="${n}"` : "disabled"}><span class="k">${KIND[k] || ""}</span><span>${esc(x.merged ? `${x.text} (your ${x.merged})` : x.text)}</span>${it && qtyOf(it) > 1 ? `<i>×${qtyOf(it)}</i>` : ""}</button>`;
+  return `<button class="sl ${esc(k || "")}${x.undone ? " undone" : ""}" ${it && !x.undone ? `data-scancard="${n}"` : "disabled"}><span class="k">${KIND[k] || ""}</span><span>${esc(x.merged ? `${x.text} (your ${x.merged})` : x.text)}</span>${it && qtyOf(it) > 1 ? `<i>×${qtyOf(it)}</i>` : ""}</button>`;
 }
-// the card for the latest scan: what went in, how many, tap for details
+// new or one you had, in words
+function cardStatus(x, it) {
+  const q = qtyOf(it);
+  if (x.kind === "used1") return `One used · ${q} left`;
+  if (x.rc) return x.kind === "new" ? `New · counted ${q}` : `Counted · ${q} so far`;   // a recount starts from nothing: no "already had"
+  return x.kind === "more" ? `Already had it · now ${q}` : "New to the pantry";
+}
 function scanCardHTML() {
-  const n = scanned.length - 1, x = scanned[n];
-  if (!x || Date.now() - x.at > 45000 && !x.pending) return "";
-  if (x.pending) return `<div class="spin"></div><div class="what"><b>${esc(x.text)}</b><span>${/photos/.test(x.text) ? "Keep scanning; it goes in when it's read." : "One moment."}</span></div>`;
-  if (x.failed) return `<div class="what"><b>${esc(x.text)}</b><span>${x.shots && labelAI() !== "never" ? "Claude can read it, or name it yourself." : "Name it yourself instead."}</span></div>${x.shots && labelAI() !== "never" ? `<button class="act" data-claude="${n}">Use Claude</button>` : ""}<button class="act" data-scanname="${n}">Name it</button>`;
+  const x = cardX, n = scanned.indexOf(x);
+  if (!x || n < 0) return "";
+  const claudeOk = x.shots && labelAI() !== "never";
+  if (x.pending) return `<div class="spin"></div><div class="what"><b>${esc(x.text)}</b><span>${/pack|photos|Claude/.test(x.text) ? "Keep scanning; it goes in when it's read." : "One moment."}</span></div>`;
+  if (x.failed) return `<div class="what"><b>${esc(x.text)}</b><span>${claudeOk ? "Claude can read it, or name it yourself." : "Name it yourself instead."}</span></div>${claudeOk ? `<button class="act" data-claude="${n}">Use Claude</button>` : ""}<button class="act" data-scanname="${n}">Name it</button>`;
   if (x.undone) return `<div class="what"><b>Undone</b><span>${esc(x.text)} came off the list.</span></div>`;
   if (x.used) return `<div class="what"><b>Used up: ${esc(x.used.name)}</b><span>Off the list.</span></div><button class="act" data-scanundo="${n}">Undo</button>`;
   const it = (pantry.items || []).find(i => i.id === x.id);
   if (!it) return "";
-  const q = qtyOf(it), nut = it.nut && it.nut.kcal != null ? `${it.nut.kcal} kcal/100 g${it.nut.p != null ? `, P ${it.nut.p}` : ""}` : "";
-  const say = { found: "Found", new: "Added (new)", added: "Added", more: "Added another", used1: "One used" }[x.kind] || "Added";
+  const status = esc(cardStatus(x, it)), name = esc(it.name);
   const cands = x.kind === "new" && !x.merged ? sameAsCandidates(it.name, pantry.items || [], recount(), it.id) : [];
-  const sub = x.nutBusy ? "Reading the nutrition with Claude…" : x.askNut ? `No nutrition read. <u data-claudenut="${n}">Read it with Claude</u>` : cands.length ? `Same as ${cands.map(c => `<u data-merge="${n}" data-into="${c.id}">${esc(c.name)}</u>`).join(" or ")}? Tap to match.` : [AREAS[areaOf(it)][0], it.size, nut].filter(Boolean).map(esc).join(" · ") + " · tap for details";
-  return `<button class="what" data-scandetail="${n}"><b>${esc(say)}: ${esc(it.name)}</b><span>${sub}</span></button>
-    <div class="step"><button data-qty="${it.id}" data-d="-1" aria-label="One fewer"${q <= 1 ? " disabled" : ""}>−</button><b>${q}</b><button data-qty="${it.id}" data-d="1" aria-label="One more">+</button></div>
-    ${x.kind === "found" ? "" : `<button class="act" data-scanundo="${n}" aria-label="Undo">Undo</button>`}`;
+  if (!cardOpen) {   // shut: "+1 Chicken thighs" and nothing louder; tap for the rest
+    const hint = x.nutBusy ? "Reading the nutrition…" : x.askNut ? "No nutrition read: tap to fix" : cands.length ? `Your ${cands[0].name}? Tap` : "";
+    return `<button class="what" data-cardopen="${n}"><b><span class="plus">${x.kind === "used1" ? "−" : "+"}${x.n || 1}</span>${name}</b>${hint ? `<span>${esc(hint)}</span>` : ""}</button>`;
+  }
+  const q = qtyOf(it), nut = it.nut && it.nut.kcal != null ? `${it.nut.kcal} kcal/100 g${it.nut.p != null ? `, P ${it.nut.p}` : ""}` : "";
+  const info = [AREAS[areaOf(it)][0], it.size, nut].filter(Boolean).map(esc).join(" · ");
+  return `<div class="row"><div class="what"><b>${name}</b><span><i class="tag">${status}</i>${info ? " · " + info : ""}</span></div><button class="x" data-cardclose="1" aria-label="Close">×</button></div>
+    ${cands.length ? `<div class="same">Same as one already on the list?<br>${cands.map(c => `<button class="act" data-merge="${n}" data-into="${c.id}">${esc(c.name)}</button>`).join("")}</div>` : ""}
+    ${x.nutBusy ? `<div class="same">Reading the nutrition with Claude…</div>` : x.askNut ? `<div class="same">No nutrition read. <button class="act" data-claudenut="${n}">Read it with Claude</button></div>` : ""}
+    ${x.kind === "used1" ? "" : `<div class="row"><span class="lbl">${x.rc ? "Counting" : "Adding"} <b>${x.n || 1}</b> · ${x.rc ? "counted so far" : "total now"} <b>${q}</b></span><div class="step"><button data-scanqty="${n}" data-d="-1" aria-label="One fewer"${(x.n || 1) <= 1 ? " disabled" : ""}>−</button><b>${x.n || 1}</b><button data-scanqty="${n}" data-d="1" aria-label="One more">+</button></div></div>`}
+    <div class="row acts"><button class="act" data-scandetail="${n}">Details</button>${x.kind === "found" ? "" : `<button class="act" data-scanundo="${n}">Undo</button>`}</div>`;
 }
 function scanListHTML() {
   const st = recount();
-  if (st && scFinishing) {
-    const todo = (pantry.items || []).filter(it => inArea(it, st.area) && !st.seen.includes(it.id));
-    return `<div class="rc-sum"><b>${todo.length ? `${todo.length} not found` : "Everything found"}</b><p>${todo.length ? "Take them off the list, or keep them if they're somewhere else." : "The list matches what's there."}</p>
-      <div class="rc-acts">${todo.length ? `<button class="btn small" data-scfin="remove">Remove ${todo.length}</button><button class="btn small plain" data-scfin="keep">Keep them</button>` : `<button class="btn small" data-scfin="keep">Done</button>`}<button class="btn small plain" data-scfin="back">Back</button></div></div>` +
-      todo.map(it => `<div class="rc-row"><div class="main"><b>${esc(it.name)}</b><span>${esc(it.cat || "Other")}</span></div></div>`).join("");
-  }
   const log = scanned.map((x, n) => scanRow(x, n)).reverse().join("");
   let h = "";
   if (st && scanMode !== "use") {
@@ -1778,14 +1912,18 @@ function scanListHTML() {
     if (done.length) h += `<h3 class="rc-h">Found</h3>` + done.map(it => `<div class="rc-row ok"><div class="main"><b>${qtyOf(it) > 1 ? qtyOf(it) + "× " : ""}${esc(it.name)}</b></div><button class="rc-un" data-unstill="${it.id}" aria-label="${esc(it.name)}: not here after all">✓</button></div>`).join("");
     return h;
   }
+  if (!log && incoming().length) return incomingBtn() + `<p class="sc-hint">Or scan a barcode: a beep means it's in.</p>`;
   if (!log) return `<p class="sc-hint">${scanMode === "use" ? "Scan something you've finished and it comes off the list." : "Hold a barcode in the box: a beep means it's in. Or type it above and tap +."}</p>`;
-  return `<h3 class="rc-h">Scanned now</h3><div class="sc-log">${log}</div>`;
+  return (scanMode === "use" ? "" : incomingBtn()) + `<h3 class="rc-h">Scanned now</h3><div class="sc-log">${log}</div>`;
 }
+const incomingBtn = () => incoming().length ? `<button class="btn small" data-incoming="1" style="margin-top:12px">Add from recent grocery order (${incoming().length})</button>` : "";
 function refreshScanner() {
   const el = document.getElementById("scanner"); if (!el) return;
   const st = recount(), last = el._last || (el._last = {});
   const set = (id, h) => { if (last[id] === h) return; last[id] = h; el.querySelector("#" + id).innerHTML = h; };
   set("sc-sub", st ? `Recounting ${esc(AREAS[st.area][0].toLowerCase())}` : scanMode === "use" ? "Using up" : "Adding");
+  set("sc-snd", soundOn ? "Sound on" : "Sound off");
+  el.querySelector("#sc-snd").setAttribute("aria-pressed", String(soundOn));
   set("sc-mode", [["add", "Adding"], ["use", "Using up"]].map(([k, l]) => `<button data-scanmode="${k}" aria-pressed="${scanMode === k}">${l}</button>`).join(""));
   set("sc-where", `<span class="lbl">Goes in</span>` + [["auto", "Auto"], ["fridge", "Fridge"], ["freezer", "Freezer"], ["cupboard", "Pantry"]].map(([k, l]) => `<button data-scwhere="${k}" aria-pressed="${scanWhere === k}">${l}</button>`).join(""));
   el.querySelector("#sc-where").hidden = scanMode === "use";
@@ -1793,24 +1931,29 @@ function refreshScanner() {
   el.querySelector("#sc-aim").hidden = !!capture;
   set("sc-list", scanListHTML());
   const card = scanCardHTML(), c = el.querySelector("#sc-card");
-  if (last.card !== card) { last.card = card; c.innerHTML = card; c.hidden = !card; }
+  set("sc-card-in", card);
+  c.hidden = !card; c.classList.toggle("open", !!card && cardOpen); c.classList.toggle("stay", !!(cardX && cardX.pending));
+  if (last.run !== cardRun) {   // a new showing: the time bar starts again
+    last.run = cardRun; const tb = c.querySelector(".sc-timer");
+    tb.classList.remove("run"); void tb.offsetWidth; tb.style.setProperty("--t", cardMs(cardX) + "ms"); tb.classList.add("run");
+  }
 }
 const refreshScanLog = refreshScanner;
 function openScanner() {
   if (scanning) return;
-  try { beeper = beeper || new (window.AudioContext || window.webkitAudioContext)(); beeper.resume(); } catch (e) {}   // sound needs a tap to start on iPhone
-  scanned = []; scanning = true; scFinishing = false;
+  unlockSound();   // sound needs a tap to start on iPhone: this is the tap
+  scanned = []; scanning = true; cardX = null; cardOpen = false;
   const st = recount();
   scanWhere = st && st.area !== "all" ? st.area : local.get("scanwhere", "auto");
   const el = document.createElement("div");
   el.id = "scanner"; el.className = "scanner"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Scan the pantry");
-  el.innerHTML = `<div class="sc-head"><h2>Scan</h2><span class="sub" id="sc-sub"></span><button class="sc-done" data-scdone="1">Done</button></div>
+  el.innerHTML = `<div class="sc-head"><h2>Scan</h2><span class="sub" id="sc-sub"></span><button class="sc-snd" id="sc-snd" data-scsound="1"></button><button class="sc-done" data-scdone="1">Done</button></div>
     <div class="sc-cam video"><video id="pcam" playsinline muted autoplay></video><canvas id="sc-hl"></canvas><div class="aim" id="sc-aim"></div><div id="sc-cap"></div></div>
     <div class="sc-body"><div class="sc-ctrls"><div class="lvl" id="sc-mode"></div><div class="lvl" id="sc-where"></div></div>
       <form class="sc-add" id="sc-add"><input id="sc-add-in" list="sc-sugg" placeholder="Or type it, e.g. eggs, milk" autocomplete="off" enterkeyhint="done"><button type="submit" aria-label="Add it">+</button></form>
       <datalist id="sc-sugg">${pantrySuggestions().map(x => `<option value="${esc(x)}">`).join("")}</datalist>
       <div id="sc-list"></div></div>
-    <div class="sc-card" id="sc-card" hidden></div>`;
+    <div class="sc-card" id="sc-card" hidden><div id="sc-card-in"></div><i class="sc-timer"></i></div>`;
   document.body.appendChild(el); document.body.classList.add("noscroll");
   wireScanner(el); refreshScanner(); startPantryScan();
 }
@@ -1825,18 +1968,20 @@ function wireScanner(el) {
   el.addEventListener("click", e => {
     const t = e.target;
     if (t.closest("[data-scdone]")) { closeScanner(); return; }
+    if (t.closest("[data-scsound]")) { soundOn = !soundOn; local.set("scansound", soundOn); if (soundOn) { unlockSound(); beep(); } refreshScanner(); return; }
     const sm = t.closest("[data-scanmode]"); if (sm) { scanMode = sm.dataset.scanmode; refreshScanner(); return; }
     const sw = t.closest("[data-scwhere]"); if (sw) { scanWhere = sw.dataset.scwhere; if (!recount()) local.set("scanwhere", scanWhere); refreshScanner(); return; }
-    const q = t.closest("[data-qty]"); if (q) { const it = (pantry.items || []).find(x => x.id === q.dataset.qty); if (it) setQty(it.id, Math.max(1, qtyOf(it) + +q.dataset.d)); return; }
+    const co = t.closest("[data-cardopen]") || t.closest("[data-scancard]"); if (co) { const x = scanned[+(co.dataset.cardopen || co.dataset.scancard)]; if (x) showCard(x, true); return; }
+    if (t.closest("[data-cardclose]")) { showCard(null); return; }
+    // the card's − / + change how many this scan put in; the total moves with it
+    const q = t.closest("[data-scanqty]"); if (q) { const x = scanned[+q.dataset.scanqty], d = +q.dataset.d, it = x && (pantry.items || []).find(i => i.id === x.id);
+      if (it && (x.n || 1) + d >= 1) { x.n = (x.n || 1) + d; setQty(it.id, Math.max(1, qtyOf(it) + d)); } return; }
     const mg = t.closest("[data-merge]"); if (mg) { const x = scanned[+mg.dataset.merge], into = (pantry.items || []).find(i => i.id === mg.dataset.into);
       if (x && into) { mergeInto(x.id, into.id); x.merged = into.name; x.id = into.id; x.kind = "found"; beep(); refreshScanner(); } return; }
     const sh = t.closest("[data-still]"); if (sh) { confirmItem(sh.dataset.still); beep(); return; }
     const un = t.closest("[data-unstill]"); if (un) { const id = un.dataset.unstill; savePantry(doc => { if (doc.stocktake) doc.stocktake.seen = doc.stocktake.seen.filter(x => x !== id); return doc; }); return; }
-    if (t.closest("[data-scfinish]")) { scFinishing = true; refreshScanner(); return; }
-    const sf = t.closest("[data-scfin]"); if (sf) { const how = sf.dataset.scfin;
-      if (how === "back") { scFinishing = false; refreshScanner(); return; }
-      const st = recount(), missing = st ? (pantry.items || []).filter(it => inArea(it, st.area) && !st.seen.includes(it.id)).length : 0;
-      finishRecount(how === "remove"); scFinishing = false; closeScanner(); toast(how === "remove" && missing ? `Recount done: ${missing} removed` : "Recount done"); return; }
+    if (t.closest("[data-scfinish]")) { openReview(); return; }
+    if (t.closest("[data-incoming]")) { openIncoming(); return; }
     const su = t.closest("[data-scanundo]"); if (su) { undoScan(+su.dataset.scanundo); return; }
     const cl = t.closest("[data-claude]"); if (cl) { const x = scanned[+cl.dataset.claude]; if (x && x.shots) claudeRead(x); return; }
     const cn = t.closest("[data-claudenut]"); if (cn) { e.stopPropagation(); const x = scanned[+cn.dataset.claudenut]; if (x) claudeNutrition(x); return; }
@@ -1857,7 +2002,7 @@ function freshSighting(text, now, gap = 1500) {
 }
 async function onScan(text) {
   const now = Date.now();
-  if (!freshSighting(text, now) || psheet || capture) return;
+  if (!freshSighting(text, now) || psheet || capture || review || incSheet) return;
   if (scanMode === "use") {
     const gs1 = parseGS1(text), it = itemForCode(gs1 ? gs1.gtin : text, pantry.items || []);
     if (!it) { beep(false); toast("That isn't in the pantry"); return; }
@@ -1886,14 +2031,14 @@ async function onScan(text) {
 }
 /* Photo capture for an unknown barcode, so nothing needs typing: the frame
    that read the barcode is the first photo (on shop-packed meat that label
-   has the weight and use-by), then the front with the name, then the
-   nutrition panel. For each, it looks for text in view (outlined on the
-   camera), waits for the phone to be still for a couple of seconds, and
-   takes it with a shutter sound. The photos are read in the background
-   (read-label) while scanning carries on; the item lands in the card. */
+   has the weight and use-by), then the front, taken when you tap the
+   shutter (a pack's front has too much print for a machine to know which is
+   the name), then the nutrition panel, which takes itself: the phone keeps
+   reading what's in view and shoots once it has read a nutrition table.
+   The photos are read in the background while scanning carries on; the
+   item lands in the card. */
 let capture = null;
 const CAP_STEPS = { front: ["New item:", "photograph the front, with its name", "Skip"], nutrition: ["Last one:", "the nutrition panel", "No panel"] };
-const HOLD_MS = 1800;
 function snapFrame() {
   const v = document.getElementById("pcam"); if (!v || !v.videoWidth) return null;
   const k = Math.min(1, 1024 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");   // ~1,000 tokens a photo
@@ -1919,84 +2064,121 @@ function steadyStep(c, diff, dt) {
   c.steady = c.moved && diff < 4 ? c.steady + dt : 0;
   return c.steady >= 900;
 }
-/* Where the text is: printing makes many sharp light-dark edges close
-   together, so cells of the frame dense in them, grouped, are the text block.
-   A rough finder (no reading happens on the phone); the photo is read later. */
-const TS_W = 128, TS_H = 96, tsamp = document.createElement("canvas"); tsamp.width = TS_W; tsamp.height = TS_H;
-function textBoxFrom(lum, W, H) {
-  const C = 8, gw = Math.floor(W / C), gh = Math.floor(H / C), hot = new Uint8Array(gw * gh);
-  for (let cy = 0; cy < gh; cy++) for (let cx = 0; cx < gw; cx++) {
-    let e = 0, lo = 255, hi = 0;
-    for (let y = cy * C; y < cy * C + C; y++) for (let x = cx * C; x < cx * C + C; x++) {
-      const a = lum[y * W + x]; if (a < lo) lo = a; if (a > hi) hi = a;
-      if (x < cx * C + C - 1 && Math.abs(a - lum[y * W + x + 1]) > 28) e++;
-    }
-    hot[cy * gw + cx] = e >= 10 && hi - lo > 70 ? 1 : 0;
-  }
-  let best = null; const seen = new Uint8Array(gw * gh);
-  for (let i = 0; i < hot.length; i++) {
-    if (!hot[i] || seen[i]) continue;
-    const q = [i]; seen[i] = 1; let n = 0, x0 = gw, y0 = gh, x1 = 0, y1 = 0;
-    while (q.length) {
-      const k = q.pop(), x = k % gw, y = (k / gw) | 0; n++;
-      x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
-      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { const nx = x + dx, ny = y + dy, m = ny * gw + nx; if (nx >= 0 && ny >= 0 && nx < gw && ny < gh && hot[m] && !seen[m]) { seen[m] = 1; q.push(m); } });
-    }
-    if (!best || n > best.n) best = { n, x: x0 * C, y: y0 * C, w: (x1 - x0 + 1) * C, h: (y1 - y0 + 1) * C };
-  }
-  return best && best.n >= 3 && best.n < gw * gh * .85 ? best : null;
+/* Is a nutrition table in view? The words the reader found that are a
+   panel's own row names (energy, fat, saturates, carbohydrate, sugars,
+   fibre, protein, salt): how many different ones, and the box around their
+   rows. A front, an ingredients list or a recipe has one or two at most. */
+const NUT_KEYS = ["energy", "kcal", "kj", "fat", "saturate", "carbohydrate", "sugar", "fibre", "fiber", "protein", "salt", "nutrition"];
+function panelFrom(words) {
+  const ws = (words || []).filter(w => w && w.bbox), hits = new Set(), rows = [];
+  ws.forEach(w => {
+    const t = String(w.text || "").toLowerCase().replace(/[^a-z]/g, "");
+    const k = t && NUT_KEYS.find(k => t.startsWith(k) || (k.length > 4 && t.includes(k)));
+    if (k) { hits.add(k === "fiber" ? "fibre" : k); rows.push(w.bbox); }
+  });
+  if (!rows.length) return { n: 0, box: null };
+  const y0 = Math.min(...rows.map(b => b.y0)), y1 = Math.max(...rows.map(b => b.y1));
+  const inRows = ws.filter(w => { const c = (w.bbox.y0 + w.bbox.y1) / 2; return c >= y0 && c <= y1; }).map(w => w.bbox);
+  const x0 = Math.min(...inRows.map(b => b.x0)), x1 = Math.max(...inRows.map(b => b.x1));
+  return { n: hits.size, box: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } };
 }
-function textBox() {
-  const v = document.getElementById("pcam"); if (!v || !v.videoWidth) return null;
-  const g = tsamp.getContext("2d", { willReadFrequently: true }); g.drawImage(v, 0, 0, TS_W, TS_H);
-  const d = g.getImageData(0, 0, TS_W, TS_H).data, lum = new Float32Array(TS_W * TS_H);
-  for (let i = 0; i < lum.length; i++) lum[i] = (d[i * 4] * 3 + d[i * 4 + 1] * 6 + d[i * 4 + 2]) / 10;
-  return textBoxFrom(lum, TS_W, TS_H);
+// the reader's words put back into rows (by height), left to right, for parseNutrition
+function linesFromWords(words) {
+  const ws = (words || []).filter(w => w && w.bbox && String(w.text || "").trim())
+    .map(w => ({ t: String(w.text).trim(), x: w.bbox.x0, y: (w.bbox.y0 + w.bbox.y1) / 2, h: w.bbox.y1 - w.bbox.y0 })).sort((a, b) => a.y - b.y);
+  const rows = [];
+  ws.forEach(w => {
+    const r = rows.find(r => Math.abs(r.y - w.y) < Math.max(4, Math.min(r.h, w.h) * .6));
+    if (r) { r.ws.push(w); r.y += (w.y - r.y) / r.ws.length; } else rows.push({ y: w.y, h: w.h, ws: [w] });
+  });
+  return rows.sort((a, b) => a.y - b.y).map(r => r.ws.sort((a, b) => a.x - b.x).map(w => w.t).join(" ")).join("\n");
 }
-// outline the text on the camera (the picture fills its box, cropped, like object-fit: cover)
-function drawHighlight(box) {
+// the table moved enough to move the outline: its middle by over 6% of the picture, or its size by over 20%
+function boxMoved(a, b) {
+  return Math.hypot(a.x + a.w / 2 - b.x - b.w / 2, a.y + a.h / 2 - b.y - b.h / 2) > .06 || Math.abs(b.w / a.w - 1) > .2 || Math.abs(b.h / a.h - 1) > .2;
+}
+const roundNut = n => Object.fromEntries(Object.entries(n).map(([k, v]) => [k, k === "kcal" ? Math.round(v) : Math.round(v * 10) / 10]));
+// outline a box (in a W × H picture of the camera) on the camera, which fills its box cropped, like object-fit: cover
+function drawHighlight(box, W0, H0) {
   const cv = document.getElementById("sc-hl"), v = document.getElementById("pcam"); if (!cv || !v) return;
   const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  if (!box || !v.videoWidth) return;
+  if (!box || !v.videoWidth || !W0 || !H0) return;
   const s = Math.max(W / v.videoWidth, H / v.videoHeight), ox = (W - v.videoWidth * s) / 2, oy = (H - v.videoHeight * s) / 2;
-  const kx = v.videoWidth / TS_W * s, ky = v.videoHeight / TS_H * s;
+  const kx = v.videoWidth / W0 * s, ky = v.videoHeight / H0 * s;
   const x = ox + box.x * kx - 6, y = oy + box.y * ky - 6, w = box.w * kx + 12, h = box.h * ky + 12;
   g.lineWidth = 3; g.strokeStyle = "rgba(255, 214, 10, .95)"; g.fillStyle = "rgba(255, 214, 10, .13)";
   g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, 10); else g.rect(x, y, w, h); g.fill(); g.stroke();
 }
+// the camera as it is now, in grey with a little more contrast, for the reader
+function grabFrame(max = 1280) {
+  const v = document.getElementById("pcam"); if (!v || !v.videoWidth) return null;
+  const k = Math.min(1, max / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
+  c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+  const g = c.getContext("2d"); g.filter = "grayscale(1) contrast(1.3)"; g.drawImage(v, 0, 0, c.width, c.height);
+  return c;
+}
+const pause = ms => new Promise(r => setTimeout(r, ms));
 function startCapture(hit) {
   const first = snapFrame();
-  capture = { hit, shots: first ? [{ role: "barcode", image: first }] : [], step: "front", moved: false, hold: 0, stepAt: Date.now(), px: null, box: null };
+  capture = { hit, shots: first ? [{ role: "barcode", image: first }] : [], step: "front", stepAt: Date.now(), px: null, diff: 999 };
   ocr().catch(() => {});   // load the text reader while the photos are taken
   refreshScanner();
   capture.timer = setInterval(captureTick, 120);
 }
 function captureTick() {
   const c = capture; if (!c) return;
-  const r = frameChange(c.px); c.px = r.px;
-  const b = textBox();
-  c.box = b && c.box ? { x: (c.box.x + b.x) / 2, y: (c.box.y + b.y) / 2, w: (c.box.w + b.w) / 2, h: (c.box.h + b.h) / 2 } : b;
-  drawHighlight(c.box);
-  if (r.diff > 14) { c.moved = true; c.hold = 0; }
-  else { if (!c.moved && Date.now() - c.stepAt > 2500) c.moved = true; c.hold = c.moved && r.diff < 5 ? c.hold + 120 : 0; }
-  const need = c.box ? HOLD_MS : HOLD_MS + 1500, p = Math.min(1, c.hold / need);
-  const ring = document.getElementById("cap-prog"); if (ring) ring.style.setProperty("--p", p.toFixed(3));
-  const say = document.getElementById("cap-say");
-  if (say) say.textContent = !c.moved ? "Turn it to that side." : c.box ? (p > 0 ? "Got it. Hold still…" : "Text found. Hold still.") : "Looking for the text…";
-  if (p >= 1) takeShot();
+  const r = frameChange(c.px); c.px = r.px; c.diff = r.diff;
+  const say = document.getElementById("cap-say"), ring = document.getElementById("cap-prog");
+  if (c.step === "front") { if (say) say.textContent = "Get the name in view, then tap the shutter."; return; }
+  // the outline glides to where the table is locked, a quarter of the way each tick, so it never jumps
+  const L = c.lock;
+  if (!L) c.shown = null;
+  else if (!c.shown) c.shown = Object.assign({}, L);
+  else ["x", "y", "w", "h"].forEach(k => { c.shown[k] += (L[k] - c.shown[k]) * .25; });
+  drawHighlight(c.shown, 1, 1);
+  if (ring) ring.style.setProperty("--p", L ? "1" : "0");   // no outline and no filling ring until it's locked on
+  if (say) say.textContent = !c.reader ? "Getting the reader ready…" : L ? "Nutrition table found. Hold still while it reads…" : "Point it at the nutrition table.";
+}
+/* The nutrition step: read what's in view, again and again, while the
+   phone is still. Once it sees three or more of a panel's row names and the
+   numbers make sense (calories agree with the macros), that's the panel: it
+   takes the photo and keeps those numbers. If it clearly sees the table but
+   the numbers won't come after three goes, it takes the photo anyway for the
+   full read (or Claude). The shutter and "No panel" still work any time. */
+async function nutLoop(c) {
+  let w; try { w = await ocr(); } catch (e) { return; }   // no reader: the shutter still works
+  c.reader = true;
+  let tries = 0;
+  while (capture === c && c.step === "nutrition") {
+    if (c.diff > 10) { await pause(150); continue; }   // moving: the picture is blurred
+    const f = grabFrame(); if (!f) { await pause(200); continue; }
+    let data = null;
+    try { await w.setParameters({ tessedit_pageseg_mode: "11", preserve_interword_spaces: "1" }); data = (await w.recognize(f)).data; }   // 11: words anywhere in the picture
+    catch (e) { await pause(300); continue; }
+    if (capture !== c || c.step !== "nutrition") return;
+    const p = panelFrom(data.words);
+    c.panel = p;
+    // locked on: the outline stays put unless the table really moved, and lets go only after two looks without it
+    if (p.n >= 3) { const b = { x: p.box.x / f.width, y: p.box.y / f.height, w: p.box.w / f.width, h: p.box.h / f.height }; c.miss = 0; if (!c.lock || boxMoved(c.lock, b)) c.lock = b; }
+    else if (++c.miss >= 2) c.lock = null;
+    if (p.n < 3) { tries = 0; continue; }
+    const n = parseNutrition(linesFromWords(data.words));
+    if (nutritionOk(n)) { c.liveNut = roundNut(n); takeShot(); return; }
+    if (p.n >= 4 && ++tries >= 3) { takeShot(); return; }
+  }
 }
 function takeShot(skip) {
   const c = capture; if (!c) return;
-  if (!skip) { const img = snapFrame(); if (img) { c.shots.push({ role: c.step, image: img }); shutter(); flashCam(); } }
-  if (c.step === "front") { Object.assign(c, { step: "nutrition", moved: false, hold: 0, stepAt: Date.now(), box: null }); drawHighlight(null); refreshScanner(); return; }
+  if (!skip) { const img = snapFrame(); if (img) { c.shots.push(Object.assign({ role: c.step, image: img }, c.step === "nutrition" && c.liveNut ? { nut: c.liveNut } : {})); shutter(); flashCam(); } }
+  if (c.step === "front") { Object.assign(c, { step: "nutrition", stepAt: Date.now(), panel: null, lock: null, shown: null, miss: 0, liveNut: null }); drawHighlight(null); refreshScanner(); nutLoop(c); return; }
   endCapture(); readShots(c);
 }
 function endCapture() { if (capture) clearInterval(capture.timer); capture = null; drawHighlight(null); refreshScanner(); }
 function captureOverlay() {
   const [n, say, skip] = CAP_STEPS[capture.step];
-  return `<div class="cap"><div class="cap-top"><b>${n}</b> ${esc(say)}<span id="cap-say">Looking for the text…</span></div>
+  return `<div class="cap"><div class="cap-top"><b>${n}</b> ${esc(say)}<span id="cap-say">${capture.step === "front" ? "Get the name in view, then tap the shutter." : "Point it at the nutrition table."}</span></div>
     <div class="cap-side"><button class="cap-shoot" id="cap-prog" data-capnow="1" aria-label="Take the photo now"><i></i></button><button data-capskip="1">${skip}</button><button data-captype="1">Type it</button></div></div>`;
 }
 /* Reading a pack on the phone, for free: the photos are read in the browser
@@ -2079,8 +2261,9 @@ function upscale(b64) {
 }
 async function readOnPhone(shots) {
   const w = await ocr(), out = { name: null, nut: null, size: null };
-  const lines = { barcode: [], front: [] }; let panel = "", all = "";
+  const lines = { barcode: [], front: [] }; let panel = "", all = "", liveNut = null;
   for (const sh of shots) {
+    if (sh.nut) { liveNut = sh.nut; continue; }   // read off the camera already, and checked
     const panelShot = sh.role === "nutrition";
     await w.setParameters({ tessedit_pageseg_mode: panelShot ? "4" : "3", preserve_interword_spaces: "1" });   // 4: rows of a table
     const { data } = await w.recognize(panelShot ? await upscale(sh.image) : "data:image/jpeg;base64," + sh.image);
@@ -2089,8 +2272,8 @@ async function readOnPhone(shots) {
     else lines[sh.role] = (data.lines || []).map(l => ({ text: l.text, h: l.bbox.y1 - l.bbox.y0, y: l.bbox.y0, conf: l.confidence }));
   }
   out.name = pickTitle(lines.front) || pickTitle(lines.barcode);
-  const n = parseNutrition(panel || all);
-  if (nutritionOk(n)) out.nut = Object.fromEntries(Object.entries(n).map(([k, v]) => [k, k === "kcal" ? Math.round(v) : Math.round(v * 10) / 10]));
+  const n = liveNut ? null : parseNutrition(panel || all);
+  if (liveNut) out.nut = liveNut; else if (nutritionOk(n)) out.nut = roundNut(n);
   out.size = sizeIn(lines.front.map(l => l.text).join(" ")) || sizeIn(all);
   return out;
 }
@@ -2098,7 +2281,7 @@ function landRead(entry, hit, r) {
   if (hit.key) rememberCode(hit.key, { name: r.name, nut: r.nut, size: r.size, cat: r.cat });
   const extra = { barcode: hit.code }; if (r.nut) extra.nut = r.nut; if (r.size) extra.size = r.size; if (r.useBy) extra.useBy = r.useBy; if (r.cat) extra.forceCat = r.cat;
   Object.assign(entry, addScanned(r.name, extra), { pending: false, failed: false, at: Date.now() });
-  beep(); refreshScanner();
+  beep(); showCard(entry);
 }
 async function readShots(c) {
   const hit = c.hit, entry = { text: "Reading the pack on your phone…", pending: true, hit, shots: c.shots };
@@ -2114,13 +2297,13 @@ async function readShots(c) {
   }
   if (policy === "auto") { claudeRead(entry); return; }
   Object.assign(entry, { pending: false, failed: true, text: "Couldn't read it on the phone", at: Date.now() });
-  beep(false); refreshScanner();
+  beep(false); showCard(entry);
   if (policy === "never") { entry.undone = true; entry.failed = false; entry.text = "Named by hand"; openPSheet(newItemSheet(hit)); }
 }
 // the whole pack, read by Claude (read-label): the fallback
 async function claudeRead(entry) {
   const hit = entry.hit;
-  Object.assign(entry, { pending: true, failed: false, text: "Reading it with Claude…" }); refreshScanner();
+  Object.assign(entry, { pending: true, failed: false, text: "Reading it with Claude…" }); showCard(entry);
   try {
     const r = await Cloud.readLabel(entry.shots, today());
     if (!r || !r.found || !String(r.name || "").trim()) throw new Error("no name");
@@ -2133,7 +2316,7 @@ async function claudeRead(entry) {
       useBy: hit.useBy || (/^\d{4}-\d{2}-\d{2}$/.test(r.useBy || "") ? r.useBy : null), cat: PCATS.includes(r.aisle) ? r.aisle : null });
   } catch (e) {
     Object.assign(entry, { pending: false, failed: true, text: "Couldn't read the photos", at: Date.now() });
-    beep(false); refreshScanner();
+    beep(false); showCard(entry);
   }
 }
 // only the nutrition panel, by Claude, for an item the phone named
@@ -2231,7 +2414,7 @@ function savePSheet() {
   if (STORES.includes(s.where)) extra.where = s.where;
   const qty = s.qty || 1;
   closePSheet(); beep();
-  const entry = addScanned(name, extra); if (qty > 1 && entry.id) { const it = (pantry.items || []).find(x => x.id === entry.id); setQty(entry.id, (entry.before ? qtyOf(it) : 0) + qty - (entry.before ? 1 : 0)); }
+  const entry = addScanned(name, extra); if (qty > 1 && entry.id) { const it = (pantry.items || []).find(x => x.id === entry.id); setQty(entry.id, (entry.before ? qtyOf(it) : 0) + qty - (entry.before ? 1 : 0)); entry.n = qty; }
   logScan(entry);
 }
 function shrinkPhoto(file) {
@@ -2276,10 +2459,119 @@ async function readLabelPhoto(file, useClaude) {
 function editItem(it) { openPSheet({ mode: "edit", id: it.id, name: it.name, cat: it.cat || "", size: it.size || "", useBy: it.useBy || "", nut: it.nut || null, where: areaOf(it), qty: qtyOf(it) }); }
 function stopPantryScan() {
   if (capture) { clearInterval(capture.timer); capture = null; }
-  scanning = false; scFinishing = false; seenCodes.clear();
+  scanning = false; seenCodes.clear(); clearTimeout(cardT); cardX = null; cardOpen = false;
   if (scanReader) { try { scanReader.reset(); } catch (e) {} scanReader = null; }
   const el = document.getElementById("scanner"); if (el) el.remove();
   document.body.classList.remove("noscroll");
+}
+
+/* Finishing a recount: everything not found, each kept or removed on its
+   own (all marked to remove to start with). Names from the shopping list
+   can differ from the pack's, so each says where it came from and when, and
+   anything new scanned in this recount that looks like it is offered:
+   "Same thing" folds the scan into it, so it counts as found and its
+   barcode learns the name. What was found is listed below to compare. */
+function reviewMissing() { const st = recount(); return st ? (pantry.items || []).filter(it => inArea(it, st.area) && !st.seen.includes(it.id)).sort((a, b) => a.name.localeCompare(b.name)) : []; }
+function openReview() { review = { keep: [], pick: null }; renderReview(); }
+function closeReview() { review = null; const el = document.getElementById("rcreview"); if (el) el.remove(); }
+function renderReview() {
+  let el = document.getElementById("rcreview");
+  const st = recount();
+  if (!review || !st) { if (el) el.remove(); review = null; return; }
+  if (!el) { el = document.createElement("div"); el.id = "rcreview"; el.className = "psheet-bg"; document.body.appendChild(el); wireReview(el); }
+  const items = pantry.items || [], todo = reviewMissing(), keep = review.keep.filter(id => todo.some(it => it.id === id)), drop = todo.length - keep.length;
+  const addedIds = st.added || [], added = items.filter(it => addedIds.includes(it.id));
+  const seen = items.filter(it => inArea(it, st.area) && st.seen.includes(it.id)).sort((a, b) => a.name.localeCompare(b.name));
+  const row = it => {
+    const k = keep.includes(it.id), maybe = scannedMatches(it, items, st), others = added.filter(a => a.id !== it.id);
+    const info = [it.from === "shop" ? "from the shopping list" : null, it.added ? "added " + dayLabel(it.added) : null, it.cat, it.size, qtyOf(it) > 1 ? qtyOf(it) + " of them" : null].filter(Boolean).map(esc).join(" · ");
+    const link = maybe.length
+      ? `<div class="maybe">Scanned as ${maybe.map(m => `<b>${esc(m.name)}</b>`).join(" or ")}? ${maybe.map(m => `<button class="btn small plain" data-rvsame="${it.id}" data-new="${m.id}">${maybe.length > 1 ? "It's " + esc(m.name) : "Same thing"}</button>`).join("")}</div>`
+      : !others.length ? ""
+      : review.pick === it.id ? `<div class="rv-pick">Which scan was it?<br>${others.map(a => `<button class="btn small plain" data-rvsame="${it.id}" data-new="${a.id}">${esc(a.name)}</button>`).join("")}<button class="btn small plain" data-rvpick="">None of these</button></div>`
+      : `<div class="maybe"><button class="btn small plain" data-rvpick="${it.id}">It's one I scanned…</button></div>`;
+    return `<div class="rv-row${k ? "" : " drop"}"><div class="main"><b>${esc(it.name)}</b><span>${info}</span>${link}</div>
+      <div class="lvl"><button data-rvkeep="${it.id}" aria-pressed="${k}">Keep</button><button data-rvdrop="${it.id}" aria-pressed="${!k}">Remove</button></div></div>`;
+  };
+  const done = !todo.length ? "Finish" : !drop ? `Finish: keep all ${todo.length}` : `Finish: remove ${drop}${keep.length ? `, keep ${keep.length}` : ""}`;
+  el.innerHTML = `<div class="psheet" role="dialog" aria-modal="true" aria-labelledby="rv-title">
+    <h2 id="rv-title">${todo.length ? `${todo.length} not found` : "Everything found"}</h2>
+    <p class="ps-why">${todo.length ? "Choose what to keep. Things from the shopping list may have a different name from the pack: check what was found below." : "The list matches what's there."}</p>
+    ${todo.length ? `<div>${todo.map(row).join("")}</div><div class="btn-row tight"><button class="btn small plain" data-rvall="keep">Keep all</button><button class="btn small plain" data-rvall="drop">Remove all</button></div>` : ""}
+    ${seen.length ? `<details class="rv-seen"${todo.length ? "" : " open"}><summary>Found in this recount (${seen.length})</summary><ul>${seen.map(it => `<li>${esc(it.name)}${addedIds.includes(it.id) ? "<i>new</i>" : ""}</li>`).join("")}</ul></details>` : ""}
+    <div class="btn-row tight"><button class="btn small" data-rvdone="1">${esc(done)}</button><button class="btn small plain" data-rvback="1">Back</button></div></div>`;
+}
+function wireReview(el) {
+  el.addEventListener("keydown", e => { if (e.key === "Escape") closeReview(); });
+  el.addEventListener("click", e => {
+    const t = e.target; if (!review) return;
+    if (t === el || t.closest("[data-rvback]")) { closeReview(); return; }
+    const kp = t.closest("[data-rvkeep]"); if (kp) { if (!review.keep.includes(kp.dataset.rvkeep)) review.keep.push(kp.dataset.rvkeep); renderReview(); return; }
+    const dr = t.closest("[data-rvdrop]"); if (dr) { review.keep = review.keep.filter(x => x !== dr.dataset.rvdrop); renderReview(); return; }
+    const al = t.closest("[data-rvall]"); if (al) { review.keep = al.dataset.rvall === "keep" ? reviewMissing().map(it => it.id) : []; renderReview(); return; }
+    const pk = t.closest("[data-rvpick]"); if (pk) { review.pick = pk.dataset.rvpick || null; renderReview(); return; }
+    const sm = t.closest("[data-rvsame]"); if (sm) {
+      const old = sm.dataset.rvsame, nw = sm.dataset.new, into = (pantry.items || []).find(i => i.id === old);
+      mergeInto(nw, old);
+      scanned.forEach(x => { if (x.id === nw) Object.assign(x, { id: old, kind: "found", merged: into ? into.name : x.merged }); });
+      if (review) { review.pick = null; renderReview(); } return;
+    }
+    if (t.closest("[data-rvdone]")) {
+      const keep = review.keep.slice(), remove = reviewMissing().map(it => it.id).filter(id => !keep.includes(id)), kept = reviewMissing().length - remove.length;
+      closeReview(); finishRecount(remove); if (scanning) closeScanner();
+      toastUndo(remove.length ? `Recount done: ${remove.length} removed${kept ? `, ${kept} kept` : ""}` : "Recount done", undoRecount); return;
+    }
+  });
+}
+
+/* A grocery order waits in cook/pantry "incoming" until you go through it:
+   Yes puts that item in (how many the order says), No drops it. Atticus
+   puts a Tesco receipt here; "I bought these" on the shopping list does
+   too. When nothing's left, the button goes. */
+const incoming = () => pantry.incoming || [];
+function queueIncoming(list) {
+  savePantry(doc => { const have = new Set((doc.incoming || []).map(e => e.name.toLowerCase()));
+    doc.incoming = (doc.incoming || []).concat(list.filter(e => e.name && !have.has(e.name.toLowerCase()))); if (!doc.incoming.length) delete doc.incoming; return doc; });
+}
+function answerIncoming(name, yes) {
+  const e = incoming().find(x => x.name === name); if (!e) return;
+  savePantry(doc => { doc.incoming = (doc.incoming || []).filter(x => x.name !== name); if (!doc.incoming.length) delete doc.incoming; return doc; });
+  if (!yes) return;
+  const st = recount(), q = Math.max(1, Math.round(+e.qty || 1)), before = findPantryItem(pantry.items || [], e.name);
+  const base = !before || (st && inArea(before, st.area) && !st.seen.includes(before.id)) ? 0 : qtyOf(before);   // in a recount, counting from nothing
+  const extra = { from: e.from || "shop" };
+  ["label", "cat", "nut"].forEach(k => { if (e[k]) extra[k] = e[k]; }); if (e.treat) extra.treat = true;
+  addToPantry([e.name], extra);
+  const it = findPantryItem(pantry.items || [], e.name);
+  if (it) setQty(it.id, base + q);
+  if (it && scanning) logScan({ text: it.name, id: it.id, before: before ? JSON.parse(JSON.stringify(before)) : null, kind: before ? "more" : st ? "new" : "added", n: q, rc: !!st, inc: e });
+}
+function openIncoming() { incSheet = true; renderIncoming(); }
+function closeIncoming() { incSheet = false; const el = document.getElementById("incsheet"); if (el) el.remove(); }
+function renderIncoming() {
+  let el = document.getElementById("incsheet");
+  const list = incoming();
+  if (!incSheet || !list.length) { if (el) el.remove(); incSheet = false; return; }
+  if (!el) { el = document.createElement("div"); el.id = "incsheet"; el.className = "psheet-bg"; document.body.appendChild(el); wireIncoming(el); }
+  const from = [...new Set(list.map(e => e.from === "shop" ? "your shopping list" : e.from).filter(Boolean))].join(", ");
+  el.innerHTML = `<div class="psheet" role="dialog" aria-modal="true" aria-labelledby="inc-title">
+    <h2 id="inc-title">From your grocery order</h2>
+    <p class="ps-why">${list.length} to go${from ? ` (${esc(from)})` : ""}. Yes for what you've got and are putting away; No for anything that didn't come or isn't yours.</p>
+    <div>${list.map(e => { const had = findPantryItem(pantry.items || [], e.name);
+      return `<div class="rv-row"><div class="main"><b>${Math.max(1, +e.qty || 1) > 1 ? Math.round(+e.qty) + "× " : ""}${esc(e.label || e.name)}</b><span>${[e.label && e.label !== e.name ? e.name : null, e.cat, had ? `you have ${qtyOf(had)}` : "new to the pantry"].filter(Boolean).map(esc).join(" · ")}</span></div>
+        <div class="lvl"><button data-incyes="${esc(e.name)}">Yes</button><button data-incno="${esc(e.name)}">No</button></div></div>`; }).join("")}</div>
+    <div class="btn-row tight"><button class="btn small" data-incall="1">Yes to all ${list.length}</button><button class="btn small plain" data-incclose="1">Later</button></div></div>`;
+}
+function wireIncoming(el) {
+  el.addEventListener("keydown", e => { if (e.key === "Escape") closeIncoming(); });
+  el.addEventListener("click", e => {
+    const t = e.target;
+    if (t === el || t.closest("[data-incclose]")) { closeIncoming(); return; }
+    const y = t.closest("[data-incyes]"); if (y) { const e = incoming().find(x => x.name === y.dataset.incyes); answerIncoming(y.dataset.incyes, true);
+      if (scanning) beep(); else if (e) toast(`+${Math.max(1, Math.round(+e.qty || 1))} ${e.label || e.name}`); renderIncoming(); return; }
+    const n = t.closest("[data-incno]"); if (n) { answerIncoming(n.dataset.incno, false); renderIncoming(); return; }
+    if (t.closest("[data-incall]")) { const k = incoming().length; incoming().map(x => x.name).forEach(nm => answerIncoming(nm, true)); closeIncoming(); toast(`${k} item${k === 1 ? "" : "s"} put in the pantry`); return; }
+  });
 }
 
 /* ---------- Cook day ---------- */
@@ -2633,8 +2925,8 @@ mainEl.addEventListener("click", e => {
     const toBuy = all.filter(e => { const it = inPantry(e.label); return !it || it.level === "low" || staleItem(it); });
     const ticked = all.filter(e => plan.checked.includes(e.label + "|" + e.fam));
     const bought = ticked.length ? ticked : toBuy;
-    bought.forEach(e => addToPantry([e.label], { cat: e.cat }));
-    markBought(plan.picked.filter(id => !st(id).bought)); go("week"); toast && toast(`${bought.length} item${bought.length === 1 ? "" : "s"} added to the pantry`); return;
+    queueIncoming(bought.map(e => ({ name: e.label, cat: e.cat, from: "shop", d: today() })));
+    markBought(plan.picked.filter(id => !st(id).bought)); go("week"); toast && toast(`${bought.length} item${bought.length === 1 ? "" : "s"} waiting: Pantry → Add from grocery order`); return;
   }
   if (t.closest("#scan-toggle") || t.closest("#scan-toggle2")) { openScanner(); return; }
   const la = t.closest("[data-labelai]"); if (la) { const v = la.dataset.labelai; savePantry(doc => { doc.settings = Object.assign({}, doc.settings, { labelAI: v }); return doc; }); return; }
@@ -2642,12 +2934,12 @@ mainEl.addEventListener("click", e => {
   const pe = t.closest("[data-pedit]"); if (pe) { const it = (pantry.items || []).find(i => i.id === pe.dataset.pedit); if (it) editItem(it); return; }
   const rcb = t.closest("[data-recount]"); if (rcb) { startRecount(rcb.dataset.recount); openScanner(); return; }
   const sh = t.closest("[data-still]"); if (sh) { const id = sh.dataset.still; if (sh.getAttribute("aria-pressed") === "true") savePantry(doc => { if (doc.stocktake) doc.stocktake.seen = doc.stocktake.seen.filter(x => x !== id); return doc; }); else confirmItem(id); return; }
+  if (t.closest("[data-undorecount]")) { undoRecount(); toast("Last recount undone: carry on or finish it again"); return; }
+  if (t.closest("[data-incoming]")) { openIncoming(); return; }
   const fin = t.closest("[data-finish]"); if (fin) {
     const mode = fin.dataset.finish, st = recount();
     if (mode === "cancel") { savePantry(doc => { delete doc.stocktake; return doc; }); return; }
-    const missing = st ? (pantry.items || []).filter(it => inArea(it, st.area) && !st.seen.includes(it.id)).length : 0;
-    if (mode === "1" && missing && !confirm(`Remove the ${missing} item${missing === 1 ? "" : "s"} you didn't confirm?`)) return;
-    finishRecount(mode === "1"); stopPantryScan(); toast(mode === "1" && missing ? `Recount done: ${missing} removed` : "Recount done"); return;
+    if (st) openReview(); return;
   }
   const lv = t.closest("[data-level]"); if (lv) { const id = lv.dataset.level, l = lv.dataset.l; savePantry(doc => { (doc.items || []).forEach(x => { if (x.id === id) x.level = l; }); return doc; }); return; }
   const gi = t.closest("[data-gone-item]"); if (gi) { pantryGone(gi.dataset.goneItem, gi.dataset.how); return; }
