@@ -33,7 +33,7 @@
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --bg: #121213; --surface: #1C1C1E; --head: #22332C; --head-ink: #E9EFEB; --raised: #232325; --ink: #ECECEE; --ink-2: #A8A9AE; --ink-3: #737479;
       --line: #313134; --line-2: #262628; --fill: #2A2A2D;
       --oven: #E5675D; --hob: #5B8CE6; --af: #E89A4A;
@@ -42,8 +42,21 @@
       --Breakfast-t: #E8C27C; --Main-t: #B4C0DA; --Base-t: #C3B6E8;
       --Breakfast-bg: #24211B; --Main-bg: #1E2028; --Base-bg: #221F2A;
       --good: #B4C0DA; --warn: #F08A81;
+      color-scheme: dark;
     }
   }
+  :root[data-theme="dark"] {
+    --bg: #121213; --surface: #1C1C1E; --head: #22332C; --head-ink: #E9EFEB; --raised: #232325; --ink: #ECECEE; --ink-2: #A8A9AE; --ink-3: #737479;
+    --line: #313134; --line-2: #262628; --fill: #2A2A2D;
+    --oven: #E5675D; --hob: #5B8CE6; --af: #E89A4A;
+    --oven-t: #F08A81; --hob-t: #8DB0F0; --af-t: #F0B271;
+    --Breakfast: #C79A45; --Main: #7A89A8; --Base: #8C7BBE;
+    --Breakfast-t: #E8C27C; --Main-t: #B4C0DA; --Base-t: #C3B6E8;
+    --Breakfast-bg: #24211B; --Main-bg: #1E2028; --Base-bg: #221F2A;
+    --good: #B4C0DA; --warn: #F08A81;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
@@ -435,6 +448,17 @@
   @media (min-width: 1100px) { .kitchen-board { grid-template-columns: 1fr 1.5fr 1fr; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<script id="appearance-early">/* Light or dark: follows the system unless one is picked with the sun/moon button. The choice
+   is kept in localStorage ("atticus-theme"), which all the Atticus web apps share, so it applies to every one. */
+try { var t = localStorage.getItem("atticus-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<style>.theme-btn { border: 0; background: color-mix(in srgb, var(--head-ink) 12%, transparent); color: var(--head-ink); border-radius: 9px; width: 32px; height: 32px; display: grid; place-items: center; flex: none; margin-left: 8px; } .theme-btn:hover { background: color-mix(in srgb, var(--head-ink) 20%, transparent); }</style>
+<style>
+  .sync { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  @media (max-width: 520px) {
+    .tabs { gap: 0; justify-content: space-between; }
+    .tabs button { font-size: 14px; }
+  }
+</style>
 </head>
 <body>
   <header class="top"><div class="bar">
@@ -442,6 +466,7 @@
       <button class="back" id="back" hidden><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg><span id="back-label">Back</span></button>
       <img class="mark" id="mark" src="cook-icon-180.png" alt=""><h1 id="title">Cookbook</h1>
       <span class="sync" id="sync"></span>
+      <button type="button" class="theme-btn" data-theme-toggle aria-label="Change appearance"></button>
     </div>
     <nav class="tabs" id="tabs" aria-label="Sections">
       <button data-view="week" aria-pressed="true"><i class="dot" style="background:var(--green)"></i>This week</button>
@@ -2485,6 +2510,42 @@ window.addEventListener("hashchange", () => {
     if (path === "cook/recipes" && data) { custom = data; local.set("recipes", custom); mergeRecipes(); render(); }
     if (path === "cook/ui" && data && (data.at || 0) > (ui.at || 0) + 1000) { ui = Object.assign(ui, data); local.set("ui", ui); render(); }
   });
+})();
+</script>
+<script id="appearance">
+(function () { // The appearance button: Auto (match the system), then Light, then Dark.
+  var KEY = "atticus-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];
+  var svg = function (p) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>"; };
+  var ICON = {
+    auto: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/>'),
+    light: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>'),
+    dark: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>')
+  };
+  var NAME = { auto: "Match the system", light: "Light", dark: "Dark" };
+  var get = function () { try { var t = localStorage.getItem(KEY); return t === "light" || t === "dark" ? t : "auto"; } catch (e) { return "auto"; } };
+  function apply(t) {
+    if (t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t);
+    // The browser bar colour: with a choice made, use that theme's colour instead of the system's.
+    var forced = document.getElementById("tc-forced"); if (forced) forced.remove();
+    if (t !== "auto") {
+      var src = document.querySelector('meta[name="theme-color"][media*="' + t + '"]');
+      if (src) { var m = document.createElement("meta"); m.name = "theme-color"; m.id = "tc-forced"; m.content = src.content; document.head.prepend(m); }
+    }
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
+      b.innerHTML = ICON[t];
+      var next = ORDER[(ORDER.indexOf(t) + 1) % 3];
+      b.title = "Appearance: " + NAME[t] + ". Click for " + NAME[next].toLowerCase() + ".";
+      b.setAttribute("aria-label", "Appearance: " + NAME[t] + ". Change appearance");
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-theme-toggle]"); if (!b) return;
+    var t = ORDER[(ORDER.indexOf(get()) + 1) % 3];
+    try { localStorage.setItem(KEY, t); } catch (err) {}
+    apply(t);
+  });
+  window.addEventListener("storage", function (e) { if (e.key === KEY) apply(get()); });
+  apply(get());
 })();
 </script>
 </body>
