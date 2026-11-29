@@ -275,8 +275,8 @@
   .cap-side button:not(.cap-shoot) { border: 1px solid rgba(255,255,255,.55); background: rgba(0,0,0,.45); color: #fff; border-radius: 9px; padding: 5px 10px; font-size: 13px; font-weight: 650; min-width: 70px; }
   .aiset { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -2px 0 12px; font-size: 13.5px; color: var(--ink-2); }
   /* one row on a phone: the four share the width rather than wrapping Pantry onto its own line */
-  .pfilter { display: flex; gap: 6px; flex-wrap: nowrap; margin: 12px 0 4px; }
-  .pfilter button { flex: 1 1 auto; min-width: 0; white-space: nowrap; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 8px; font-size: 13.5px; font-weight: 650; color: var(--ink-2); }
+  .pfilter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0 4px; }
+  .pfilter button { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 4px; font-size: 13.5px; font-weight: 650; color: var(--ink-2); }
   .pfilter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
   .pfilter button span { opacity: .65; margin-left: 4px; }
   .pitem .still { order: 5; margin-left: auto; }
