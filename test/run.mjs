@@ -226,5 +226,27 @@ t("UPCitemdb titles keep the whole product name, and get an aisle", () => {
   assert.equal(rd.upcCat("Food > Frozen Vegetables"), "Freezer");
 });
 
+const m3 = pick(page, ["merge3"]).merge3, plainObj = x => JSON.parse(JSON.stringify(x));
+t("offline changes merge into the cloud's copy instead of replacing it", () => {
+  const base = { items: [{ id: "a", n: 1 }, { id: "b", n: 1 }], used: [{ d: 1 }] };
+  const mine = { items: [{ id: "a", n: 2 }, { id: "c", n: 1 }], used: [{ d: 1 }, { d: 2 }] };
+  const theirs = { items: [{ id: "a", n: 1, x: 5 }, { id: "b", n: 1 }, { id: "d", n: 1 }], used: [{ d: 1 }, { d: 3 }] };
+  assert.deepEqual(plainObj(m3(base, mine, theirs)), { items: [{ id: "a", n: 2, x: 5 }, { id: "d", n: 1 }, { id: "c", n: 1 }], used: [{ d: 1 }, { d: 3 }, { d: 2 }] });
+  assert.deepEqual(plainObj(m3({ u: [{ d: 1 }] }, { u: [{ d: 1 }, { d: 1 }] }, { u: [{ d: 1 }, { d: 2 }] })), { u: [{ d: 1 }, { d: 2 }, { d: 1 }] });
+});
+const fz = pick(page, ["placeOf", "daysSince", "ageOf", "cookedIn", "fridge", "today", "iso"], { leftIn: b => b.portions, batches: { items: [] } });
+t("cooked food has a place; frozen food is out of the fridge, never lost", () => {
+  fz.batches = { items: [{ id: "1", portions: 2, cooked: "2026-01-01" }, { id: "2", portions: 2, cooked: "2026-01-02", place: "freezer" }, { id: "3", portions: 1, cooked: "2026-01-01", gone: true }] };
+  assert.deepEqual([...fz.cookedIn("fridge").map(b => b.id)], ["1"]);
+  assert.deepEqual([...fz.cookedIn("freezer").map(b => b.id)], ["2"]);
+  assert.equal(fz.cookedIn("all").length, 2);
+  assert.equal(fz.ageOf({ cooked: "2020-01-01", thawed: fz.today() }), 3);
+});
+const cf = pick(page, ["READY", "COOKED", "NUTK", "cookedFood"]);
+t("ready-made food keeps its own name and label", () => {
+  const k = cf.cookedFood("Chicken kievs", { kcal: 230, p: 12, c: 14, f: 14 });
+  assert.equal(k.label, null); assert.equal(k.per100.kcal, 230);
+  assert.equal(cf.cookedFood("Sirloin steak").label, "Steak");
+});
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);
