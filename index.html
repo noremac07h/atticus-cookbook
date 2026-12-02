@@ -1254,6 +1254,37 @@ function merge3(base, mine, theirs) {
 }
 const synced = local.get("synced", {});   // each document as the cloud last had it
 const noteSynced = (path, d) => { if (!d) return; synced[path] = JSON.parse(JSON.stringify(d)); local.set("synced", synced); };
+/* What Atticus changed in the kitchen (cook/activity), each with Undo.
+   Undo only touches things that haven't changed since. */
+let activity = local.get("activity", { items: [] });
+const canon = v => v === undefined ? "null" : JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(y => [y, x[y]])) : x);
+function putBack(list, was, then) {
+  const out = (list || []).slice(); let skipped = 0;
+  Object.keys(was || {}).forEach(id => {
+    const i = out.findIndex(x => x.id === id), cur = i < 0 ? null : out[i];
+    if (canon(cur) !== canon((then || {})[id] === undefined ? null : then[id])) { skipped++; return; }
+    if (was[id] === null) { if (i >= 0) out.splice(i, 1); } else if (i >= 0) out[i] = was[id]; else out.push(was[id]);
+  });
+  return { out, skipped };
+}
+function undoActivity(id) {
+  const a = (activity.items || []).find(x => x.id === id); if (!a || a.undone) return;
+  const made = Object.keys(a.batches || {}).filter(b => a.batches[b] === null);
+  if (made.some(b => Object.values(foodLogs).some(m => Object.values(m.days || {}).flat().some(e => e.batch === b)))) { toast("Some of it is already logged as eaten: delete that in Plate first"); return; }
+  const skipped = putBack(pantry.items, a.pantry, a.pantryNow).skipped + putBack(batches.items, a.batches, a.batchesNow).skipped;
+  const drop = (list, gone) => { const out = (list || []).slice(); (gone || []).forEach(g => { const i = out.map(canon).lastIndexOf(canon(g)); if (i >= 0) out.splice(i, 1); }); return out; };
+  if (Object.keys(a.batches || {}).length) saveDoc("cook/batches", "batches", doc => { doc.items = putBack(doc.items, a.batches, a.batchesNow).out; return doc; });
+  savePantry(doc => { doc.items = putBack(doc.items, a.pantry, a.pantryNow).out; doc.used = drop(doc.used, a.used); doc.gone = drop(doc.gone, a.gone); return doc; });
+  const mark = doc => { (doc.items || []).forEach(x => { if (x.id === id) x.undone = true; }); return doc; };
+  activity = mark(JSON.parse(JSON.stringify(activity))); local.set("activity", activity); render();
+  cloudSave("cook/activity", d => mark(d && d.items ? d : { items: [] }), d => { activity = d; local.set("activity", d); });
+  toast(skipped ? "Put back, except what's changed since" : "Put back");
+}
+function activityHTML() {
+  const list = (activity.items || []).filter(a => !/^Undid: /.test(a.what || "")).slice(-8).reverse(); if (!list.length) return "";
+  return `<section class="aisle restock"><header><h3>Recent changes</h3><span class="sub">by Atticus</span></header>` + list.map(a =>
+    `<div class="rs-row"><div><b>${esc(a.what)}</b><div class="tags">${esc(dayLabel(iso(new Date(a.at))))}${a.undone ? " · undone" : ""}</div></div>${a.undone ? "" : `<button class="btn small plain" data-undo-act="${esc(a.id)}">Undo</button>`}</div>`).join("") + `</section>`;
+}
 const late = new Set();   // changed elsewhere while a save was running: read again after it
 const pending = [];
 const dirty = new Set(local.get("dirty", []));
@@ -1737,6 +1768,7 @@ function pantryView() {
   h += `<div class="pfilter">${["all", "fridge", "freezer", "cupboard"].map(k => `<button data-pfilter="${k}" aria-pressed="${pfilter === k}">${k === "all" ? "All" : esc(AREAS[k][0])}<span>${count(k)}</span></button>`).join("")}</div>`;
   const items = all.filter(it => inArea(it, pfilter));
   const cookedHere = pfilter === "cupboard" ? [] : cookedIn(pfilter);
+  if (pfilter === "all") h += activityHTML();
   if (cookedHere.length) h += `<div class="sect"><h2>Cooked food</h2><span class="sub">${cookedHere.length}</span></div><div class="fridge">${cookedHere.map(cookedRow).join("")}</div>`;
   if (!items.length && cookedHere.length) return h;
   if (!items.length) return h + `<div class="card" style="margin-top:8px"><div class="empty">Nothing in the ${esc(AREAS[pfilter][0].toLowerCase())} yet.</div></div>`;
@@ -3070,6 +3102,7 @@ mainEl.addEventListener("click", e => {
   const gone = t.closest("[data-gone]"); if (gone) { batchGone(gone.dataset.gone, gone.dataset.how); return; }
   const fz = t.closest("[data-freeze]"); if (fz) { freezeBatch(fz.dataset.freeze); return; }
   const th = t.closest("[data-thaw]"); if (th) { thawBatch(th.dataset.thaw); return; }
+  const ua = t.closest("[data-undo-act]"); if (ua) { undoActivity(ua.dataset.undoAct); return; }
   const mv = t.closest("[data-move]"); if (mv) { movePantry(mv.dataset.move, mv.dataset.to); return; }
   const sc = t.closest("[data-scale]"); if (sc && ui.recipe) { const id = ui.recipe; savePlan(p => { const v = Math.min(4, Math.max(.5, Math.round(((p.scale[id] || 1) + parseFloat(sc.dataset.scale)) * 4) / 4)); if (v === 1) delete p.scale[id]; else p.scale[id] = v; delete p.portions[id]; return p; }); return; }
   const po = t.closest("[data-portions]"); if (po && ui.recipe) { const r = byId(ui.recipe); if (r) savePlan(p => { p.portions[r.id] = Math.max(1, Math.min(20, portionsOf(r) + parseInt(po.dataset.portions, 10))); return p; }); return; }
@@ -3130,6 +3163,7 @@ window.addEventListener("hashchange", () => {
 });
 
 /* ---------- start: open where you left off ---------- */
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 (async function start() {
   const h = location.hash.slice(1);
   if (h.startsWith("recipe/")) { ui.from = ui.view === "recipe" ? ui.from : ui.view; ui.view = "recipe"; ui.recipe = h.slice(7); }
@@ -3150,6 +3184,8 @@ window.addEventListener("hashchange", () => {
     [["cook/plan", p], ["cook/batches", bt]].concat(months.map((m, i) => ["food/log/" + m, fl[i]])).forEach(([path, d]) => { if (!dirty.has(path)) noteSynced(path, d); });
     const mine = path => dirty.has(path);   // changed here while offline, never sent
     if (bt && !mine("cook/batches")) { batches = bt; local.set("batches", bt); }
+    const ac = await Cloud.read("cook/activity").catch(() => null);
+    if (ac) { activity = ac; local.set("activity", ac); }
     const pt = await Cloud.read("cook/pantry").catch(() => null);
     if (pt && !mine("cook/pantry")) { noteSynced("cook/pantry", pt); pantry = pt; local.set("pantry", pantry); }
     months.forEach((m, i) => { if (!mine("food/log/" + m)) foodLogs[m] = fl[i] || { days: {} }; });
@@ -3160,8 +3196,8 @@ window.addEventListener("hashchange", () => {
     if (u && (u.at || 0) > (ui.at || 0) && !h) { ui = Object.assign(ui, u); local.set("ui", ui); }
     setSync("");
     if (dirty.size) {
-      const copy = { "cook/plan": () => plan, "cook/pantry": () => pantry, "cook/batches": () => batches };
-      const set = { "cook/plan": d => { plan = normalisePlan(d); local.set("plan", plan); }, "cook/pantry": d => { pantry = d; local.set("pantry", d); }, "cook/batches": d => { batches = d; local.set("batches", d); } };
+      const copy = { "cook/activity": () => activity, "cook/plan": () => plan, "cook/pantry": () => pantry, "cook/batches": () => batches };
+      const set = { "cook/activity": d => { activity = d; local.set("activity", d); }, "cook/plan": d => { plan = normalisePlan(d); local.set("plan", plan); }, "cook/pantry": d => { pantry = d; local.set("pantry", d); }, "cook/batches": d => { batches = d; local.set("batches", d); } };
       for (const path of dirty) {
         const mineNow = JSON.parse(JSON.stringify((copy[path] ? copy[path]() : foodLogs[path.slice(9)]) || {})), base = synced[path];
         pending.push({ path, fn: cur => cur && Object.keys(cur).length ? merge3(base, mineNow, cur) : mineNow,
@@ -3173,6 +3209,7 @@ window.addEventListener("hashchange", () => {
   render();
   Cloud.watch((path, data) => {
     if (/^(cook\/(plan|pantry|batches)$|food\/log\/)/.test(path) && data) { if (saving || flushing) late.add(path); else applyRemote(path, data); }
+    if (path === "cook/activity" && data) { activity = data; local.set("activity", data); render(); }
     if (path === "cook/recipes" && data) { custom = data; local.set("recipes", custom); mergeRecipes(); render(); }
     if (path === "cook/ui" && data && (data.at || 0) > (ui.at || 0) + 1000) { ui = Object.assign(ui, data); local.set("ui", ui); render(); }
   });
