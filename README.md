@@ -65,3 +65,24 @@ Pantry page: search your items, Scan or add beside it (typing items is in
 the scanner), and "Not sure it's right?" opens the recount options. The
 "packs the phone can't read" setting is in the scanner.
 
+
+Pantry shelves: the list groups cupboard food (and jars or sauces kept
+elsewhere) into shelves worked out from the name (`SHELVES`, `shelfOf`):
+spices and herbs, sauces, baking, breakfast, pasta and rice, bread, tins and
+stock, nuts and seeds, drinks, supplements, snacks. Display only: the stored
+aisle (`cat`), recount areas and Atticus are unchanged. Each row shows the
+pack (`2 × 400 g`): the saved size, else the size its barcode remembers, else
+one read from the name; without one it shows "size?" to add it. Labels come
+from `productLabel`: pasta shapes by their usual name (quills are penne), and
+a recipe word inside a product's name doesn't make it that food (milk
+chocolate chips aren't milk). Automatic labels from before were corrected
+once (`labelsV: 2`). With 2 or more packs, **Finished 1** takes one off;
+More has "Finished all".
+
+Cooking by weight: "Cooked something" takes ingredients by weight from
+pantry items with a label (calories add up from the labels' per 100 g) and
+the cooked pot's weight (`totalG`). Any batch with a weight (`totalG`, or a
+plain batch's portion `g`) has **Weigh**: the grams you took are logged as
+part of a portion (`portions: 0.65`, `amount: "260 g"`), so Plate, Atticus
+and portions left work unchanged. More, "Weigh the pot" adds `totalG` to a
+recipe batch.

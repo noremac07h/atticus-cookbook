@@ -454,6 +454,10 @@
   .aisle > header h3 { margin: 0; font: 700 17px/1.2 var(--display); }
   .aisle > header .sub { font-size: 13px; color: var(--ink-2); }
   .a-Meat { border-color: #D9A39B; } .a-Fish { border-color: #9DC1CF; } .a-Produce { border-color: #9FC7AE; } .a-Dairyeggs { border-color: #E3CD93; }
+  .ck-ing { display: flex; align-items: center; gap: 8px; margin: 6px 0; } .ck-ing > span:first-child { flex: 1; }
+  .ck-ing button { border: 0; background: none; font-size: 18px; color: var(--ink-2); cursor: pointer; }
+  .ck-hits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .ck-hits button { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 5px 9px; font: inherit; cursor: pointer; }
+  .pitem .tags .nosize { font: inherit; color: var(--ink-2); background: none; border: 1px dashed var(--line); border-radius: 6px; padding: 0 5px; cursor: pointer; }
   .a-Pantry { border-color: #C8B49B; } .a-Freezer { border-color: #AEC2E6; } .a-Spices { border-color: #E2B68D; }
   .check { display: flex; align-items: center; gap: 13px; padding: 10px 16px; cursor: pointer; border-top: 1px solid var(--line-2); }
   .check input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--ink-3); margin: 0; flex: 0 0 auto; display: grid; place-items: center; }
@@ -698,6 +702,70 @@ let batches = local.get("batches", { items: [] });
 let pantry = local.get("pantry", { items: [] });
 const LIFE = { "Fish": 2, "Meat": 3, "Produce": 7, "Dairy & eggs": 10 };
 function pantryLabel(name) { const c = canonicalise(name); return c ? c : { label: name.charAt(0).toUpperCase() + name.slice(1), cat: null }; }
+/* A product's short label (what Atticus and the recipes call it). Pasta
+   shapes get their usual name ("Tesco Pasta Quills" is penne). A recipe word
+   inside a product's name doesn't make it that food: "Milk Chocolate Chips"
+   isn't milk, "Celery Salt" isn't celery, sugar-free mints aren't sugar. The
+   recipes' own ingredient names still go through canonicalise unchanged. */
+const PRODUCT_KIND = [[/\bpenne\b|\bquills?\b/i, "Penne pasta"], [/farfalle|\bbow ?ties?\b|\bbows\b/i, "Bowtie pasta"], [/fusilli|pasta twists|\btwists\b/i, "Fusilli pasta"],
+  [/spaghetti/i, "Spaghetti"], [/macaroni/i, "Macaroni"], [/rigatoni/i, "Rigatoni"], [/tagliatelle/i, "Tagliatelle"], [/linguine/i, "Linguine"], [/lasagne sheets?/i, "Lasagne sheets"]];
+const NOT_THE_FOOD = /\b(chips?|chocolate|sauce|juice|salt|sugar[- ]free|seasoning|powder|paste|soup|tea|addict|mints?|flavou?r(?:ed)?|bars?|crisps|spread|drink|cordial)\b/gi;
+const plainLabel = name => { const f = String(name).replace(/\s*\([^)]*\)/g, "").split(/,| — /)[0].trim(); return f.charAt(0).toUpperCase() + f.slice(1); };
+function productLabel(name) {
+  const kind = PRODUCT_KIND.find(k => k[0].test(name)); if (kind) return { label: kind[1], cat: "Pantry" };
+  const c = pantryLabel(name), l = c.label.toLowerCase();
+  const extra = (String(name).toLowerCase().match(NOT_THE_FOOD) || []).filter(w => !l.includes(w));
+  return extra.length && CANON.some(x => x[1] === c.label) ? { label: plainLabel(name), cat: null } : c;
+}
+/* Labels given before productLabel existed ("Milk" on chocolate chips):
+   relabelled once, only where the label was the automatic one. */
+function relabelPantry(doc) {
+  (doc.items || []).forEach(it => { const nl = productLabel(it.name).label; if (nl !== it.label && it.label === pantryLabel(it.name).label) it.label = nl; });
+  doc.labelsV = 2; return doc;
+}
+function fixLabels() {
+  if ((pantry.labelsV || 0) >= 2) return;
+  if ((pantry.items || []).some(it => productLabel(it.name).label !== it.label && it.label === pantryLabel(it.name).label)) savePantry(relabelPantry);
+}
+/* How much is in one pack: what was saved, else what its barcode remembers,
+   else what its name says ("Milk 1ltr", "Rice 1kg"). */
+function sizeFromName(name) {
+  const m = String(name).match(/(\d+(?:[.,]\d+)?)\s?(kg|g|ml|cl|ltr|litres?|liters?|l)\b/i); if (!m) return "";
+  const u = m[2].toLowerCase(); return m[1].replace(",", ".") + " " + (/^(ltr|lit)/.test(u) ? "l" : u);
+}
+function sizeOf(it) {
+  if (it.size) return it.size;
+  const code = it.barcode && pantry.codes ? (pantry.codes[barcodeKey(it.barcode).key] || {}).size : "";
+  return code || sizeFromName(it.name);
+}
+/* Shelves inside the cupboard (and for jars and sauces kept elsewhere):
+   worked out from the name for showing only, so the stored aisle, the
+   recount areas and Atticus are unchanged. First match wins. */
+const SHELVES = [
+  ["Supplements", /whey|protein powder|creatin|vitamin|electrolyte/],
+  ["Drinks", /\btea\b|tea bags|coffee|hot chocolate|cordial|squash/],
+  ["Sauces & condiments", /sauce|\bsoja\b|\bsoy\b|ketchup|mayo|mustard|vinegar|gochujang|paste\b|\boil\b|syrup|honey|\bjam\b|confiture|marmalade|peanut butter|spread|dressing|salsa|pesto/],
+  ["Spices & herbs", /pepper\b(?!s)|black pepper|\bsalt\b|cumin|paprika|oregano|cinnamon|season|five spice|chil+i (powder|flakes)|garlic (powder|granules|addict)|\bsage\b|thyme|basil|rosemary|parsley|herbs?\b|spice|curry powder|turmeric|nutmeg|bay leaves|steak imp|\brub\b|italian inspired/],
+  ["Baking", /flour|baking|bicarbonate|cocoa|custard|chocolate chips|yeast|vanilla|stevia|sugar\b|icing/],
+  ["Breakfast & cereal", /cereal|cornflakes|granola|porridge|\boats\b|muesli|wheats|weetabix|\bbran\b/],
+  ["Pasta, rice & noodles", /pasta|penne|quills|farfalle|fusilli|spaghetti|macaroni|rigatoni|tagliatelle|linguine|lasagne|\brice\b|noodles?|couscous|quinoa|bulgur|\bnori\b/],
+  ["Bread & wraps", /\bbread\b|wraps?\b|tortilla|pitta|bagels?|granary|\bloaf\b|\brolls?\b/],
+  ["Tins, jars & stock", /tinned|\btins?\b|beans|soup|sweet ?corn|chopped tomatoes|chickpeas|lentils|\btuna\b|stock|broth|coconut milk|olives?/],
+  ["Nuts & seeds", /almonds?|\bnuts?\b|peanuts|cashews?|seeds?\b|\bchia\b|flohsamen|psyllium|linseed|flax/],
+  ["Produce", /berr(?:y|ies)|\bapples?\b|bananas?|oranges?|lemons?|grapes?|\bfruit|onions?|potato|carrots?|vegetable|\bveg\b|broccoli|spinach/],
+];
+const CUPBOARD_CATS = /^(Pantry|Spices|Snacks|Other)$/;
+function shelfOf(it) {
+  const cat = it.cat || "Other";
+  if (!(CUPBOARD_CATS.test(cat) || (areaOf(it) === "cupboard" && cat !== "Produce"))) return cat;
+  const n = (it.name + " " + (it.label || "")).toLowerCase(), hit = SHELVES.find(x => x[1].test(n));
+  if (hit) return hit[0];
+  return { Snacks: "Snacks", Spices: "Spices & herbs", Pantry: "Other pantry" }[cat] || "Other";
+}
+const SHELF_ORDER = ["Meat", "Fish", "Produce", "Dairy & eggs", "Freezer"].concat(SHELVES.map(x => x[0]).filter(x => x !== "Produce"), ["Snacks", "Other pantry", "Other"]);
+const shelfClass = c => /Spices/.test(c) ? "Spices" : SHELVES.some(x => x[0] === c) || c === "Other pantry" ? "Pantry" : c.replace(/\W+/g, "");
+// "Tesco PASTA QUILLS" reads as "Tesco Pasta Quills"; mixed case is left as typed
+const tidyName = n => /[a-z]/.test(n) && !/\b[A-Z]{4,}\b/.test(n) ? n : String(n).replace(/[A-Za-z][A-Za-z'’®]*/g, w => /^[A-Z]{2,3}$/.test(w) && !/^(THE|AND|FOR|OIL|MIX|PEA|BIO|TEA|RED|HOT|NUT|OAT)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
 function lifeOf(item) { if (SHORT_LIFE.includes(item.label)) return 4; return LIFE[item.cat] || null; }
 const ageDays = d => Math.round((new Date(today() + "T12:00:00") - new Date(d + "T12:00:00")) / 864e5);
 const staleItem = it => { if (it.useBy) return it.useBy < today(); if (areaOf(it) === "freezer") return false; const l = lifeOf(it); return l != null && ageDays(it.added) > l; };
@@ -708,12 +776,14 @@ function inPantry(label, exact) {
   const words = x => x.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 2);
   return (pantry.items || []).find(it => {
     if (isTreat(it)) return false;
-    const a = it.label.toLowerCase(), n = it.name.toLowerCase();
-    const canon = (canonicalise(it.name) || {}).label;   // "Carrot Bag" → "Carrots", the recipes' name for it
+    const canon = productLabel(it.name).label;
+    // an automatic label from before productLabel ("Milk" on chocolate chips) counts as the corrected one
+    const a = (it.label === pantryLabel(it.name).label ? canon : it.label).toLowerCase(), n = it.name.toLowerCase();   // "Carrot Bag" → "Carrots", the recipes' name for it (never "Milk" for chocolate chips)
     if (a === l || n === l || (canon && canon.toLowerCase() === l)) return true;
     if (exact) return false;
     const lw = words(l), aw = words(a);
-    return lw.length && aw.length && (lw.every(w => aw.includes(w)) || aw.every(w => lw.includes(w))) && !/powder|dried|ground|flakes/.test(l + " " + a);
+    return lw.length && aw.length && (lw.every(w => aw.includes(w)) || aw.every(w => lw.includes(w))) && !/powder|dried|ground|flakes/.test(l + " " + a)
+      && !(a.match(NOT_THE_FOOD) || []).some(w => !l.includes(w.toLowerCase()));   // "Milk" isn't milk chocolate chips
   });
 }
 function savePantry(fn) {
@@ -783,7 +853,7 @@ function addToPantry(names, extra = {}) {
   savePantry(doc => {
     names.forEach((raw, n) => {
       const name = String(raw).trim(); if (!name) return;
-      const c = pantryLabel(name);
+      const c = productLabel(name);
       const ex = findPantryItem(doc.items || [], name, rest.barcode);
       let id;
       if (ex) {
@@ -842,6 +912,19 @@ function scannedMatches(it, items, st) {
   if (!w.length) return [];
   return items.filter(x => x.id !== it.id && st.added.includes(x.id))
     .filter(x => { const xw = sigWords(x.name); return w.every(y => xw.includes(y)); }).slice(0, 2);
+}
+/* Finished one of several packs ("2× Nature Valley"): one comes off, the rest stay. */
+function finishOne(id) {
+  const it = (pantry.items || []).find(x => x.id === id); if (!it) return;
+  if (qtyOf(it) <= 1) { pantryGone(id, "finished"); return; }
+  const keep = JSON.parse(JSON.stringify(it)), left = qtyOf(it) - 1;
+  savePantry(doc => { const x = (doc.items || []).find(y => y.id === id); if (!x) return doc;
+    if (left > 1) x.qty = left; else delete x.qty;
+    doc.used = (doc.used || []).concat(useEntry(x, 1, "finished")).slice(-200); return doc; });
+  toastUndo(`${tidyName(it.name)}: one finished, ${left} left`, () => savePantry(doc => {
+    doc.items = (doc.items || []).map(x => x.id === id ? keep : x);
+    const i = (doc.used || []).map(u => u.name + u.how).lastIndexOf(keep.name + "finished"); if (i >= 0) doc.used.splice(i, 1);
+    return doc; }));
 }
 function pantryGone(id, how) {
   savePantry(doc => { const it = (doc.items || []).find(x => x.id === id); doc.items = (doc.items || []).filter(x => x.id !== id);
@@ -962,7 +1045,13 @@ function scaled(r) {
   return out;
 }
 const eatenFrom = b => Object.values(foodLogs).flatMap(m => Object.values(m.days || {}).flat()).filter(e => e.batch === b.id).reduce((a, e) => a + (e.portions || 1), 0);
-const leftIn = b => Math.max(0, b.portions - eatenFrom(b));
+const leftIn = b => Math.max(0, Math.round((b.portions - eatenFrom(b)) * 100) / 100);
+/* Weighing: a batch with its cooked weight (totalG, the whole pot) or a
+   portion's weight (g) can be eaten by the gram; that's logged as part of a
+   portion, so Plate, Atticus and "portions left" work unchanged. */
+const gramsPerPortion = b => b.totalG > 0 ? b.totalG / b.portions : b.g > 0 ? b.g : null;
+const portionsFor = (b, grams) => Math.round(grams / gramsPerPortion(b) * 100) / 100;
+const scaleNut = (per, f) => Object.fromEntries(NUTK.map(k => [k, k === "kcal" ? Math.round((per[k] || 0) * f) : Math.round((per[k] || 0) * f * 10) / 10]));
 /* Where cooked food is: "place" on the batch ("freezer", else the fridge).
    Frozen keeps. Thawed food counts as day 3 on its first day: eat it within
    a day. Atticus and Plate use the same rules (Kitchen.swift, Plate's placeOf). */
@@ -999,13 +1088,15 @@ function makeBatch(r) {
   const per = {}; ["kcal", "p", "c", "f", "fib"].forEach(k => per[k] = P(r, k));
   return { id: "b-" + Date.now().toString(36), recipe: r.id, name: r.name, cooked: today(), portions: portionsOf(r), scale: scaleOf(r.id), per };
 }
-function ateOne(batchId) {
+function ateOne(batchId, grams) {
   const b = (batches.items || []).find(x => x.id === batchId); if (!b) return;
+  const part = grams && gramsPerPortion(b) ? portionsFor(b, grams) : 1;
   const d = new Date(), t = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   const h = d.getHours(), meal = h < 11 ? "breakfast" : h < 15 ? "lunch" : h < 21 ? "dinner" : "snack";
   saveDoc("food/log/" + monthKey(today()), "log", doc => {
     doc.days = doc.days || {};
-    (doc.days[today()] = doc.days[today()] || []).push(Object.assign({ id: "e-" + Date.now().toString(36), t, meal, kind: "batch", batch: b.id, recipe: b.recipe, name: b.name, portions: 1 }, b.per));
+    (doc.days[today()] = doc.days[today()] || []).push(Object.assign({ id: "e-" + Date.now().toString(36), t, meal, kind: "batch", batch: b.id, recipe: b.recipe, name: b.name, portions: part },
+      part === 1 ? b.per : scaleNut(b.per, part), part === 1 ? {} : { amount: Math.round(grams) + " g" }));
     return doc;
   });
 }
@@ -1015,9 +1106,39 @@ function cookedRow(b) {
   const left = leftIn(b), frozen = placeOf(b) === "freezer", age = ageOf(b);
   const by = new Date(new Date((b.thawed || b.cooked) + "T12:00:00").getTime() + (b.thawed ? 1 : 4) * 864e5).toLocaleDateString(undefined, { weekday: "short" });
   const note = frozen ? `<span>frozen ${esc(dayLabel(b.frozen || b.cooked))}</span>` : age > 4 || (age === 4 && !b.thawed) ? `<span class="warn">Past its days: bin it if unsure</span>` : age >= 3 ? `<span class="warn">Eat ${b.thawed ? "" : "or freeze "}by ${esc(by)}</span>` : `<span>Good until ${esc(by)}</span>`;
-  return `<div class="fr" data-q="${esc((b.name + " cooked").toLowerCase())}"><div class="fr-main"><b${b.recipe ? ` data-open="${esc(b.recipe)}"` : ""}>${esc(b.name)}</b><div class="fr-meta"><span class="left">${left} of ${b.portions} left</span><span>cooked ${esc(dayLabel(b.cooked))}</span>${b.per ? `<span>${b.per.kcal} kcal a portion</span>` : ""}${note}</div>
+  return `<div class="fr" data-q="${esc((b.name + " cooked").toLowerCase())}"><div class="fr-main"><b${b.recipe ? ` data-open="${esc(b.recipe)}"` : ""}>${esc(b.name)}</b><div class="fr-meta"><span class="left">${left} of ${b.portions} left</span><span>cooked ${esc(dayLabel(b.cooked))}</span>${b.per ? `<span>${b.per.kcal} kcal a portion${gramsPerPortion(b) ? ` (${Math.round(gramsPerPortion(b))} g)` : ""}</span>` : ""}${note}</div>
     <div class="dots">${Array.from({ length: Math.ceil(b.portions) }, (_, i) => `<i class="${i < left ? "on" : ""}"></i>`).join("")}</div></div>
-    <div class="fr-act">${b.per ? `<button class="btn small" data-ate="${b.id}">Ate one</button>` : `<button class="btn small" data-plate-batch="${b.id}" title="Plate asks what it is once, then counts the calories">Log in Plate</button>`}<button class="btn small plain" data-more="${b.id}" aria-haspopup="dialog" aria-label="More for ${esc(b.name)}">More</button></div></div>`;
+    <div class="fr-act">${b.per ? `<button class="btn small" data-ate="${b.id}">Ate one</button>${gramsPerPortion(b) ? `<button class="btn small plain" data-weigh="${b.id}" title="Weigh what you took: the calories follow">Weigh</button>` : ""}` : `<button class="btn small" data-plate-batch="${b.id}" title="Plate asks what it is once, then counts the calories">Log in Plate</button>`}<button class="btn small plain" data-more="${b.id}" aria-haspopup="dialog" aria-label="More for ${esc(b.name)}">More</button></div></div>`;
+}
+/* A one-number sheet (grams): what you took, or what the pot weighs. */
+function openGramSheet(o) {
+  const old = document.getElementById("gsheet"); if (old) old.remove();
+  const el = document.createElement("div"); el.id = "gsheet"; el.className = "psheet-bg";
+  el.innerHTML = `<div class="psheet" role="dialog" aria-modal="true" aria-labelledby="gs-t"><h2 id="gs-t">${esc(o.title)}</h2><p class="ps-why">${esc(o.why)}</p>
+    <label class="ps-f">${esc(o.label)}<span class="ck-g"><input id="gs-v" type="number" inputmode="numeric" min="1" step="1" value="${o.value || ""}"> g</span></label>
+    <div class="ps-nut"><span id="gs-live">${o.live(o.value || 0)}</span></div>
+    <div class="btn-row tight"><button class="btn small" data-gsok="1">${esc(o.ok)}</button><button class="btn small plain" data-gsx="1">Cancel</button></div></div>`;
+  const close = () => el.remove(), input = () => el.querySelector("#gs-v");
+  const ok = () => { const v = Math.round(+input().value || 0); if (v > 0) { close(); o.save(v); } else input().focus(); };
+  el.addEventListener("input", () => { el.querySelector("#gs-live").innerHTML = o.live(+input().value || 0); });
+  el.addEventListener("click", e => { if (e.target === el || e.target.closest("[data-gsx]")) close(); else if (e.target.closest("[data-gsok]")) ok(); });
+  el.addEventListener("keydown", e => { if (e.key === "Escape") close(); if (e.key === "Enter") { e.preventDefault(); ok(); } });
+  document.body.appendChild(el); setTimeout(() => input().focus(), 50);
+}
+function openWeigh(id) {
+  const b = (batches.items || []).find(x => x.id === id); if (!b || !b.per || !gramsPerPortion(b)) return;
+  const gpp = gramsPerPortion(b);
+  openGramSheet({ title: "How much did you take?", why: `Put your plate or box on the scale (zeroed) and enter the weight of the ${b.name.toLowerCase()}. A portion is about ${Math.round(gpp)} g.`,
+    label: "Weight", value: Math.round(gpp), ok: "Log it",
+    live: g => { const f = g / gpp; return g > 0 ? `<b>${Math.round(b.per.kcal * f)} kcal</b>, protein ${Math.round(b.per.p * f * 10) / 10} g: ${Math.round(f * 100) / 100} of a portion` : "Enter a weight"; },
+    save: g => { ateOne(id, g); toast(`Logged ${g} g of ${b.name}`); } });
+}
+function openPotWeight(id) {
+  const b = (batches.items || []).find(x => x.id === id); if (!b) return;
+  openGramSheet({ title: "Weigh the pot", why: "Weigh everything that was cooked (take off the pot's own weight). Then you can weigh each serving and the calories follow, however you split it.",
+    label: "All of it, cooked", value: b.totalG || "", ok: "Save",
+    live: g => g > 0 && b.per ? `${Math.round(g / b.portions)} g a portion, ${Math.round(b.per.kcal * b.portions / g * 100)} kcal per 100 g` : "Enter a weight",
+    save: g => setBatch(id, x => { x.totalG = g; }, `${b.name}: ${g} g in all`) });
 }
 /* ---------- Cooking from the pantry (no recipe) ----------
    Raw food you cook leaves the pantry and becomes a cooked batch in the
@@ -1078,15 +1199,37 @@ function openCook(itemId) {
   const name = it ? it.name : "", q = it ? qtyOf(it) : 1;
   const food = cookedFood(name, it && it.nut);
   const counted = it && q > 1;
-  csheet = { id: it ? it.id : null, name, have: q, n: counted ? q : 1, all: true, portions: counted ? q : 2, g: food ? food.g : 150, food };
+  csheet = { id: it ? it.id : null, name, have: q, n: counted ? q : 1, all: true, portions: counted ? q : 2, g: food ? food.g : 150, food, ing: [], iq: "", pot: 0 };
   renderCook(); setTimeout(() => { const i = document.getElementById("ck-name"); if (i && !i.value) i.focus(); }, 60);
+}
+/* A dish by weight: each ingredient's raw weight × its label's per 100 g. */
+function dishTotals(ing) { const t = { g: 0 }; NUTK.forEach(k => t[k] = 0); ing.forEach(i => { t.g += i.g; NUTK.forEach(k => t[k] += (i.per100[k] || 0) * i.g / 100); }); return t; }
+const perOfTotals = (t, portions) => scaleNut(t, 1 / portions);
+const withNut = () => (pantry.items || []).filter(it => it.nut && it.nut.kcal != null);
+function cookPer(s) {   // per portion for the sheet as it stands
+  if (s.ing.length) return perOfTotals(dishTotals(s.ing), s.portions);
+  if (!s.food) return null;
+  // a label is per 100 g as sold (dry pasta, raw meat), so a cooked weight can't use it: there the pot only sets the weighing
+  return s.pot > 0 && !s.food.label_nut ? perOfTotals(scaleNut(s.food.per100, s.pot / 100), s.portions) : perPortion(s.food.per100, s.g);
+}
+function ckHitsHTML(s) {   // pantry items with a label that match the ingredient search
+  const q = s.iq.trim().toLowerCase(); if (q.length < 2) return "";
+  const words = q.split(/\s+/), hits = withNut().filter(it => !s.ing.some(i => i.id === it.id) && words.every(w => (it.name + " " + it.label + " " + productLabel(it.name).label).toLowerCase().includes(w))).slice(0, 5);
+  return hits.length ? hits.map(it => `<button type="button" data-ckiadd="${it.id}">${esc(tidyName(it.name))} <span class="ck-sub">${Math.round(it.nut.kcal)} kcal/100 g</span></button>`).join("")
+    : `<span class="ck-sub">Nothing in the pantry with a label by that name. Scan its label in the pantry first.</span>`;
+}
+function cookNutHTML(s) {
+  const per = cookPer(s), dish = s.ing.length > 0;
+  if (!per) return `<span>No nutrition for this one yet: add its ingredients above, or Plate will ask what it is the first time you log a portion.</span>`;
+  const src = dish ? ` (from ${s.ing.length} ingredient${s.ing.length === 1 ? "" : "s"})` : s.food.label_nut ? " (from its label)" : s.food.label ? ` (as cooked ${esc(s.food.label.toLowerCase())})` : "";
+  return `<span><b>${per.kcal} kcal</b> a portion, protein ${per.p} g, carbs ${per.c} g, fat ${per.f} g${src}${s.pot > 0 ? `; ${Math.round(s.pot / s.portions)} g each` : ""}</span>`;
 }
 function closeCook() { csheet = null; const el = document.getElementById("csheet"); if (el) el.remove(); }
 function renderCook() {
   let el = document.getElementById("csheet");
   if (!csheet) { if (el) el.remove(); return; }
   if (!el) { el = document.createElement("div"); el.id = "csheet"; el.className = "psheet-bg"; document.body.appendChild(el); wireCook(el); }
-  const s = csheet, per = s.food ? perPortion(s.food.per100, s.g) : null, from = !!s.id;
+  const s = csheet, from = !!s.id, dish = s.ing.length > 0;
   const step = (k, v, min, max) => `<div class="ps-qty"><button type="button" data-ck="${k}" data-d="-1" aria-label="Fewer"${v <= min ? " disabled" : ""}>−</button><b>${v}</b><button type="button" data-ck="${k}" data-d="1" aria-label="More"${max != null && v >= max ? " disabled" : ""}>+</button></div>`;
   el.innerHTML = `<div class="psheet" role="dialog" aria-modal="true" aria-labelledby="ck-title">
     <h2 id="ck-title">Cooked ${from ? esc(s.name) : "something"}</h2>
@@ -1094,27 +1237,44 @@ function renderCook() {
     ${from ? "" : `<label class="ps-f">What did you cook?<input id="ck-name" data-ckf="name" value="${esc(s.name)}" placeholder="e.g. Rice, Steak, Potatoes" autocomplete="off"></label>`}
     ${from && s.have > 1 ? `<div class="ps-f">How many did you cook? <span class="ck-sub">of ${s.have}</span>${step("n", s.n, 1, s.have)}</div>`
       : from ? `<div class="ps-f">The pack<div class="ps-cats"><button type="button" data-ckall="1" aria-pressed="${s.all}">Used it all</button><button type="button" data-ckall="0" aria-pressed="${!s.all}">Some left</button></div></div>` : ""}
+    ${from ? "" : `<div class="ps-f">Ingredients by weight <span class="ck-sub">optional: the calories add up from your labels</span>
+      ${s.ing.map((i, n) => `<div class="ck-ing"><span>${esc(tidyName(i.name))}</span><span class="ck-g"><input type="number" inputmode="numeric" min="0" step="5" data-ckig="${n}" value="${i.g}"> g</span><span class="ck-sub" data-ckik="${n}">${Math.round(i.per100.kcal * i.g / 100)} kcal</span><button type="button" data-ckirm="${n}" aria-label="Remove ${esc(i.name)}">×</button></div>`).join("")}
+      <input id="ck-iq" data-ckf="iq" value="${esc(s.iq)}" placeholder="Add from your pantry, e.g. penne, chicken" autocomplete="off">
+      <div class="ck-hits">${ckHitsHTML(s)}</div></div>`}
     <div class="ps-f">Portions it made${step("portions", s.portions, 1, 20)}</div>
-    <div class="ps-row"><label class="ps-f">About how much is one portion?<span class="ck-g"><input type="number" inputmode="numeric" min="10" step="10" data-ckf="g" value="${s.g}"> g cooked</span></label></div>
-    <div class="ps-nut">${per ? `<span><b>${per.kcal} kcal</b> a portion, protein ${per.p} g, carbs ${per.c} g, fat ${per.f} g${s.food.label_nut ? " (from its label)" : s.food.label ? ` (as cooked ${esc(s.food.label.toLowerCase())})` : ""}</span>`
-      : `<span>No nutrition for this one yet: Plate will ask what it is the first time you log a portion.</span>`}</div>
+    <div class="ps-row"><label class="ps-f">All of it, cooked <span class="ck-sub">optional: weigh the pot (minus the pot) to weigh each serving later</span><span class="ck-g"><input type="number" inputmode="numeric" min="0" step="10" data-ckf="pot" value="${s.pot || ""}"> g</span></label></div>
+    ${dish || (s.pot > 0 && !(s.food && s.food.label_nut)) ? "" : `<div class="ps-row"><label class="ps-f">About how much is one portion?<span class="ck-g"><input type="number" inputmode="numeric" min="10" step="10" data-ckf="g" value="${s.g}"> g cooked</span></label></div>`}
+    <div class="ps-nut">${cookNutHTML(s)}</div>
     <div class="btn-row tight"><button class="btn small" data-cksave="1">Put it in the fridge</button><button class="btn small plain" data-ckclose="1">Cancel</button></div></div>`;
 }
+function refreshCookNut(el) {   // only the numbers change, so the field being typed in keeps its keyboard
+  const n = el.querySelector(".ps-nut"); if (n) n.innerHTML = cookNutHTML(csheet);
+  csheet.ing.forEach((i, k) => { const sp = el.querySelector(`[data-ckik="${k}"]`); if (sp) sp.textContent = Math.round(i.per100.kcal * i.g / 100) + " kcal"; });
+}
 function wireCook(el) {
+  el.addEventListener("change", e => { if (e.target.dataset.ckf === "pot" && csheet) renderCook(); });
   el.addEventListener("input", e => {
+    const ig = e.target.dataset.ckig; if (ig != null && csheet) { const i = csheet.ing[+ig]; if (i) i.g = Math.max(0, Math.round(+e.target.value || 0)); refreshCookNut(el); return; }
     const k = e.target.dataset.ckf; if (!k || !csheet) return;
+    if (k === "pot") { csheet.pot = Math.max(0, Math.round(+e.target.value || 0)); refreshCookNut(el); return; }   // the portion-size field hides on change
+    if (k === "iq") { csheet.iq = e.target.value; const h = el.querySelector(".ck-hits"); if (h) h.innerHTML = ckHitsHTML(csheet); return; }
     if (k === "g") { csheet.g = Math.max(10, Math.round(+e.target.value || 0)); const n = el.querySelector(".ps-nut"); const per = csheet.food && perPortion(csheet.food.per100, csheet.g); if (n && per) n.querySelector("b").textContent = per.kcal + " kcal"; return; }
     csheet.name = e.target.value; const f = cookedFood(csheet.name); const had = !!csheet.food;
     csheet.food = f; if (f && (!had || csheet.gAuto !== false)) csheet.g = f.g;
     if (!!f !== had || f) { const pos = e.target.selectionStart; renderCook(); const i = document.getElementById("ck-name"); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }
   });
-  el.addEventListener("keydown", e => { if (e.key === "Escape") closeCook(); if (e.key === "Enter" && e.target.dataset.ckf) { e.preventDefault(); saveCook(); } });
+  el.addEventListener("keydown", e => { if (e.key === "Escape") closeCook(); if (e.key === "Enter" && e.target.dataset.ckf === "iq") { e.preventDefault(); const b = el.querySelector("[data-ckiadd]"); if (b) b.click(); return; }
+    if (e.key === "Enter" && (e.target.dataset.ckf || e.target.dataset.ckig != null)) { e.preventDefault(); saveCook(); } });
   el.addEventListener("click", e => {
     if (e.target === el || e.target.closest("[data-ckclose]")) { closeCook(); return; }
     const st = e.target.closest("[data-ck]"); if (st) { const k = st.dataset.ck, max = k === "n" ? csheet.have : 20; const was = csheet[k]; csheet[k] = Math.max(1, Math.min(max, csheet[k] + +st.dataset.d));
       if (k === "n" && csheet.portions === was) csheet.portions = csheet[k];   // cooking 2 steaks makes 2 portions unless you've said otherwise
       renderCook(); return; }
     const a = e.target.closest("[data-ckall]"); if (a) { csheet.all = a.dataset.ckall === "1"; renderCook(); return; }
+    const add = e.target.closest("[data-ckiadd]"); if (add) { const it = (pantry.items || []).find(x => x.id === add.dataset.ckiadd);
+      if (it) { csheet.ing.push({ id: it.id, name: it.name, per100: Object.fromEntries(NUTK.map(k => [k, +it.nut[k] || 0])), g: it.nut.serving_g > 0 ? Math.round(it.nut.serving_g) : 100 }); csheet.iq = ""; if (!csheet.name) csheet.name = ""; }
+      renderCook(); const i = document.getElementById("ck-iq"); if (i) i.focus(); return; }
+    const rm = e.target.closest("[data-ckirm]"); if (rm) { csheet.ing.splice(+rm.dataset.ckirm, 1); renderCook(); return; }
     if (e.target.closest("[data-cksave]")) saveCook();
   });
 }
@@ -1124,7 +1284,11 @@ function saveCook() {
   const name = String(it ? (cookedFood(it.name) || {}).label || (READY.test(it.name.toLowerCase()) ? it.name : it.label || it.name) : s.name).trim();
   if (!name) { const i = document.getElementById("ck-name"); if (i) i.focus(); return; }
   const id = "b-" + Date.now().toString(36);
-  const batch = { id, plain: true, name: name.charAt(0).toUpperCase() + name.slice(1), cooked: today(), portions: s.portions, g: s.g, per: s.food ? perPortion(s.food.per100, s.g) : null };
+  const dish = s.ing.filter(i => i.g > 0);
+  const batch = { id, plain: true, name: name.charAt(0).toUpperCase() + name.slice(1), cooked: today(), portions: s.portions, g: s.g, per: cookPer(Object.assign({}, s, { ing: dish })) };
+  if (s.pot > 0) { batch.totalG = s.pot; batch.g = Math.round(s.pot / s.portions); }
+  else if (dish.length) delete batch.g;   // raw weights aren't a cooked portion's weight
+  if (dish.length) batch.ing = dish.map(i => ({ name: i.name, g: i.g }));
   if (it) batch.from = it.label || it.name;
   saveDoc("cook/batches", "batches", doc => { doc.items = (doc.items || []).filter(b => b.id !== id).concat(batch).slice(-60); return doc; });
   if (it) {
@@ -1767,9 +1931,12 @@ function openMore(id) {
     if (!/^(Spices|Snacks)$/.test(it.cat || "")) acts.push(["Cooked", () => openCook(id)]);
     acts.push([low ? "Plenty left" : "Running low", () => savePantry(doc => { const x = (doc.items || []).find(y => y.id === id); if (x) x.level = low ? "plenty" : "low"; return doc; })]);
     if (where === "freezer") acts.push(["Thaw", () => movePantry(id, "fridge")]); else if (where === "fridge") acts.push(["Freeze", () => movePantry(id, "freezer")]);
-    acts.push(["Finished", () => pantryGone(id, "finished")], ["Details", () => editItem(it)], ["Tossed", () => pantryGone(id, "tossed"), "warn"]);
+    if (qtyOf(it) > 1) acts.push(["Finished one", () => finishOne(id)], [`Finished all ${qtyOf(it)}`, () => pantryGone(id, "finished")]);
+    else acts.push(["Finished", () => pantryGone(id, "finished")]);
+    acts.push(["Details", () => editItem(it)], ["Tossed", () => pantryGone(id, "tossed"), "warn"]);
   } else {
     if (where === "freezer") acts.push(["Thaw", () => thawBatch(id)]); else if (!b.thawed) acts.push(["Freeze", () => freezeBatch(id)]);
+    if (b.per) acts.push([b.totalG ? "Change the pot's weight" : "Weigh the pot", () => openPotWeight(id)]);
     acts.push(["Finished", () => batchGone(id, "finished")], ["Tossed", () => batchGone(id, "tossed"), "warn"]);
   }
   const el = document.createElement("div"); el.id = "moresheet"; el.className = "psheet-bg";
@@ -1812,15 +1979,19 @@ function pantryView() {
   if (!items.length && cookedHere.length) return h;
   if (!items.length) return h + `<div class="card" style="margin-top:8px"><div class="empty">Nothing in the ${esc(AREAS[pfilter][0].toLowerCase())} yet.</div></div>`;
   const groups = {};
-  items.forEach(it => (groups[it.cat || "Other"] = groups[it.cat || "Other"] || []).push(it));
-  h += `<div class="aisles" style="margin-top:6px">` + CAT_ORDER.concat(Object.keys(groups).filter(c => !CAT_ORDER.includes(c)).sort()).filter(c => groups[c]).map(c =>
-    `<section class="aisle a-${esc(c.replace(/\W+/g, ""))}"><header><h3>${esc(c)}</h3><span class="sub">${groups[c].length}</span></header>` +
+  items.forEach(it => { const sh = shelfOf(it); (groups[sh] = groups[sh] || []).push(it); });
+  h += `<div class="aisles" style="margin-top:6px">` + SHELF_ORDER.concat(Object.keys(groups).filter(c => !SHELF_ORDER.includes(c)).sort()).filter(c => groups[c]).map(c =>
+    `<section class="aisle a-${esc(shelfClass(c))}"><header><h3>${esc(c)}</h3><span class="sub">${groups[c].length}</span></header>` +
     groups[c].sort((a, b) => a.name.localeCompare(b.name)).map(it => {
       const stale = staleItem(it), life = lifeOf(it), where = areaOf(it);
       const rc = st && inArea(it, st.area), ok = rc && st.seen.includes(it.id);
       const kept = pfilter === "all" && !(AREAS[where][1] || []).includes(it.cat || "Other") ? ` · ${esc(AREAS[where][0].toLowerCase())}` : "";
-      return `<div class="pitem${rc ? (ok ? " ok" : " pending") : ""}" data-q="${esc([it.name, it.label, it.cat, it.size].filter(Boolean).join(" ").toLowerCase())}"><div class="main"><button class="name" data-pedit="${it.id}" title="Details: name, amount, where it's kept, use-by">${qtyOf(it) > 1 ? `<span class="qty">${qtyOf(it)}×</span>` : ""}${esc(it.name)}</button><div class="tags">${it.size ? `${esc(it.size)} · ` : ""}${it.useBy ? (stale ? `<span class="first">past use-by (${esc(shortDate(it.useBy))})</span>` : `use by ${esc(shortDate(it.useBy))}`) : stale ? `<span class="first">check: ${ageDays(it.added)} days old</span>` : where === "freezer" ? `frozen ${esc(dayLabel(it.added))}` : life ? `bought ${esc(dayLabel(it.added))}` : `since ${esc(dayLabel(it.added))}`}${kept}${it.level === "low" ? ` · <span class="first">low</span>` : ""}</div></div>
-        <div class="pgone">${COOKED_FIRST.test(it.cat || "") ? `<button class="cookit" data-cook-item="${it.id}" title="Cooked it: it goes in the fridge as cooked food">Cooked</button>` : `<button class="cookit" data-gone-item="${it.id}" data-how="finished" title="Used it up">Finished</button>`}<button data-more="${it.id}" aria-haspopup="dialog" aria-label="More for ${esc(it.name)}">More</button></div>${rc ? `<button class="still" data-still="${it.id}" aria-pressed="${ok}">${ok ? "✓ Here" : "Still here"}</button>` : ""}</div>`;
+      const q = qtyOf(it), size = sizeOf(it), shown = tidyName(it.name), kind = productLabel(it.name).label;
+      // the pack: "2 × 400 g", or a nudge to say how big it is
+      const pack = size ? `${q > 1 ? `${q} × ` : ""}${esc(size)} · ` : `<button class="nosize" data-pedit="${it.id}" title="Add the pack size">size?</button> · `;
+      const isKind = PRODUCT_KIND.some(k => k[1] === kind) && !shown.toLowerCase().includes(kind.split(" ")[0].toLowerCase()) ? `${esc(kind.toLowerCase())} · ` : "";
+      return `<div class="pitem${rc ? (ok ? " ok" : " pending") : ""}" data-q="${esc([it.name, it.label, it.cat, size, c, kind].filter(Boolean).join(" ").toLowerCase())}"><div class="main"><button class="name" data-pedit="${it.id}" title="Details: name, amount, where it's kept, use-by">${q > 1 ? `<span class="qty">${q}×</span>` : ""}${esc(shown)}</button><div class="tags">${isKind}${pack}${it.useBy ? (stale ? `<span class="first">past use-by (${esc(shortDate(it.useBy))})</span>` : `use by ${esc(shortDate(it.useBy))}`) : stale ? `<span class="first">check: ${ageDays(it.added)} days old</span>` : where === "freezer" ? `frozen ${esc(dayLabel(it.added))}` : life ? `bought ${esc(dayLabel(it.added))}` : `since ${esc(dayLabel(it.added))}`}${kept}${it.level === "low" ? ` · <span class="first">low</span>` : ""}</div></div>
+        <div class="pgone">${COOKED_FIRST.test(it.cat || "") ? `<button class="cookit" data-cook-item="${it.id}" title="Cooked it: it goes in the fridge as cooked food">Cooked</button>` : q > 1 ? `<button class="cookit" data-finish-one="${it.id}" title="One used up: ${q - 1} left">Finished 1</button>` : `<button class="cookit" data-gone-item="${it.id}" data-how="finished" title="Used it up">Finished</button>`}<button data-more="${it.id}" aria-haspopup="dialog" aria-label="More for ${esc(it.name)}">More</button></div>${rc ? `<button class="still" data-still="${it.id}" aria-pressed="${ok}">${ok ? "✓ Here" : "Still here"}</button>` : ""}</div>`;
     }).join("") + `</section>`).join("") + `</div>`;
   return h + `<p class="empty" id="psearch-none" hidden>Nothing in the pantry matches that.</p><p class="note">Fish keeps about 2 days, meat 3, salad veg 4, other veg a week, dairy 10: past that it says “check”, unless you gave it a use-by date. The freezer keeps. Tap a name for its details: how many, where it's kept, use-by, nutrition. Cooked something? Tap <b>Cooked</b>: it leaves the pantry and goes in the fridge as cooked food, counted down as you eat it. <b>Finished</b> is used up without cooking; <b>Tossed</b> is thrown out. Tell Atticus “I cooked two of the steaks”, “we're out of rice” or “binned the spinach” and it updates this.</p>`;
 }
@@ -2625,7 +2796,7 @@ function savePSheet() {
   const size = String(s.size || "").trim(), useBy = s.useBy || "";
   if (s.mode === "edit") {
     savePantry(doc => { const it = (doc.items || []).find(x => x.id === s.id); if (it) {
-      it.name = name.charAt(0).toUpperCase() + name.slice(1); it.label = pantryLabel(name).label; if (cat) it.cat = cat;
+      it.name = name.charAt(0).toUpperCase() + name.slice(1); it.label = productLabel(name).label; if (cat) it.cat = cat;
       if (size) it.size = size; else delete it.size; if (useBy) it.useBy = useBy; else delete it.useBy; if (s.nut) it.nut = s.nut;
       if (STORES.includes(s.where)) it.where = s.where; if ((s.qty || 1) > 1) it.qty = s.qty; else delete it.qty;
       if (it.barcode) { const k = barcodeKey(it.barcode).key; doc.codes = doc.codes || {}; doc.codes[k] = Object.assign({}, doc.codes[k], { name: it.name }, cat ? { cat } : {}, size ? { size } : {}, s.nut ? { nut: s.nut } : {}); }
@@ -3136,6 +3307,7 @@ mainEl.addEventListener("click", e => {
   const meal = t.closest("[data-meal]"); if (meal) { filter.meal = meal.dataset.meal; render(); return; }
   const kit = t.closest("[data-kit]"); if (kit) { filter.kit = kit.dataset.kit; render(); return; }
   if (t.closest("[data-favs]")) { filter.favs = !filter.favs; render(); return; }
+  const wg = t.closest("[data-weigh]"); if (wg) { e.stopPropagation(); openWeigh(wg.dataset.weigh); return; }
   const ate = t.closest("[data-ate]"); if (ate) { e.stopPropagation(); ateOne(ate.dataset.ate); return; }
   const gone = t.closest("[data-gone]"); if (gone) { batchGone(gone.dataset.gone, gone.dataset.how); return; }
   const fz = t.closest("[data-freeze]"); if (fz) { freezeBatch(fz.dataset.freeze); return; }
@@ -3174,6 +3346,7 @@ mainEl.addEventListener("click", e => {
     if (st) openReview(); return;
   }
   const lv = t.closest("[data-level]"); if (lv) { const id = lv.dataset.level, l = lv.dataset.l; savePantry(doc => { (doc.items || []).forEach(x => { if (x.id === id) x.level = l; }); return doc; }); return; }
+  const f1 = t.closest("[data-finish-one]"); if (f1) { finishOne(f1.dataset.finishOne); return; }
   const gi = t.closest("[data-gone-item]"); if (gi) { pantryGone(gi.dataset.goneItem, gi.dataset.how); return; }
   const ck = t.closest("[data-cook-item]"); if (ck) { openCook(ck.dataset.cookItem); return; }
   if (t.closest("[data-cook-new]")) { openCook(null); return; }
@@ -3246,6 +3419,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
     }
   } catch (e) { setSync("Couldn't sync"); }
   render();
+  if (Cloud.online) fixLabels();
   Cloud.watch((path, data) => {
     if (/^(cook\/(plan|pantry|batches)$|food\/log\/)/.test(path) && data) { if (saving || flushing) late.add(path); else applyRemote(path, data); }
     if (path === "cook/activity" && data) { activity = data; local.set("activity", data); render(); }

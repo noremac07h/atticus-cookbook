@@ -6,7 +6,7 @@ const page = fileURLToPath(new URL("../index.html", import.meta.url));
 let failed = 0;
 const t = (name, fn) => { try { fn(); console.log("ok  ", name); } catch (e) { failed++; console.log("FAIL", name, "\n     ", e.message); } };
 
-const c = pick(page, ["CANON", "canonicalise", "TREAT", "isTreat", "inPantry"], { pantry: { items: [] } });
+const c = pick(page, ["CANON", "canonicalise", "pantryLabel", "PRODUCT_KIND", "NOT_THE_FOOD", "plainLabel", "productLabel", "TREAT", "isTreat", "inPantry"], { pantry: { items: [] } });
 const items = list => { c.pantry = { items: list.map((x, i) => Object.assign({ id: "p" + i, level: "full" }, x)) }; };
 
 t("Tesco names match the recipes' ingredient names", () => {
@@ -24,6 +24,79 @@ t("snacks never count as recipe ingredients", () => {
   assert.equal(c.inPantry("Milk"), undefined);
   assert.ok(c.TREAT.test("Pringles Original"));
   assert.ok(!c.TREAT.test("Chicken thighs"));
+});
+
+t("a recipe word in a product's name doesn't make it that food", () => {
+  const L = n => c.productLabel(n).label;
+  assert.equal(L("Milk Chocolate Chips"), "Milk Chocolate Chips");
+  assert.equal(L("Mentos Sugar Free Clean Breath Ints Mints"), "Mentos Sugar Free Clean Breath Ints Mints");
+  assert.equal(L("Celery Salt"), "Celery Salt");
+  assert.equal(L("Tomato & Mascarpone Pasta Sauce"), "Tomato & Mascarpone Pasta Sauce");
+  assert.equal(L("Garlic Addict"), "Garlic Addict");
+  // still the food
+  assert.equal(L("Tesco Low Fat Milk 1ltr"), "Milk");
+  assert.equal(L("Carrot Bag"), "Carrots");
+  assert.equal(L("Free Range Eggs"), c.pantryLabel("Free Range Eggs").label);
+  assert.equal(L("Light Brown Soft Sugar"), c.pantryLabel("Light Brown Soft Sugar").label);
+  // pasta shapes by their usual names
+  assert.equal(L("Tesco Pasta Quills"), "Penne pasta");
+  assert.equal(L("Farfalle"), "Bowtie pasta");
+  assert.equal(L("Tesco Bows pasta"), "Bowtie pasta");
+  items([{ name: "Milk Chocolate Chips", label: "Milk", cat: "Pantry" }]);
+  assert.equal(c.inPantry("Milk"), undefined);
+});
+
+const sh = pick(page, ["AREAS", "STORES", "areaOf", "SHELVES", "CUPBOARD_CATS", "shelfOf", "sizeFromName", "tidyName"]);
+t("pantry shelves", () => {
+  const S = (name, cat, where) => sh.shelfOf({ name, cat, where });
+  assert.equal(S("Ground Cumin", "Spices"), "Spices & herbs");
+  assert.equal(S("Black Pepper", "Other"), "Spices & herbs");
+  assert.equal(S("BBQ Sauce", "Spices", "fridge"), "Sauces & condiments");
+  assert.equal(S("Sauce Soja", "Spices"), "Sauces & condiments");
+  assert.equal(S("Odlums cream plain flour", "Pantry"), "Baking");
+  assert.equal(S("Tesco Pasta Quills", "Pantry"), "Pasta, rice & noodles");
+  assert.equal(S("Black beans", "Pantry"), "Tins, jars & stock");
+  assert.equal(S("Chicken Stock Cubes", "Pantry"), "Tins, jars & stock");
+  assert.equal(S("PORRIDGE OATS", "Pantry"), "Breakfast & cereal");
+  assert.equal(S("Chocolate PURE WHEY PROTEIN", "Pantry"), "Supplements");
+  assert.equal(S("Apple & Cinnamon Tea", "Other"), "Drinks");
+  assert.equal(S("McVitie's mini Gingerbread Men", "Snacks"), "Snacks");
+  assert.equal(S("Haribo Starmix", "Snacks"), "Snacks");
+  assert.equal(S("SMOOTH BOLOGNESE SAUCE", "Meat", "cupboard"), "Sauces & condiments");
+  assert.equal(S("Chicken thighs", "Meat", "freezer"), "Meat");
+  assert.equal(S("Red Peppers", "Produce", "fridge"), "Produce");
+  assert.equal(S("Tesco Blueberries", "Pantry", "fridge"), "Produce");
+});
+t("pack size from the name, names tidied", () => {
+  assert.equal(sh.sizeFromName("Tesco Low Fat Milk 1ltr"), "1 l");
+  assert.equal(sh.sizeFromName("Rice 1,5kg"), "1.5 kg");
+  assert.equal(sh.sizeFromName("Chunky Soup"), "");
+  assert.equal(sh.tidyName("PORRIDGE OATS"), "Porridge Oats");
+  assert.equal(sh.tidyName("TESCO GOCHUJANG PASTE"), "Tesco Gochujang Paste");
+  assert.equal(sh.tidyName("Kerrygold Butter"), "Kerrygold Butter");
+  assert.equal(sh.tidyName("NEVILL'S WHITE TORTILLA WRAPS"), "Nevill's White Tortilla Wraps");
+});
+
+const w = pick(page, ["NUTK", "perPortion", "gramsPerPortion", "portionsFor", "scaleNut", "dishTotals", "perOfTotals", "cookPer"]);
+t("a dish by weight: calories add up, and a weighed serving is part of a portion", () => {
+  const ing = [{ per100: { kcal: 350, p: 12, c: 70, f: 2, fib: 3 }, g: 500 }, { per100: { kcal: 120, p: 22, c: 0, f: 3, fib: 0 }, g: 600 }];
+  const tot = w.dishTotals(ing);
+  assert.equal(Math.round(tot.kcal), 2470); assert.equal(tot.g, 1100);
+  const per = w.cookPer({ ing, portions: 4, pot: 1600 });
+  assert.equal(per.kcal, 618);   // 2470 / 4, rounded
+  const b = { portions: 4, totalG: 1600, per };
+  assert.equal(w.gramsPerPortion(b), 400);
+  assert.equal(w.portionsFor(b, 260), 0.65);
+  assert.equal(w.scaleNut(per, 0.65).kcal, Math.round(per.kcal * 0.65));
+  // a plain batch with a portion weight can be weighed too; one without can't
+  assert.equal(w.gramsPerPortion({ portions: 2, g: 180 }), 180);
+  assert.equal(w.gramsPerPortion({ portions: 2 }), null);
+  // one food weighed in the pot: per portion is the pot's share
+  const food = { per100: { kcal: 130, p: 2.7, c: 28, f: 0.3, fib: 0.4 } };
+  assert.equal(w.cookPer({ ing: [], food, portions: 3, pot: 900, g: 150 }).kcal, 390);
+  assert.equal(w.cookPer({ ing: [], food, portions: 3, pot: 0, g: 150 }).kcal, 195);
+  // a label's raw values never meet a cooked weight
+  assert.equal(w.cookPer({ ing: [], food: Object.assign({ label_nut: true }, food), portions: 3, pot: 900, g: 150 }).kcal, 195);
 });
 
 const k = pick(page, ["CAP", "kitOf", "needs", "minutes", "schedule"]);
