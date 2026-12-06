@@ -86,3 +86,11 @@ plain batch's portion `g`) has **Weigh**: the grams you took are logged as
 part of a portion (`portions: 0.65`, `amount: "260 g"`), so Plate, Atticus
 and portions left work unchanged. More, "Weigh the pot" adds `totalG` to a
 recipe batch.
+
+Grocery order sheet: everything waiting in `incoming` is taken as yes. Each
+row has only **No** (didn't come, isn't yours); tapping a row opens its count,
+name and pack size. **Put it all away** puts the rest in. The same product
+twice in an order, or already waiting, is one row with the counts added
+(`mergeIncoming`; Atticus's Tesco import does the same). Under the list,
+"Anything missing?" opens the scanner or the add-an-item sheet.
+**Put it all away** shows Undo for a few seconds (`undoPutAway`).

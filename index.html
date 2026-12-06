@@ -454,6 +454,10 @@
   .aisle > header h3 { margin: 0; font: 700 17px/1.2 var(--display); }
   .aisle > header .sub { font-size: 13px; color: var(--ink-2); }
   .a-Meat { border-color: #D9A39B; } .a-Fish { border-color: #9DC1CF; } .a-Produce { border-color: #9FC7AE; } .a-Dairyeggs { border-color: #E3CD93; }
+  .inc-row { flex-wrap: wrap; } .inc-row > .main { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .inc-edit { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding: 8px 0 4px; }
+  .inc-edit label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--ink-2); } .inc-edit input { width: 150px; }
+  .inc-missing { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-2); } .inc-missing b { color: var(--ink); }
   .ck-ing { display: flex; align-items: center; gap: 8px; margin: 6px 0; } .ck-ing > span:first-child { flex: 1; }
   .ck-ing button { border: 0; background: none; font-size: 18px; color: var(--ink-2); cursor: pointer; }
   .ck-hits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .ck-hits button { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 5px 9px; font: inherit; cursor: pointer; }
@@ -1969,7 +1973,7 @@ function pantryView() {
   // search your items, and the one way in: Scan or add (typing is in there too)
   h += `<div class="psearch"><div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
       <input id="pantry-search" type="search" placeholder="Search your items" value="${esc(psearch)}" autocomplete="off" enterkeyhint="search"></div><button class="btn" id="scan-toggle">Scan or add</button></div>`;
-  if (!all.length && !cookedIn("all").length) return h + `<div class="card" style="margin-top:14px"><div class="empty">Nothing in the pantry yet. Tap Scan or add to scan your cupboards or type what you have, or tell Atticus. When you tap “I bought these” on the shopping list, or Atticus reads a grocery order, those wait under “Add from grocery order” for a yes each.</div></div>`;
+  if (!all.length && !cookedIn("all").length) return h + `<div class="card" style="margin-top:14px"><div class="empty">Nothing in the pantry yet. Tap Scan or add to scan your cupboards or type what you have, or tell Atticus. When you tap “I bought these” on the shopping list, or Atticus reads a grocery order, those wait under “Add from grocery order”: say No to anything that didn't come, then put it all away.</div></div>`;
   const count = k => all.filter(it => inArea(it, k)).length + (k === "cupboard" ? 0 : cookedIn(k).length);
   h += `<div class="pfilter">${["all", "fridge", "freezer", "cupboard"].map(k => `<button data-pfilter="${k}" aria-pressed="${pfilter === k}">${k === "all" ? "All" : esc(AREAS[k][0])}<span>${count(k)}</span></button>`).join("")}</div>`;
   const items = all.filter(it => inArea(it, pfilter));
@@ -2919,14 +2923,29 @@ function wireReview(el) {
   });
 }
 
-/* A grocery order waits in cook/pantry "incoming" until you go through it:
-   Yes puts that item in (how many the order says), No drops it. Atticus
+/* A grocery order waits in cook/pantry "incoming" until you go through it.
+   Everything is taken as yes: No drops what didn't come or isn't yours, a
+   tap on a row changes how many, its name or pack size, and "Put it all
+   away" puts the rest in. The same product twice is one row ("2×"). Atticus
    puts a Tesco receipt here; "I bought these" on the shopping list does
    too. When nothing's left, the button goes. */
 const incoming = () => pantry.incoming || [];
+// the same product twice (or already waiting) is one row with the counts added
+function mergeIncoming(have, list) {
+  const out = have.map(e => Object.assign({}, e));
+  list.filter(e => e && e.name).forEach(e => {
+    const x = out.find(o => o.name.toLowerCase() === e.name.toLowerCase());
+    if (x) x.qty = Math.max(1, Math.round(+x.qty || 1)) + Math.max(1, Math.round(+e.qty || 1)); else out.push(Object.assign({}, e));
+  });
+  return out;
+}
+let incEdit = null;   // the grocery row being changed (its name)
+function editIncoming(name, change) {
+  savePantry(doc => { const x = (doc.incoming || []).find(e => e.name === name); if (x) change(x);
+    doc.incoming = mergeIncoming([], doc.incoming || []); return doc; });   // a rename onto another row joins it
+}
 function queueIncoming(list) {
-  savePantry(doc => { const have = new Set((doc.incoming || []).map(e => e.name.toLowerCase()));
-    doc.incoming = (doc.incoming || []).concat(list.filter(e => e.name && !have.has(e.name.toLowerCase()))); if (!doc.incoming.length) delete doc.incoming; return doc; });
+  savePantry(doc => { doc.incoming = mergeIncoming(doc.incoming || [], list); if (!doc.incoming.length) delete doc.incoming; return doc; });
 }
 function answerIncoming(name, yes) {
   const e = incoming().find(x => x.name === name); if (!e) return;
@@ -2936,36 +2955,66 @@ function answerIncoming(name, yes) {
   const base = !before || (st && inArea(before, st.area) && !st.seen.includes(before.id)) ? 0 : qtyOf(before);   // in a recount, counting from nothing
   const extra = { from: e.from || "shop" };
   ["label", "cat", "nut"].forEach(k => { if (e[k]) extra[k] = e[k]; }); if (e.treat) extra.treat = true;
+  // a size typed on the sheet wins; one read from the name never replaces a saved size
+  const size = e.size || (before && before.size ? "" : sizeFromName(e.name)); if (size) extra.size = size;
   addToPantry([e.name], extra);
   const it = findPantryItem(pantry.items || [], e.name);
   if (it) setQty(it.id, base + q);
   if (it && scanning) logScan({ text: it.name, id: it.id, before: before ? JSON.parse(JSON.stringify(before)) : null, kind: before ? "more" : st ? "new" : "added", n: q, rc: !!st, inc: e });
 }
 function openIncoming() { incSheet = true; renderIncoming(); }
+// "Put it all away", undone: items it added go, items it topped up get their
+// old count back, and the order waits again (other changes since are kept)
+function undoPutAway(doc, was) {
+  const old = new Map(was.items.map(x => [x.id, x]));
+  const touched = new Set(was.incoming.map(e => e.name.toLowerCase()));
+  doc.items = (doc.items || []).flatMap(x => old.has(x.id) ? [touched.has(x.name.toLowerCase()) || x.qty !== old.get(x.id).qty ? old.get(x.id) : x]
+    : touched.has(x.name.toLowerCase()) || (x.from && was.incoming.some(e => findPantryItem([x], e.name))) ? [] : [x]);
+  doc.incoming = mergeIncoming(doc.incoming || [], was.incoming);
+  return doc;
+}
 function closeIncoming() { incSheet = false; const el = document.getElementById("incsheet"); if (el) el.remove(); }
 function renderIncoming() {
   let el = document.getElementById("incsheet");
   const list = incoming();
-  if (!incSheet || !list.length) { if (el) el.remove(); incSheet = false; return; }
+  if (!incSheet || !list.length) { if (el) el.remove(); incSheet = false; incEdit = null; return; }
   if (!el) { el = document.createElement("div"); el.id = "incsheet"; el.className = "psheet-bg"; document.body.appendChild(el); wireIncoming(el); }
   const from = [...new Set(list.map(e => e.from === "shop" ? "your shopping list" : e.from).filter(Boolean))].join(", ");
+  const n = list.reduce((a, e) => a + Math.max(1, Math.round(+e.qty || 1)), 0);
   el.innerHTML = `<div class="psheet" role="dialog" aria-modal="true" aria-labelledby="inc-title">
     <h2 id="inc-title">From your grocery order</h2>
-    <p class="ps-why">${list.length} to go${from ? ` (${esc(from)})` : ""}. Yes for what you've got and are putting away; No for anything that didn't come or isn't yours.</p>
-    <div>${list.map(e => { const had = findPantryItem(pantry.items || [], e.name);
-      return `<div class="rv-row"><div class="main"><b>${Math.max(1, +e.qty || 1) > 1 ? Math.round(+e.qty) + "× " : ""}${esc(e.name)}</b><span>${[e.cat, had ? `you have ${qtyOf(had)}` : "new to the pantry"].filter(Boolean).map(esc).join(" · ")}</span></div>
-        <div class="lvl"><button data-incyes="${esc(e.name)}">Yes</button><button data-incno="${esc(e.name)}">No</button></div></div>`; }).join("")}</div>
-    <div class="btn-row tight"><button class="btn small" data-incall="1">Yes to all ${list.length}</button><button class="btn small plain" data-incclose="1">Later</button></div></div>`;
+    <p class="ps-why">${n} item${n === 1 ? "" : "s"}${from ? ` (${esc(from)})` : ""}. Tap No for anything that didn't come or isn't yours; tap a row to change how many or the pack size.</p>
+    <div>${list.map(e => { const had = findPantryItem(pantry.items || [], e.name), q = Math.max(1, Math.round(+e.qty || 1)), size = e.size || sizeFromName(e.name), open = incEdit === e.name;
+      return `<div class="rv-row inc-row${open ? " open" : ""}"><button class="main" data-incedit="${esc(e.name)}" aria-expanded="${open}"><b>${q > 1 ? q + "× " : ""}${esc(tidyName(e.name))}</b><span>${[size, had ? `you have ${qtyOf(had)}` : "new to the pantry"].filter(Boolean).map(esc).join(" · ")}</span></button>
+        <div class="lvl"><button data-incno="${esc(e.name)}" aria-label="No: drop ${esc(e.name)}">No</button></div>
+        ${open ? `<div class="inc-edit"><div class="ps-qty"><button type="button" data-incq="-1" aria-label="Fewer"${q <= 1 ? " disabled" : ""}>−</button><b>${q}</b><button type="button" data-incq="1" aria-label="More">+</button></div>
+          <label>Name<input data-incf="name" value="${esc(e.name)}"></label><label>Pack size<input data-incf="size" value="${esc(size)}" placeholder="e.g. 400 g"></label></div>` : ""}</div>`; }).join("")}</div>
+    <div class="btn-row tight"><button class="btn small" data-incall="1">Put it all away</button><button class="btn small plain" data-incclose="1">Later</button></div>
+    <div class="inc-missing"><b>Anything missing?</b> Something you bought that isn't on the list: <button class="btn small plain" data-incscan="1">Scan it</button><button class="btn small plain" data-incadd="1">Add it</button></div></div>`;
 }
 function wireIncoming(el) {
-  el.addEventListener("keydown", e => { if (e.key === "Escape") closeIncoming(); });
+  el.addEventListener("keydown", e => { if (e.key === "Escape") closeIncoming(); if (e.key === "Enter" && e.target.dataset.incf) e.target.blur(); });
+  // name and size save when you leave the field (typing doesn't redraw)
+  el.addEventListener("change", e => {
+    const f = e.target.dataset.incf; if (!f || !incEdit) return;
+    const v = e.target.value.trim(), was = incEdit;
+    if (f === "name" && v) { editIncoming(was, x => { x.name = v; delete x.label; }); incEdit = v; }
+    if (f === "size") editIncoming(was, x => { if (v) x.size = v; else delete x.size; });
+    renderIncoming();
+  });
   el.addEventListener("click", e => {
     const t = e.target;
     if (t === el || t.closest("[data-incclose]")) { closeIncoming(); return; }
-    const y = t.closest("[data-incyes]"); if (y) { const e = incoming().find(x => x.name === y.dataset.incyes); answerIncoming(y.dataset.incyes, true);
-      if (scanning) beep(); else if (e) toast(`+${Math.max(1, Math.round(+e.qty || 1))} ${e.name}`); renderIncoming(); return; }
-    const n = t.closest("[data-incno]"); if (n) { answerIncoming(n.dataset.incno, false); renderIncoming(); return; }
-    if (t.closest("[data-incall]")) { const k = incoming().length; incoming().map(x => x.name).forEach(nm => answerIncoming(nm, true)); closeIncoming(); toast(`${k} item${k === 1 ? "" : "s"} put in the pantry`); return; }
+    const ed = t.closest("[data-incedit]"); if (ed) { incEdit = incEdit === ed.dataset.incedit ? null : ed.dataset.incedit; renderIncoming(); return; }
+    const q = t.closest("[data-incq]"); if (q && incEdit) { const d = +q.dataset.incq; editIncoming(incEdit, x => { x.qty = Math.max(1, Math.round(+x.qty || 1) + d); }); renderIncoming(); return; }
+    const n = t.closest("[data-incno]"); if (n) { if (incEdit === n.dataset.incno) incEdit = null; answerIncoming(n.dataset.incno, false); renderIncoming(); return; }
+    if (t.closest("[data-incall]")) {
+      const k = incoming().length, was = JSON.parse(JSON.stringify({ items: pantry.items || [], incoming: incoming() }));
+      incoming().map(x => x.name).forEach(nm => answerIncoming(nm, true)); closeIncoming(); if (scanning) beep();
+      toastUndo(`${k} item${k === 1 ? "" : "s"} put in the pantry`, () => savePantry(doc => undoPutAway(doc, was)));
+      return; }
+    if (t.closest("[data-incscan]")) { closeIncoming(); openScanner(); return; }
+    if (t.closest("[data-incadd]")) { closeIncoming(); openPSheet(newItemSheet({})); return; }
   });
 }
 

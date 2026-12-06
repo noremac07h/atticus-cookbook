@@ -99,6 +99,21 @@ t("a dish by weight: calories add up, and a weighed serving is part of a portion
   assert.equal(w.cookPer({ ing: [], food: Object.assign({ label_nut: true }, food), portions: 3, pot: 900, g: 150 }).kcal, 195);
 });
 
+const gi = pick(page, ["mergeIncoming"]);
+t("grocery order: the same product twice is one row with the counts added", () => {
+  const out = gi.mergeIncoming([{ name: "Nature Valley Protein", qty: 1 }], [{ name: "nature valley protein" }, { name: "Milk", qty: 2 }, { name: "" }]);
+  assert.deepEqual(out.map(e => [e.name, e.qty]), [["Nature Valley Protein", 2], ["Milk", 2]]);
+});
+
+t("grocery order: undoing Put it all away takes new items out, old counts back, the order waits again", () => {
+  const u = pick(page, ["mergeIncoming", "undoPutAway", "findPantryItem", "productLabel"]);
+  const was = { items: [{ id: "a", name: "Milk", qty: 1 }, { id: "b", name: "Rice" }], incoming: [{ name: "Milk", qty: 2 }, { name: "Penne", qty: 1 }] };
+  const doc = { items: [{ id: "a", name: "Milk", qty: 3 }, { id: "b", name: "Rice" }, { id: "c", name: "Penne", from: "shop" }] };
+  const out = u.undoPutAway(doc, was);
+  assert.deepEqual(JSON.parse(JSON.stringify(out.items.map(x => [x.id, x.qty || 0]))), [["a", 1], ["b", 0]]);
+  assert.deepEqual(JSON.parse(JSON.stringify(out.incoming.map(e => e.name))), ["Milk", "Penne"]);
+});
+
 const k = pick(page, ["CAP", "kitOf", "needs", "minutes", "schedule"]);
 t("one oven: two oven dishes never overlap", () => {
   const r = id => ({ id, name: id, cook: "oven", time: "40 min", rings: 0 });
